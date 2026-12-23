@@ -1,0 +1,96 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TabletId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ContainerId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "RowsIngested",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "HasErrors",
+          "DataType": "Boolean",
+          "ColumnType": "bool"
+        },
+        {
+          "ColumnName": "RecordsSkipped",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "RecordsRecovered",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        }
+      ],
+      "Rows": [
+        [
+          "8f7a1c2e-3b4d-4e5f-9a6b-7c8d9e0f1a2b",
+          "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+          78950,
+          false,
+          3,
+          1
+        ],
+        [
+          "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a6b",
+          "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+          21049,
+          false,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_1",
+      "Columns": [
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "CommandType",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "CommandText",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Details",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Reason",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "3c2b1a0f-9e8d-4c7b-8a6f-5e4d3c2b1a0f",
+          "IngestFromStorage",
+          ".ingest into table Events (...)",
+          "completed",
+          ""
+        ]
+      ]
+    }
+  ]
+}

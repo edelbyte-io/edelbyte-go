@@ -1,0 +1,145 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "Id",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StartedOn",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Database",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Table",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "Principal",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "IngestionProperties",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "FailureDetails",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        }
+      ],
+      "Rows": [
+        [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+          "2026-11-03T10:00:20.0000000Z",
+          "Samples",
+          "Events",
+          "11111111-2222-4333-8444-555555555555",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          null
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "{prefix}.ingest;5e1a2b3c-4d5e-4f60-8172-839405a6b7c8",
+          "2026-11-03T10:00:30.0000000Z",
+          "Samples",
+          "Events",
+          "22222222-3333-4444-8555-666666666666",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 3: expected 3 fields, found 2",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "{prefix}.ingest;6a7b8c9d-0e1f-4a2b-8c3d-4e5f6a7b8c9d",
+          "2026-11-03T09:00:00.0000000Z",
+          "Samples",
+          "Events",
+          "33333333-4444-4555-8666-777777777777",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          "{\"format\":\"csv\",\"ignore_first_record\":true,\"compression\":\"gzip\"}",
+          "Failed",
+          "{\"error_code\":\"Unavailable\",\"error_details\":\"storage unavailable after 10 attempts\",\"failure_kind\":\"Exhausted\"}"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "{prefix}.ingest;5e1a2b3c-4d5e-4f60-8172-839405a6b7c8",
+          "2026-11-03T10:00:30.0000000Z",
+          "Samples",
+          "Events",
+          "22222222-3333-4444-8555-666666666666",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 3: expected 3 fields, found 2",
+            "failure_kind": "Permanent"
+          }
+        ]
+      ]
+    }
+  ]
+}

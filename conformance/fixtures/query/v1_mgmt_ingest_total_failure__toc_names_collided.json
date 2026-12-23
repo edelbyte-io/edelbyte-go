@@ -1,0 +1,153 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TabletId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ContainerId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "RowsIngested",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "HasErrors",
+          "DataType": "Boolean",
+          "ColumnType": "bool"
+        },
+        {
+          "ColumnName": "RecordsSkipped",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "RecordsRecovered",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        }
+      ],
+      "Rows": [
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000",
+          0,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_1",
+      "Columns": [
+        {
+          "ColumnName": "IngestionSourcePath",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ErrorCode",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Details",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "FailureKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+          "BadRequest",
+          "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records",
+          "Permanent"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_2",
+      "Columns": [
+        {
+          "ColumnName": "Value",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ],
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_3",
+      "Columns": [
+        {
+          "ColumnName": "Ordinal",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "Kind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Id",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "PrettyName",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          0,
+          "QueryResult",
+          "PrimaryResult",
+          "b8a7c6d5-4e3f-4a2b-8c1d-0e9f8a7b6c5d",
+          "Failures"
+        ],
+        [
+          1,
+          "QueryResult",
+          "PrimaryResult",
+          "1a0f9e8d-7c6b-4a5f-8e4d-3c2b1a0f9e8d",
+          "Failures"
+        ],
+        [
+          2,
+          "QueryProperties",
+          "@ExtendedProperties",
+          "6d5c4b3a-2f1e-4d0c-8b9a-8f7e6d5c4b3a",
+          "Failures"
+        ]
+      ]
+    }
+  ]
+}

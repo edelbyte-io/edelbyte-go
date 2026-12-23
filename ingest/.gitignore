@@ -1,0 +1,8 @@
+# Go build outputs
+/bin/
+*.exe
+*.test
+*.out
+
+# Dependency cache (go.sum is committed; vendor/ is not used)
+vendor/

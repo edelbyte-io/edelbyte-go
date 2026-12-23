@@ -1,0 +1,597 @@
+pkg api/clientdetails, method (ClientDetails) Apply(net/http.Header)
+pkg api/clientdetails, method (ClientDetails) EffectiveApp() string
+pkg api/clientdetails, method (ClientDetails) EffectiveVersion() string
+pkg api/clientdetails, type ClientDetails struct
+pkg api/clientdetails, type ClientDetails struct, App string
+pkg api/clientdetails, type ClientDetails struct, User string
+pkg api/clientdetails, type ClientDetails struct, Version string
+pkg api/failure, const Client Origin = "client"
+pkg api/failure, const Service Origin = "service"
+pkg api/failure, const Transport Origin = "transport"
+pkg api/failure, func OriginOf(Origin, int) Origin
+pkg api/failure, func Permanent(*bool, Origin, int, error) bool
+pkg api/failure, func RetryAfter(int, string, time.Time) *time.Duration
+pkg api/failure, func ShowStatus(int) bool
+pkg api/failure, type Error interface
+pkg api/failure, type Error interface, ClientRequestID() string
+pkg api/failure, type Error interface, Error() string
+pkg api/failure, type Error interface, ErrorCode() string
+pkg api/failure, type Error interface, HTTPStatus() int
+pkg api/failure, type Error interface, Origin() Origin
+pkg api/failure, type Error interface, Permanent() bool
+pkg api/failure, type Origin string
+pkg api/retry, func ExponentialBackoff(int, time.Duration, time.Duration) Policy
+pkg api/retry, func NoRetry() Policy
+pkg api/retry, method (Policy) Delay(int) (time.Duration, bool)
+pkg api/retry, method (Policy) Err() error
+pkg api/retry, type Policy struct
+pkg api/trustedendpoints, func New() *TrustedEndpoints
+pkg api/trustedendpoints, method (*TrustedEndpoints) AddTrustedHosts([]MatchRule, bool)
+pkg api/trustedendpoints, method (*TrustedEndpoints) IsTrusted(string) bool
+pkg api/trustedendpoints, method (*TrustedEndpoints) Reset()
+pkg api/trustedendpoints, method (*TrustedEndpoints) SetOverride(func(host string) bool)
+pkg api/trustedendpoints, method (*TrustedEndpoints) SetTrustAll(bool)
+pkg api/trustedendpoints, method (*TrustedEndpoints) Validate(string) error
+pkg api/trustedendpoints, method (*UntrustedEndpointError) ClientRequestID() string
+pkg api/trustedendpoints, method (*UntrustedEndpointError) Error() string
+pkg api/trustedendpoints, method (*UntrustedEndpointError) ErrorCode() string
+pkg api/trustedendpoints, method (*UntrustedEndpointError) HTTPStatus() int
+pkg api/trustedendpoints, method (*UntrustedEndpointError) Origin() api/failure.Origin
+pkg api/trustedendpoints, method (*UntrustedEndpointError) Permanent() bool
+pkg api/trustedendpoints, type MatchRule struct
+pkg api/trustedendpoints, type MatchRule struct, Exact bool
+pkg api/trustedendpoints, type MatchRule struct, Suffix string
+pkg api/trustedendpoints, type TrustedEndpoints struct
+pkg api/trustedendpoints, type UntrustedEndpointError struct
+pkg api/trustedendpoints, type UntrustedEndpointError struct, Host string
+pkg api/trustedendpoints, var Default *TrustedEndpoints
+pkg auth, const AwsIamScheme untyped string = "Edelbyte-AwsIam"
+pkg auth, const DefaultAssertionLifetime time.Duration = 240000000000
+pkg auth, const DefaultDiscoveryTimeout time.Duration = 10000000000
+pkg auth, const DefaultScheme untyped string = "Bearer"
+pkg auth, const DpatCredentialRejected DpatErrorKind = "credential_rejected"
+pkg auth, const DpatMalformedResponse DpatErrorKind = "malformed_response"
+pkg auth, const DpatTransient DpatErrorKind = "transient"
+pkg auth, const KindAmbiguousEntraTenant DiscoveryErrorKind = "ambiguous_entra_tenant"
+pkg auth, const KindMetadataMalformed DiscoveryErrorKind = "metadata_malformed"
+pkg auth, const KindMetadataNotPublished DiscoveryErrorKind = "metadata_not_published"
+pkg auth, const KindMetadataUnavailable DiscoveryErrorKind = "metadata_unavailable"
+pkg auth, const KindNoDefaultScope DiscoveryErrorKind = "no_default_scope"
+pkg auth, const KindNoEntraAuthorizationServer DiscoveryErrorKind = "no_entra_authorization_server"
+pkg auth, const KindTenantNotAdvertised DiscoveryErrorKind = "tenant_not_advertised"
+pkg auth, const ProtectedResourcePath untyped string = "/.well-known/oauth-protected-resource"
+pkg auth, const RefreshWindow time.Duration = 300000000000
+pkg auth, func AsDpatError(error) (*DpatError, bool)
+pkg auth, func DiscoverProtectedResource(context.Context, string, *net/http.Client) (*ProtectedResourceMetadata, error)
+pkg auth, func NewAwsIamTokenProvider(string, string, string, string, string, ...AwsIamOption) (*AwsIamTokenProvider, error)
+pkg auth, func NewAzureMsiTokenProvider(string, string, ...AzureMsiOption) (*AzureMsiTokenProvider, error)
+pkg auth, func NewDefaultTokenManager(TokenProvider, TokenCache, ...TokenManagerOption) *DefaultTokenManager
+pkg auth, func NewInMemoryTokenCache() *InMemoryTokenCache
+pkg auth, func NewOIDCTokenProvider(string, string, string, []string, *net/http.Client) (*OIDCTokenProvider, error)
+pkg auth, func NewOrgServiceAssertionTokenProvider(OrgServiceAssertionConfig) (*OrgServiceAssertionTokenProvider, error)
+pkg auth, func NewOrgServiceSharedSecretTokenProvider(OrgServiceSharedSecretConfig) (*OrgServiceSharedSecretTokenProvider, error)
+pkg auth, func NewStaticTokenProvider(string) *StaticTokenProvider
+pkg auth, func NewUserTokenProvider(string, UserTokenFunc) *UserTokenProvider
+pkg auth, func ParseBearerChallenge([]string) (BearerChallenge, bool)
+pkg auth, func ParseProtectedResourceMetadata([]byte) (*ProtectedResourceMetadata, error)
+pkg auth, func ProtectedResourceMetadataURL(string) (string, error)
+pkg auth, func WithAwsIamExpirySeconds(int) AwsIamOption
+pkg auth, func WithAzureMsiHTTPClient(*net/http.Client) AzureMsiOption
+pkg auth, func WithTokenManagerLogger(*log/slog.Logger) TokenManagerOption
+pkg auth, method (*AuthError) Error() string
+pkg auth, method (*AuthError) Unwrap() error
+pkg auth, method (*AwsIamTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*AwsIamTokenProvider) Close() error
+pkg auth, method (*AwsIamTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*AzureMsiTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*AzureMsiTokenProvider) Close() error
+pkg auth, method (*AzureMsiTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*AzureMsiTokenProvider) Invalidate(TokenRequest)
+pkg auth, method (*DefaultTokenManager) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*DefaultTokenManager) Close() error
+pkg auth, method (*DefaultTokenManager) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*DefaultTokenManager) Invalidate(TokenRequest)
+pkg auth, method (*DiscoveryError) Error() string
+pkg auth, method (*DiscoveryError) Unwrap() error
+pkg auth, method (*DpatConfigError) Error() string
+pkg auth, method (*DpatError) Error() string
+pkg auth, method (*DpatError) Retryable() bool
+pkg auth, method (*DpatError) Unwrap() error
+pkg auth, method (*InMemoryTokenCache) Get(CacheKey) (AccessToken, bool)
+pkg auth, method (*InMemoryTokenCache) Invalidate(CacheKey)
+pkg auth, method (*InMemoryTokenCache) Put(CacheKey, AccessToken)
+pkg auth, method (*InvalidTokenError) Error() string
+pkg auth, method (*NoOpTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*NoOpTokenProvider) Close() error
+pkg auth, method (*NoOpTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*OIDCTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*OIDCTokenProvider) Close() error
+pkg auth, method (*OIDCTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*OIDCTokenProvider) Invalidate(TokenRequest)
+pkg auth, method (*OrgServiceAssertionTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*OrgServiceAssertionTokenProvider) Close() error
+pkg auth, method (*OrgServiceAssertionTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*OrgServiceAssertionTokenProvider) Invalidate(TokenRequest)
+pkg auth, method (*OrgServiceAssertionTokenProvider) String() string
+pkg auth, method (*OrgServiceSharedSecretTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*OrgServiceSharedSecretTokenProvider) Close() error
+pkg auth, method (*OrgServiceSharedSecretTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*OrgServiceSharedSecretTokenProvider) Invalidate(TokenRequest)
+pkg auth, method (*OrgServiceSharedSecretTokenProvider) String() string
+pkg auth, method (*ProtectedResourceMetadata) EntraAudience() (string, error)
+pkg auth, method (*ProtectedResourceMetadata) EntraAuthority(string) (EntraAuthority, error)
+pkg auth, method (*ProtectedResourceMetadata) EntraScope() (string, error)
+pkg auth, method (*ProtectedResourceMetadata) EntraTenants() []string
+pkg auth, method (*ProviderUnavailableError) Error() string
+pkg auth, method (*ProviderUnavailableError) Unwrap() error
+pkg auth, method (*StaticTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*StaticTokenProvider) Close() error
+pkg auth, method (*StaticTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (*TokenExpiredError) Error() string
+pkg auth, method (*TokenRefreshError) Error() string
+pkg auth, method (*TokenRefreshError) Unwrap() error
+pkg auth, method (*UserTokenProvider) CacheKeyFor(TokenRequest) CacheKey
+pkg auth, method (*UserTokenProvider) Close() error
+pkg auth, method (*UserTokenProvider) GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, method (AccessToken) GoString() string
+pkg auth, method (AccessToken) IsExpired(time.Time) bool
+pkg auth, method (AccessToken) MarshalJSON() ([]byte, error)
+pkg auth, method (AccessToken) ShouldRefresh(time.Time) bool
+pkg auth, method (AccessToken) String() string
+pkg auth, type AccessToken struct
+pkg auth, type AccessToken struct, ExpiresAt *time.Time
+pkg auth, type AccessToken struct, Scheme string
+pkg auth, type AccessToken struct, Token string
+pkg auth, type AuthError struct
+pkg auth, type AuthError struct, Cause error
+pkg auth, type AuthError struct, Message string
+pkg auth, type AwsIamOption func(*AwsIamTokenProvider)
+pkg auth, type AwsIamTokenProvider struct
+pkg auth, type AzureMsiOption func(*AzureMsiTokenProvider)
+pkg auth, type AzureMsiTokenProvider struct
+pkg auth, type BearerChallenge struct
+pkg auth, type BearerChallenge struct, Error string
+pkg auth, type BearerChallenge struct, ErrorDescription string
+pkg auth, type BearerChallenge struct, Realm string
+pkg auth, type BearerChallenge struct, ResourceMetadata string
+pkg auth, type BearerChallenge struct, Scope string
+pkg auth, type CacheKey struct
+pkg auth, type CacheKey struct, Audience string
+pkg auth, type CacheKey struct, ClientID string
+pkg auth, type CacheKey struct, Provider string
+pkg auth, type CacheKey struct, Scopes string
+pkg auth, type CacheKey struct, Tenant string
+pkg auth, type DefaultTokenManager struct
+pkg auth, type DiscoveryError struct
+pkg auth, type DiscoveryError struct, Cause error
+pkg auth, type DiscoveryError struct, Detail string
+pkg auth, type DiscoveryError struct, Kind DiscoveryErrorKind
+pkg auth, type DiscoveryError struct, MetadataURL string
+pkg auth, type DiscoveryError struct, StatusCode int
+pkg auth, type DiscoveryErrorKind string
+pkg auth, type DpatConfigError struct
+pkg auth, type DpatConfigError struct, Field string
+pkg auth, type DpatConfigError struct, Requirement string
+pkg auth, type DpatError struct
+pkg auth, type DpatError struct, Cause error
+pkg auth, type DpatError struct, Detail string
+pkg auth, type DpatError struct, Kind DpatErrorKind
+pkg auth, type DpatError struct, RetryAfter *time.Duration
+pkg auth, type DpatError struct, StatusCode int
+pkg auth, type DpatErrorKind string
+pkg auth, type EntraAuthority struct
+pkg auth, type EntraAuthority struct, Authority string
+pkg auth, type EntraAuthority struct, TenantID string
+pkg auth, type InMemoryTokenCache struct
+pkg auth, type InvalidTokenError struct
+pkg auth, type NoOpTokenProvider struct
+pkg auth, type OIDCTokenProvider struct
+pkg auth, type OrgServiceAssertionConfig struct
+pkg auth, type OrgServiceAssertionConfig struct, AssertionLifetime time.Duration
+pkg auth, type OrgServiceAssertionConfig struct, Endpoint string
+pkg auth, type OrgServiceAssertionConfig struct, HTTPClient *net/http.Client
+pkg auth, type OrgServiceAssertionConfig struct, Kid string
+pkg auth, type OrgServiceAssertionConfig struct, Logger *log/slog.Logger
+pkg auth, type OrgServiceAssertionConfig struct, PrivateKeyPEM string
+pkg auth, type OrgServiceAssertionConfig struct, RequestCredential string
+pkg auth, type OrgServiceAssertionConfig struct, STSIssuer string
+pkg auth, type OrgServiceAssertionConfig struct, ServiceAccountID string
+pkg auth, type OrgServiceAssertionTokenProvider struct
+pkg auth, type OrgServiceSharedSecretConfig struct
+pkg auth, type OrgServiceSharedSecretConfig struct, Endpoint string
+pkg auth, type OrgServiceSharedSecretConfig struct, HTTPClient *net/http.Client
+pkg auth, type OrgServiceSharedSecretConfig struct, Logger *log/slog.Logger
+pkg auth, type OrgServiceSharedSecretConfig struct, ServiceAccountID string
+pkg auth, type OrgServiceSharedSecretConfig struct, SharedSecret string
+pkg auth, type OrgServiceSharedSecretTokenProvider struct
+pkg auth, type ProtectedResourceMetadata struct
+pkg auth, type ProtectedResourceMetadata struct, AuthorizationServers []string
+pkg auth, type ProtectedResourceMetadata struct, BearerMethodsSupported []string
+pkg auth, type ProtectedResourceMetadata struct, MetadataURL string
+pkg auth, type ProtectedResourceMetadata struct, Resource string
+pkg auth, type ProtectedResourceMetadata struct, ScopesSupported []string
+pkg auth, type ProviderUnavailableError struct
+pkg auth, type ProviderUnavailableError struct, Cause error
+pkg auth, type StaticTokenProvider struct
+pkg auth, type TokenCache interface
+pkg auth, type TokenCache interface, Get(CacheKey) (AccessToken, bool)
+pkg auth, type TokenCache interface, Invalidate(CacheKey)
+pkg auth, type TokenCache interface, Put(CacheKey, AccessToken)
+pkg auth, type TokenExpiredError struct
+pkg auth, type TokenManager interface
+pkg auth, type TokenManager interface, CacheKeyFor(TokenRequest) CacheKey
+pkg auth, type TokenManager interface, Close() error
+pkg auth, type TokenManager interface, GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, type TokenManager interface, Invalidate(TokenRequest)
+pkg auth, type TokenManagerOption func(*DefaultTokenManager)
+pkg auth, type TokenProvider interface
+pkg auth, type TokenProvider interface, CacheKeyFor(TokenRequest) CacheKey
+pkg auth, type TokenProvider interface, Close() error
+pkg auth, type TokenProvider interface, GetToken(context.Context, TokenRequest) (AccessToken, error)
+pkg auth, type TokenRefreshError struct
+pkg auth, type TokenRefreshError struct, Cause error
+pkg auth, type TokenRequest struct
+pkg auth, type TokenRequest struct, Audience string
+pkg auth, type TokenRequest struct, Scopes []string
+pkg auth, type TokenRequest struct, Tenant string
+pkg auth, type UserTokenFunc func(ctx context.Context, request TokenRequest) (AccessToken, error)
+pkg auth, type UserTokenProvider struct
+pkg auth, var NoOp TokenProvider
+pkg ingest/source, const CompressionGZip IngestionCompression = "gzip"
+pkg ingest/source, const CompressionNone IngestionCompression = "none"
+pkg ingest/source, const IngestionFormatAvro IngestionFormat = "avro"
+pkg ingest/source, const IngestionFormatBson IngestionFormat = "bson"
+pkg ingest/source, const IngestionFormatCSV IngestionFormat = "csv"
+pkg ingest/source, const IngestionFormatJSON IngestionFormat = "json"
+pkg ingest/source, const IngestionFormatJSONL IngestionFormat = "jsonl"
+pkg ingest/source, const IngestionFormatMultiJSON IngestionFormat = "multijson"
+pkg ingest/source, const IngestionFormatPSV IngestionFormat = "psv"
+pkg ingest/source, const IngestionFormatSCSV IngestionFormat = "scsv"
+pkg ingest/source, const IngestionFormatSOHSV IngestionFormat = "sohsv"
+pkg ingest/source, const IngestionFormatTSV IngestionFormat = "tsv"
+pkg ingest/source, const IngestionFormatTSVe IngestionFormat = "tsve"
+pkg ingest/source, const IngestionFormatTxt IngestionFormat = "txt"
+pkg ingest/source, func NewFileSource(string, IngestionFormat, SourceOptions) *FileSource
+pkg ingest/source, func NewStreamSource(io.Reader, IngestionFormat, SourceOptions) *StreamSource
+pkg ingest/source, method (*FileSource) Data() (io.ReadCloser, error)
+pkg ingest/source, method (*FileSource) DeclaredCompression() IngestionCompression
+pkg ingest/source, method (*FileSource) Format() IngestionFormat
+pkg ingest/source, method (*FileSource) SourceID() github.com/google/uuid.UUID
+pkg ingest/source, method (*StreamSource) Data() (io.ReadCloser, error)
+pkg ingest/source, method (*StreamSource) DeclaredCompression() IngestionCompression
+pkg ingest/source, method (*StreamSource) Format() IngestionFormat
+pkg ingest/source, method (*StreamSource) SourceID() github.com/google/uuid.UUID
+pkg ingest/source, type FileSource struct
+pkg ingest/source, type IngestionCompression string
+pkg ingest/source, type IngestionFormat string
+pkg ingest/source, type IngestionSource interface
+pkg ingest/source, type IngestionSource interface, Data() (io.ReadCloser, error)
+pkg ingest/source, type IngestionSource interface, Format() IngestionFormat
+pkg ingest/source, type IngestionSource interface, SourceID() github.com/google/uuid.UUID
+pkg ingest/source, type SourceOptions struct
+pkg ingest/source, type SourceOptions struct, Compression IngestionCompression
+pkg ingest/source, type SourceOptions struct, SourceID github.com/google/uuid.UUID
+pkg ingest/source, type StreamSource struct
+pkg ingestclient, const IngestSubmissionStatusCompleted IngestSubmissionStatus = "completed"
+pkg ingestclient, const IngestSubmissionStatusQueued IngestSubmissionStatus = "queued"
+pkg ingestclient, const IngestionFailureKindExhausted IngestionFailureKind = "Exhausted"
+pkg ingestclient, const IngestionFailureKindOther IngestionFailureKind = "Other"
+pkg ingestclient, const IngestionFailureKindPermanent IngestionFailureKind = "Permanent"
+pkg ingestclient, const IngestionFailureKindTransient IngestionFailureKind = "Transient"
+pkg ingestclient, const IngestionSourceKindInline IngestionSourceKind = "DirectIngest"
+pkg ingestclient, const IngestionSourceKindNotReported IngestionSourceKind = ""
+pkg ingestclient, const IngestionSourceKindOther IngestionSourceKind = "Other"
+pkg ingestclient, const IngestionSourceKindQueued IngestionSourceKind = "DirectIngestQueued"
+pkg ingestclient, const IngestionSourceKindQueuedForSize IngestionSourceKind = "DirectIngestQueuedForSize"
+pkg ingestclient, const IngestionSourceKindQueuedForThrottling IngestionSourceKind = "DirectIngestQueuedForThrottling"
+pkg ingestclient, const IngestionStateFailed IngestionState = "Failed"
+pkg ingestclient, const IngestionStateInProgress IngestionState = "InProgress"
+pkg ingestclient, const IngestionStateNotFound IngestionState = "NotFound"
+pkg ingestclient, const IngestionStateOther IngestionState = "Other"
+pkg ingestclient, const IngestionStateSucceeded IngestionState = "Succeeded"
+pkg ingestclient, const OriginClient api/failure.Origin = "client"
+pkg ingestclient, const OriginService api/failure.Origin = "service"
+pkg ingestclient, const OriginTransport api/failure.Origin = "transport"
+pkg ingestclient, const TrackingFailuresAndQueued IngestTracking = "failuresAndQueued"
+pkg ingestclient, const TrackingFailuresOnly IngestTracking = "failuresOnly"
+pkg ingestclient, const TrackingFull IngestTracking = "full"
+pkg ingestclient, func ExponentialBackoff(int, time.Duration, time.Duration) RetryPolicy
+pkg ingestclient, func NewDirectIngestClient(string, ...ClientOption) (*DirectIngestClient, error)
+pkg ingestclient, func NoRetry() RetryPolicy
+pkg ingestclient, func StatusFilterOf(IngestionResult) IngestionStatusFilter
+pkg ingestclient, func StatusFiltersOf([]IngestionResult) []IngestionStatusFilter
+pkg ingestclient, func WithClientDetails(ClientDetails) ClientOption
+pkg ingestclient, func WithHTTPClient(*net/http.Client) ClientOption
+pkg ingestclient, func WithIngestTimeout(time.Duration) ClientOption
+pkg ingestclient, func WithLogger(*log/slog.Logger) ClientOption
+pkg ingestclient, func WithRetryPolicy(RetryPolicy) ClientOption
+pkg ingestclient, func WithToken(string) ClientOption
+pkg ingestclient, func WithTokenProvider(auth.TokenProvider) ClientOption
+pkg ingestclient, func WithTrustAll(bool) ClientOption
+pkg ingestclient, method (*DirectIngestClient) Close() error
+pkg ingestclient, method (*DirectIngestClient) IngestFile(context.Context, string, string, string, ingest/source.IngestionFormat, IngestOptions) (IngestionResult, error)
+pkg ingestclient, method (*DirectIngestClient) IngestStream(context.Context, string, string, ingest/source.IngestionSource, IngestOptions) (IngestionResult, error)
+pkg ingestclient, method (*DirectIngestClient) QueryIngestionStatus(context.Context, IngestionStatusFilter, time.Duration) ([]IngestionStatusEntry, error)
+pkg ingestclient, method (*DirectIngestClient) WaitForIngestionStatus(context.Context, []IngestionStatusFilter, IngestionWaitOptions) (IngestionWaitResult, error)
+pkg ingestclient, method (*IngestError) ClientRequestID() string
+pkg ingestclient, method (*IngestError) Error() string
+pkg ingestclient, method (*IngestError) ErrorCode() string
+pkg ingestclient, method (*IngestError) HTTPStatus() int
+pkg ingestclient, method (*IngestError) Origin() Origin
+pkg ingestclient, method (*IngestError) Permanent() bool
+pkg ingestclient, method (*IngestError) RetryAfter() (time.Duration, bool)
+pkg ingestclient, method (*IngestError) Unwrap() error
+pkg ingestclient, method (IngestionStatus) HasRows() bool
+pkg ingestclient, method (IngestionStatus) Latest() *IngestionStatusRow
+pkg ingestclient, method (IngestionWaitResult) TimedOut() bool
+pkg ingestclient, type ClientDetails = ClientDetails
+pkg ingestclient, type ClientOption func(*clientConfig)
+pkg ingestclient, type DirectIngestClient struct
+pkg ingestclient, type Error = Error
+pkg ingestclient, type IngestClient interface
+pkg ingestclient, type IngestClient interface, Close() error
+pkg ingestclient, type IngestClient interface, IngestFile(context.Context, string, string, string, ingest/source.IngestionFormat, IngestOptions) (IngestionResult, error)
+pkg ingestclient, type IngestClient interface, IngestStream(context.Context, string, string, ingest/source.IngestionSource, IngestOptions) (IngestionResult, error)
+pkg ingestclient, type IngestClient interface, QueryIngestionStatus(context.Context, IngestionStatusFilter, time.Duration) ([]IngestionStatusEntry, error)
+pkg ingestclient, type IngestClient interface, WaitForIngestionStatus(context.Context, []IngestionStatusFilter, IngestionWaitOptions) (IngestionWaitResult, error)
+pkg ingestclient, type IngestError struct
+pkg ingestclient, type IngestError struct, Cause error
+pkg ingestclient, type IngestError struct, Code string
+pkg ingestclient, type IngestError struct, Message string
+pkg ingestclient, type IngestError struct, RequestID string
+pkg ingestclient, type IngestError struct, SourceID string
+pkg ingestclient, type IngestError struct, StatusCode int
+pkg ingestclient, type IngestOptions struct
+pkg ingestclient, type IngestOptions struct, AckBeforePublication bool
+pkg ingestclient, type IngestOptions struct, ClientRequestID string
+pkg ingestclient, type IngestOptions struct, IgnoreFirstRecord bool
+pkg ingestclient, type IngestOptions struct, Tag string
+pkg ingestclient, type IngestOptions struct, Tracking IngestTracking
+pkg ingestclient, type IngestSubmissionStatus string
+pkg ingestclient, type IngestTracking string
+pkg ingestclient, type IngestionFailureDetails struct
+pkg ingestclient, type IngestionFailureDetails struct, ErrorCode string
+pkg ingestclient, type IngestionFailureDetails struct, ErrorDetails string
+pkg ingestclient, type IngestionFailureDetails struct, FailureKind IngestionFailureKind
+pkg ingestclient, type IngestionFailureDetails struct, OtherFailureKind string
+pkg ingestclient, type IngestionFailureKind string
+pkg ingestclient, type IngestionResult struct
+pkg ingestclient, type IngestionResult struct, Database string
+pkg ingestclient, type IngestionResult struct, EnqueueStartedAt time.Time
+pkg ingestclient, type IngestionResult struct, RequestID string
+pkg ingestclient, type IngestionResult struct, SourceID github.com/google/uuid.UUID
+pkg ingestclient, type IngestionResult struct, SubmissionStatus IngestSubmissionStatus
+pkg ingestclient, type IngestionResult struct, Table string
+pkg ingestclient, type IngestionResult struct, Tag string
+pkg ingestclient, type IngestionResult struct, Tracking IngestTracking
+pkg ingestclient, type IngestionSourceKind string
+pkg ingestclient, type IngestionState string
+pkg ingestclient, type IngestionStatus struct
+pkg ingestclient, type IngestionStatus struct, ID github.com/google/uuid.UUID
+pkg ingestclient, type IngestionStatus struct, Rows []IngestionStatusRow
+pkg ingestclient, type IngestionStatusEntry struct
+pkg ingestclient, type IngestionStatusEntry struct, ErrorCode string
+pkg ingestclient, type IngestionStatusEntry struct, ErrorDetails string
+pkg ingestclient, type IngestionStatusEntry struct, ID github.com/google/uuid.UUID
+pkg ingestclient, type IngestionStatusEntry struct, OtherSourceKind string
+pkg ingestclient, type IngestionStatusEntry struct, OtherStatus string
+pkg ingestclient, type IngestionStatusEntry struct, SourceKind IngestionSourceKind
+pkg ingestclient, type IngestionStatusEntry struct, Status IngestionState
+pkg ingestclient, type IngestionStatusEntry struct, Tag string
+pkg ingestclient, type IngestionStatusFilter struct
+pkg ingestclient, type IngestionStatusFilter struct, Database string
+pkg ingestclient, type IngestionStatusFilter struct, IDs []github.com/google/uuid.UUID
+pkg ingestclient, type IngestionStatusFilter struct, StartedOn time.Time
+pkg ingestclient, type IngestionStatusFilter struct, Table string
+pkg ingestclient, type IngestionStatusFilter struct, Tag string
+pkg ingestclient, type IngestionStatusRow struct
+pkg ingestclient, type IngestionStatusRow struct, Database string
+pkg ingestclient, type IngestionStatusRow struct, Duration time.Duration
+pkg ingestclient, type IngestionStatusRow struct, FailureDetails *IngestionFailureDetails
+pkg ingestclient, type IngestionStatusRow struct, ID github.com/google/uuid.UUID
+pkg ingestclient, type IngestionStatusRow struct, IngestionPropertiesJSON string
+pkg ingestclient, type IngestionStatusRow struct, Namespace string
+pkg ingestclient, type IngestionStatusRow struct, OtherSourceKind string
+pkg ingestclient, type IngestionStatusRow struct, OtherStatus string
+pkg ingestclient, type IngestionStatusRow struct, PrincipalJSON string
+pkg ingestclient, type IngestionStatusRow struct, RequestID string
+pkg ingestclient, type IngestionStatusRow struct, ServiceCorrelationID github.com/google/uuid.UUID
+pkg ingestclient, type IngestionStatusRow struct, SourceKind IngestionSourceKind
+pkg ingestclient, type IngestionStatusRow struct, StartedOn time.Time
+pkg ingestclient, type IngestionStatusRow struct, Status IngestionState
+pkg ingestclient, type IngestionStatusRow struct, Table string
+pkg ingestclient, type IngestionStatusRow struct, Tag string
+pkg ingestclient, type IngestionWaitOptions struct
+pkg ingestclient, type IngestionWaitOptions struct, FastInterval time.Duration
+pkg ingestclient, type IngestionWaitOptions struct, FastPhase time.Duration
+pkg ingestclient, type IngestionWaitOptions struct, LookupTimeout time.Duration
+pkg ingestclient, type IngestionWaitOptions struct, SlowInterval time.Duration
+pkg ingestclient, type IngestionWaitOptions struct, Timeout time.Duration
+pkg ingestclient, type IngestionWaitResult struct
+pkg ingestclient, type IngestionWaitResult struct, Pending []IngestionStatus
+pkg ingestclient, type IngestionWaitResult struct, Statuses []IngestionStatus
+pkg ingestclient, type Origin = Origin
+pkg ingestclient, type RetryPolicy = RetryPolicy
+pkg ingestclient, var ErrClosed error
+pkg queryclient, const FailureKindPermanent FailureKind = "Permanent"
+pkg queryclient, const FailureKindTransient FailureKind = "Transient"
+pkg queryclient, const FailureKindUnknown FailureKind = "Unknown"
+pkg queryclient, const IngestOutcomeFailed IngestOutcome = "Failed"
+pkg queryclient, const IngestOutcomePartiallyFailed IngestOutcome = "PartiallyFailed"
+pkg queryclient, const IngestOutcomeSucceeded IngestOutcome = "Succeeded"
+pkg queryclient, const OriginClient api/failure.Origin = "client"
+pkg queryclient, const OriginService api/failure.Origin = "service"
+pkg queryclient, const OriginTransport api/failure.Origin = "transport"
+pkg queryclient, const TableKindPrimaryResult TableKind = "PrimaryResult"
+pkg queryclient, const TableKindQueryCompletionInformation TableKind = "QueryCompletionInformation"
+pkg queryclient, const TableKindQueryPerfLog TableKind = "QueryPerfLog"
+pkg queryclient, const TableKindQueryPlan TableKind = "QueryPlan"
+pkg queryclient, const TableKindQueryProperties TableKind = "QueryProperties"
+pkg queryclient, const TableKindQueryResult TableKind = "QueryResult"
+pkg queryclient, const TableKindQueryStatus TableKind = "QueryStatus"
+pkg queryclient, const TableKindQueryTraceLog TableKind = "QueryTraceLog"
+pkg queryclient, const TableKindTableOfContents TableKind = "TableOfContents"
+pkg queryclient, const TableKindUnknown TableKind = "Unknown"
+pkg queryclient, func ExponentialBackoff(int, time.Duration, time.Duration) RetryPolicy
+pkg queryclient, func IsManagementCommand(string) bool
+pkg queryclient, func MapRows[T any](*Table, func(Row) T) []T
+pkg queryclient, func New(string, ...ClientOption) (*V2QueryClient, error)
+pkg queryclient, func NoRetry() RetryPolicy
+pkg queryclient, func ParseIngestCommandResult(*QueryResult) (*IngestCommandResult, error)
+pkg queryclient, func TableNames(*QueryResult) []string
+pkg queryclient, func WithClientDetails(ClientDetails) ClientOption
+pkg queryclient, func WithHTTPClient(*net/http.Client) ClientOption
+pkg queryclient, func WithLogger(*log/slog.Logger) ClientOption
+pkg queryclient, func WithManagementTimeout(time.Duration) ClientOption
+pkg queryclient, func WithQueryTimeout(time.Duration) ClientOption
+pkg queryclient, func WithRetryPolicy(RetryPolicy) ClientOption
+pkg queryclient, func WithToken(string) ClientOption
+pkg queryclient, func WithTokenProvider(auth.TokenProvider) ClientOption
+pkg queryclient, func WithTrustAll(bool) ClientOption
+pkg queryclient, method (*ClientRequestProperties) SetOption(string, any) *ClientRequestProperties
+pkg queryclient, method (*ClientRequestProperties) SetParameter(string, any) *ClientRequestProperties
+pkg queryclient, method (*ClientRequestProperties) SetParameterLiteral(string, string) *ClientRequestProperties
+pkg queryclient, method (*IngestCommandError) ClientRequestID() string
+pkg queryclient, method (*IngestCommandError) Error() string
+pkg queryclient, method (*IngestCommandError) ErrorCode() string
+pkg queryclient, method (*IngestCommandError) Failures() []IngestFailure
+pkg queryclient, method (*IngestCommandError) HTTPStatus() int
+pkg queryclient, method (*IngestCommandError) Origin() Origin
+pkg queryclient, method (*IngestCommandError) Permanent() bool
+pkg queryclient, method (*IngestCommandError) Unwrap() error
+pkg queryclient, method (*IngestCommandParseError) ClientRequestID() string
+pkg queryclient, method (*IngestCommandParseError) Error() string
+pkg queryclient, method (*IngestCommandParseError) ErrorCode() string
+pkg queryclient, method (*IngestCommandParseError) HTTPStatus() int
+pkg queryclient, method (*IngestCommandParseError) Origin() Origin
+pkg queryclient, method (*IngestCommandParseError) Permanent() bool
+pkg queryclient, method (*IngestCommandParseError) Unwrap() []error
+pkg queryclient, method (*QueryError) ClientRequestID() string
+pkg queryclient, method (*QueryError) Error() string
+pkg queryclient, method (*QueryError) ErrorCode() string
+pkg queryclient, method (*QueryError) HTTPStatus() int
+pkg queryclient, method (*QueryError) Origin() Origin
+pkg queryclient, method (*QueryError) Permanent() bool
+pkg queryclient, method (*QueryError) RetryAfter() (time.Duration, bool)
+pkg queryclient, method (*QueryError) Unwrap() error
+pkg queryclient, method (*QueryResult) GetTable(string) (*Table, error)
+pkg queryclient, method (*QueryResult) PrimaryResult() *Table
+pkg queryclient, method (*QueryResult) PrimaryResultRaw() *ResultTable
+pkg queryclient, method (*QueryResult) PrimaryResults() []*Table
+pkg queryclient, method (*QueryResult) Scalar() (any, error)
+pkg queryclient, method (*QueryResult) SingleResult() (*Table, error)
+pkg queryclient, method (*QueryResult) SingleRow() (Row, error)
+pkg queryclient, method (*ResultShapeError) Error() string
+pkg queryclient, method (*StreamParseError) Error() string
+pkg queryclient, method (*StreamingQueryResult) Cancelled() bool
+pkg queryclient, method (*StreamingQueryResult) Close() error
+pkg queryclient, method (*StreamingQueryResult) HasErrors() bool
+pkg queryclient, method (*StreamingQueryResult) NextTable() (*StreamingTable, bool, error)
+pkg queryclient, method (*StreamingQueryResult) Table() *StreamingTable
+pkg queryclient, method (*StreamingQueryResult) Version() string
+pkg queryclient, method (*StreamingTable) ColumnNames() []string
+pkg queryclient, method (*StreamingTable) Columns() []ResultColumn
+pkg queryclient, method (*StreamingTable) IsExhausted() bool
+pkg queryclient, method (*StreamingTable) NextRow() (Row, bool, error)
+pkg queryclient, method (*StreamingTable) NextRows(int) ([]Row, error)
+pkg queryclient, method (*StreamingTable) TableID() (int, bool)
+pkg queryclient, method (*StreamingTable) TableKind() TableKind
+pkg queryclient, method (*StreamingTable) TableName() string
+pkg queryclient, method (*Table) ColumnNames() []string
+pkg queryclient, method (*Table) Kind() TableKind
+pkg queryclient, method (*Table) Name() string
+pkg queryclient, method (*Table) Row(int) Row
+pkg queryclient, method (*Table) RowCount() int
+pkg queryclient, method (*Table) RowsWindow(int, int) []Row
+pkg queryclient, method (*Table) TableID() (int, bool)
+pkg queryclient, method (*V2QueryClient) Close() error
+pkg queryclient, method (*V2QueryClient) ExecuteMgmt(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, method (*V2QueryClient) ExecuteQuery(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, method (*V2QueryClient) ExecuteQueryStreaming(context.Context, string, string, *ClientRequestProperties) (*StreamingQueryResult, error)
+pkg queryclient, method (*V2QueryClient) ExecuteReadOnly(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, method (IngestFailure) Kind() FailureKind
+pkg queryclient, method (IngestFailure) WholeCommand() bool
+pkg queryclient, type ClientDetails = ClientDetails
+pkg queryclient, type ClientOption func(*clientConfig)
+pkg queryclient, type ClientRequestProperties struct
+pkg queryclient, type ClientRequestProperties struct, ClientRequestID string
+pkg queryclient, type ClientRequestProperties struct, Dialect string
+pkg queryclient, type ClientRequestProperties struct, Options RequestOptions
+pkg queryclient, type ClientRequestProperties struct, Parameters map[string]any
+pkg queryclient, type Error = Error
+pkg queryclient, type FailureKind string
+pkg queryclient, type IngestCommandError struct
+pkg queryclient, type IngestCommandError struct, Message string
+pkg queryclient, type IngestCommandError struct, Result *IngestCommandResult
+pkg queryclient, type IngestCommandParseError struct
+pkg queryclient, type IngestCommandParseError struct, Cause error
+pkg queryclient, type IngestCommandParseError struct, Message string
+pkg queryclient, type IngestCommandResult struct
+pkg queryclient, type IngestCommandResult struct, Failures []IngestFailure
+pkg queryclient, type IngestCommandResult struct, HasErrors bool
+pkg queryclient, type IngestCommandResult struct, Outcome IngestOutcome
+pkg queryclient, type IngestCommandResult struct, RecordsRecovered *int64
+pkg queryclient, type IngestCommandResult struct, RecordsSkipped *int64
+pkg queryclient, type IngestCommandResult struct, Tablets []IngestTablet
+pkg queryclient, type IngestFailure struct
+pkg queryclient, type IngestFailure struct, Details string
+pkg queryclient, type IngestFailure struct, ErrorCode string
+pkg queryclient, type IngestFailure struct, FailureKind string
+pkg queryclient, type IngestFailure struct, IngestionSourcePath string
+pkg queryclient, type IngestOutcome string
+pkg queryclient, type IngestTablet struct
+pkg queryclient, type IngestTablet struct, ContainerID string
+pkg queryclient, type IngestTablet struct, RowsIngested int64
+pkg queryclient, type IngestTablet struct, TabletID string
+pkg queryclient, type Origin = Origin
+pkg queryclient, type QueryClient interface
+pkg queryclient, type QueryClient interface, Close() error
+pkg queryclient, type QueryClient interface, ExecuteMgmt(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, type QueryClient interface, ExecuteQuery(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, type QueryClient interface, ExecuteQueryStreaming(context.Context, string, string, *ClientRequestProperties) (*StreamingQueryResult, error)
+pkg queryclient, type QueryClient interface, ExecuteReadOnly(context.Context, string, string, *ClientRequestProperties) (*QueryResult, error)
+pkg queryclient, type QueryError struct
+pkg queryclient, type QueryError struct, Cause error
+pkg queryclient, type QueryError struct, Code string
+pkg queryclient, type QueryError struct, Message string
+pkg queryclient, type QueryError struct, RequestID string
+pkg queryclient, type QueryError struct, StatusCode int
+pkg queryclient, type QueryResult struct
+pkg queryclient, type QueryResult struct, Tables []ResultTable
+pkg queryclient, type RequestOptions map[string]any
+pkg queryclient, type ResultColumn struct
+pkg queryclient, type ResultColumn struct, ColumnName string
+pkg queryclient, type ResultColumn struct, ColumnType string
+pkg queryclient, type ResultColumn struct, DataType string
+pkg queryclient, type ResultShapeError struct
+pkg queryclient, type ResultShapeError struct, Message string
+pkg queryclient, type ResultTable struct
+pkg queryclient, type ResultTable struct, Columns []ResultColumn
+pkg queryclient, type ResultTable struct, Rows [][]encoding/json.RawMessage
+pkg queryclient, type ResultTable struct, TableID *int
+pkg queryclient, type ResultTable struct, TableKind TableKind
+pkg queryclient, type ResultTable struct, TableName string
+pkg queryclient, type RetryPolicy = RetryPolicy
+pkg queryclient, type Row interface
+pkg queryclient, type Row interface, ColumnNames() []string
+pkg queryclient, type Row interface, GetBool(string) (*bool, error)
+pkg queryclient, type Row interface, GetDouble(string) (*float64, error)
+pkg queryclient, type Row interface, GetDuration(string) (*time.Duration, error)
+pkg queryclient, type Row interface, GetInstant(string) (*time.Time, error)
+pkg queryclient, type Row interface, GetLong(string) (*int64, error)
+pkg queryclient, type Row interface, GetObject(string) (any, error)
+pkg queryclient, type Row interface, GetParsed(string) (any, error)
+pkg queryclient, type Row interface, GetRawJSON(string) ([]byte, error)
+pkg queryclient, type Row interface, GetString(string) (*string, error)
+pkg queryclient, type Row interface, IsNull(string) (bool, error)
+pkg queryclient, type StreamParseError struct
+pkg queryclient, type StreamParseError struct, Message string
+pkg queryclient, type StreamingQueryResult struct
+pkg queryclient, type StreamingTable struct
+pkg queryclient, type Table struct
+pkg queryclient, type TableKind string
+pkg queryclient, type V2QueryClient struct
+pkg queryclient, var ErrClosed error
+pkg queryclient, var ErrColumnNotFound error
+pkg queryclient, var ErrStaleTable error
+pkg queryclient, var ErrTypeMismatch error

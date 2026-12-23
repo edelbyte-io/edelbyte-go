@@ -1,0 +1,409 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "Id",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "SourceKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Tag",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StartedOn",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Database",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Namespace",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Table",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "Principal",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "IngestionProperties",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Duration",
+          "DataType": "TimeSpan",
+          "ColumnType": "timespan"
+        },
+        {
+          "ColumnName": "FailureDetails",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        }
+      ],
+      "Rows": [
+        [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000001",
+          "DirectIngestQueuedForSize",
+          "nightly-2026-11-03",
+          "2026-11-03T10:00:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "00000000-0000-0000-0000-000000000000",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "InProgress",
+          "00:05:00",
+          null
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000002",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:00:05.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000002",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01.5000000",
+          null
+        ],
+        [
+          "0c1d2e3f-4a5b-4c6d-8e7f-90a1b2c3d4e5",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000003",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:00:10.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000003",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.2500000",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 3: expected 3 fields, found 2",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000004",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T09:00:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000004",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.5000000",
+          {
+            "error_code": "ServiceUnavailable",
+            "error_details": "no room",
+            "failure_kind": "Transient"
+          }
+        ],
+        [
+          "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000005",
+          "DirectIngestQueuedForThrottling",
+          "nightly-2026-11-03",
+          "2026-11-03T10:01:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "00000000-0000-0000-0000-000000000000",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "InProgress",
+          "00:04:00",
+          null
+        ],
+        [
+          "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000006",
+          "DirectIngestQueued",
+          "nightly-2026-11-03",
+          "2026-11-03T10:02:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "00000000-0000-0000-0000-000000000000",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "InProgress",
+          "00:03:00",
+          null
+        ],
+        [
+          "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000006",
+          "DirectIngestQueued",
+          "nightly-2026-11-03",
+          "2026-11-03T10:02:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000006",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:02:30",
+          null
+        ],
+        [
+          "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000007",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:03:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000007",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01",
+          null
+        ],
+        [
+          "3c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000007",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:03:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000007",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01",
+          null
+        ],
+        [
+          "4d5e6f7a-8b9c-4d0e-9f2a-3b4c5d6e7f80",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000008",
+          "DirectIngestQueuedForSomethingNew",
+          "nightly-2026-11-03",
+          "2026-11-03T10:04:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000008",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Paused",
+          "00:01:00",
+          null
+        ],
+        [
+          "5e6f7a8b-9c0d-4e1f-8a3b-4c5d6e7f8091",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000009",
+          "DirectIngest",
+          "other",
+          "2026-11-03T10:05:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000009",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01",
+          null
+        ],
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000010",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:06:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000010",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.1000000",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 1",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000011",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:07:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000011",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.1000000",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 2",
+            "failure_kind": "Permanent"
+          }
+        ]
+      ]
+    }
+  ]
+}

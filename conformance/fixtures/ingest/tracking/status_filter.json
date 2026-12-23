@@ -1,0 +1,261 @@
+{
+  "queryCases": [
+    {
+      "name": "tag and start time: the id, the tag and the start five minutes earlier",
+      "result": {
+        "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+        "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "submissionStatus": "queued",
+        "tracking": "full",
+        "database": "db",
+        "table": "t",
+        "tag": "nightly",
+        "enqueueStartedAt": "2026-11-26T10:05:00Z"
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc"
+      ]
+    },
+    {
+      "name": "no tag: no tag term",
+      "result": {
+        "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+        "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "submissionStatus": "queued",
+        "tracking": "full",
+        "database": "db",
+        "table": "t",
+        "enqueueStartedAt": "2026-11-26T10:05:00Z"
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc"
+      ]
+    },
+    {
+      "name": "no start time: no time term",
+      "result": {
+        "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+        "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "submissionStatus": "queued",
+        "tracking": "full",
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and Tag == \"nightly\" | order by StartedOn desc"
+      ]
+    },
+    {
+      "name": "a namespaced table: the split scope",
+      "result": {
+        "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+        "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "submissionStatus": "queued",
+        "tracking": "full",
+        "database": "db",
+        "table": "sales::api::events",
+        "tag": "nightly",
+        "enqueueStartedAt": "2026-11-26T10:05:00Z"
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='sales::api' and Table=='events' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc"
+      ]
+    }
+  ],
+  "waitCases": [
+    {
+      "name": "another request's terminal row does not end it; its own does, on the same narrowed command",
+      "timeoutSeconds": 60,
+      "values": {
+        "result": {
+          "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+          "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+          "submissionStatus": "queued",
+          "tracking": "full",
+          "database": "db",
+          "table": "t",
+          "tag": "nightly",
+          "enqueueStartedAt": "2026-11-26T10:05:00Z"
+        }
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+              "RequestId": "{prefix}.ingest;1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:04:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+              "RequestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:05:00Z"
+            },
+            {
+              "Id": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+              "RequestId": "{prefix}.ingest;1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:04:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        10,
+        20
+      ],
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b) and Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc"
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 20,
+        "timedOut": false,
+        "found": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ],
+        "pending": [],
+        "statusIds": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ]
+      }
+    },
+    {
+      "name": "a completed failuresAndQueued result returns at once with no command",
+      "timeoutSeconds": 60,
+      "values": {
+        "result": {
+          "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+          "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+          "submissionStatus": "completed",
+          "tracking": "failuresAndQueued",
+          "database": "db",
+          "table": "t",
+          "tag": "nightly",
+          "enqueueStartedAt": "2026-11-26T10:05:00Z"
+        }
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedCommands": [],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 0,
+        "timedOut": false,
+        "found": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ],
+        "pending": [],
+        "statusIds": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ],
+        "settled": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ]
+      }
+    },
+    {
+      "name": "a completed full result returns at once with no command",
+      "timeoutSeconds": 60,
+      "values": {
+        "result": {
+          "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+          "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+          "submissionStatus": "completed",
+          "tracking": "full",
+          "database": "db",
+          "table": "t",
+          "tag": "nightly",
+          "enqueueStartedAt": "2026-11-26T10:05:00Z"
+        }
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedCommands": [],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 0,
+        "timedOut": false,
+        "found": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ],
+        "pending": [],
+        "statusIds": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ],
+        "settled": [
+          "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b"
+        ]
+      }
+    },
+    {
+      "name": "a failuresOnly result is refused before any request",
+      "timeoutSeconds": 60,
+      "values": {
+        "result": {
+          "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+          "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+          "submissionStatus": "queued",
+          "tracking": "failuresOnly",
+          "database": "db",
+          "table": "t",
+          "tag": "nightly",
+          "enqueueStartedAt": "2026-11-26T10:05:00Z"
+        }
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedCommands": [],
+      "expectedReturn": {
+        "kind": "refused",
+        "text": "waitNeedsTracking"
+      }
+    },
+    {
+      "name": "a completed failuresOnly result is refused before any request",
+      "timeoutSeconds": 60,
+      "values": {
+        "result": {
+          "sourceId": "4b1d2c3e-5f60-4718-8a9b-0c1d2e3f4a5b",
+          "requestId": "{prefix}.ingest;6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+          "submissionStatus": "completed",
+          "tracking": "failuresOnly",
+          "database": "db",
+          "table": "t",
+          "tag": "nightly",
+          "enqueueStartedAt": "2026-11-26T10:05:00Z"
+        }
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedCommands": [],
+      "expectedReturn": {
+        "kind": "refused",
+        "text": "waitNeedsTracking"
+      }
+    }
+  ]
+}

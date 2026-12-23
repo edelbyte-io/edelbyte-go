@@ -1,0 +1,509 @@
+{
+  "cases": [
+    {
+      "name": "query: default A, call B",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "query: default A, no call database",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": null,
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "query: default A, call database with whitespace",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "query: default A, blank call database",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  ",
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "query: no default, call B",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "query: no default, no call database",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "query: no default, empty call database",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "query: no default, blank call database",
+      "kind": "query",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "command: default A, call B",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "command: default A, no call database",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": null,
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "command: default A, call database with whitespace",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "command: default A, blank call database",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "  ",
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "command: no default, call B",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "command: no default, no call database",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "command: no default, empty call database",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "command: no default, blank call database",
+      "kind": "command",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyQuery: default A, call B",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyQuery: default A, no call database",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": null,
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "readOnlyQuery: default A, call database with whitespace",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyQuery: default A, blank call database",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  ",
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "readOnlyQuery: no default, call B",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyQuery: no default, no call database",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyQuery: no default, empty call database",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyQuery: no default, blank call database",
+      "kind": "readOnlyQuery",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyCommand: default A, call B",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyCommand: default A, no call database",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": null,
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "readOnlyCommand: default A, call database with whitespace",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyCommand: default A, blank call database",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": "A",
+      "database": "  ",
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "readOnlyCommand: no default, call B",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "readOnlyCommand: no default, no call database",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyCommand: no default, empty call database",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "readOnlyCommand: no default, blank call database",
+      "kind": "readOnlyCommand",
+      "csl": ".show tables",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "streaming: default A, call B",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "streaming: default A, no call database",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": null,
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "streaming: default A, call database with whitespace",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "streaming: default A, blank call database",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": "A",
+      "database": "  ",
+      "expect": {
+        "db": "A"
+      }
+    },
+    {
+      "name": "streaming: no default, call B",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "streaming: no default, no call database",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "streaming: no default, empty call database",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "streaming: no default, blank call database",
+      "kind": "streaming",
+      "csl": "print 1",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "command before the database exists: .create database X",
+      "kind": "command",
+      "csl": ".create database X",
+      "defaultDatabase": null,
+      "database": "X",
+      "expect": {
+        "db": "X"
+      }
+    },
+    {
+      "name": "command before the database exists: .create table T (x:int)",
+      "kind": "command",
+      "csl": ".create table T (x:int)",
+      "defaultDatabase": null,
+      "database": "X",
+      "expect": {
+        "db": "X"
+      }
+    },
+    {
+      "name": "command before the database exists: .show databases",
+      "kind": "command",
+      "csl": ".show databases",
+      "defaultDatabase": null,
+      "database": "X",
+      "expect": {
+        "db": "X"
+      }
+    },
+    {
+      "name": "ingest: database B",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "B",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "ingest: database with whitespace",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "  B\n",
+      "expect": {
+        "db": "B"
+      }
+    },
+    {
+      "name": "ingest: no database",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "ingest: empty database",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "ingest: blank database",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "  ",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "ingest: no table",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "B",
+      "table": null,
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "ingest: empty table",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "B",
+      "table": "",
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "name": "ingest: blank table",
+      "kind": "ingest",
+      "defaultDatabase": null,
+      "database": "B",
+      "table": "  ",
+      "expect": {
+        "refused": true
+      }
+    }
+  ]
+}

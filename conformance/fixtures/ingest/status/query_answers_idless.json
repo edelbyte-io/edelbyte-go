@@ -1,0 +1,38 @@
+{
+  "response": "fixtures/ingest/status/query_response__idless_request.json",
+  "cases": [
+    {
+      "name": "by tag: one entry per request sent without an id, from its newest row",
+      "input": {
+        "tag": "nightly-2026-11-03"
+      },
+      "answerRows": [
+        0,
+        1,
+        2
+      ],
+      "entries": [
+        {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "tag": "nightly-2026-11-03",
+          "status": "failed",
+          "otherStatus": null,
+          "sourceKind": "inline",
+          "otherSourceKind": null,
+          "errorCode": "BadRequest_ParseError",
+          "errorDetails": "line 2"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "tag": "nightly-2026-11-03",
+          "status": "failed",
+          "otherStatus": null,
+          "sourceKind": "inline",
+          "otherSourceKind": null,
+          "errorCode": "BadRequest_ParseError",
+          "errorDetails": "line 1"
+        }
+      ]
+    }
+  ]
+}

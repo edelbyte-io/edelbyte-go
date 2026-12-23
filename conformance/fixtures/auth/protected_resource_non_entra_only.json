@@ -1,0 +1,8 @@
+{
+  "resource": "https://cluster.example.edelbyte.cloud",
+  "authorization_servers": [
+    "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_ExamplePool",
+    "https://accounts.google.com"
+  ],
+  "bearer_methods_supported": ["header"]
+}

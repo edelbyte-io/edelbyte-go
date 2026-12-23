@@ -1,0 +1,82 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TabletId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ContainerId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "RowsIngested",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "HasErrors",
+          "DataType": "Boolean",
+          "ColumnType": "bool"
+        },
+        {
+          "ColumnName": "RecordsSkipped",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "RecordsRecovered",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        }
+      ],
+      "Rows": [
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000",
+          0,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_1",
+      "Columns": [
+        {
+          "ColumnName": "IngestionSourcePath",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ErrorCode",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Details",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "FailureKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+          "BadRequest",
+          "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records",
+          "Permanent"
+        ]
+      ]
+    }
+  ]
+}

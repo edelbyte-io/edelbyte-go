@@ -1,0 +1,19 @@
+# gitleaks rules for this repository: the default rules, with reviewed exceptions for test data.
+# Each exception names one file and one value, so the rest of that file is still scanned.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Deterministic test key of the OrgService signing-input conformance fixture (not engine-real, see its _comment); every SDK signs with it byte for byte"
+condition = "AND"
+paths = ['''(^|/)conformance/fixtures/auth/dpat_assertion_signing_input\.json$''']
+regexTarget = "line"
+regexes = ['''"testPrivateKeyPkcs8Pem":''']
+
+[[allowlists]]
+description = "The same fake JWT in the Go auth test, whose signature is the word 'signature'"
+condition = "AND"
+paths = ['''(^|/)auth/orgservice_dpat_test\.go$''']
+regexTarget = "line"
+regexes = ['''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJodW1hbiJ9\.c2lnbmF0dXJl''']

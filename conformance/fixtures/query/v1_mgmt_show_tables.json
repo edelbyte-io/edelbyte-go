@@ -1,0 +1,17 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        { "ColumnName": "TableName",    "DataType": "String", "ColumnType": "string" },
+        { "ColumnName": "DatabaseName", "DataType": "String", "ColumnType": "string" },
+        { "ColumnName": "Folder",       "DataType": "String", "ColumnType": "string" },
+        { "ColumnName": "DocString",    "DataType": "String", "ColumnType": "string" }
+      ],
+      "Rows": [
+        ["Events",  "Samples", "Telemetry", "Raw event stream"],
+        ["Devices", "Samples", "Inventory", null]
+      ]
+    }
+  ]
+}

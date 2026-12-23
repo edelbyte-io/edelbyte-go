@@ -1,0 +1,154 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "Id",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "SourceKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Tag",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StartedOn",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Database",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Namespace",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Table",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "Principal",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "IngestionProperties",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Duration",
+          "DataType": "TimeSpan",
+          "ColumnType": "timespan"
+        },
+        {
+          "ColumnName": "FailureDetails",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        }
+      ],
+      "Rows": [
+        [
+          "25e99594-3d51-4703-94e5-c2f6b4968d25",
+          "EBCS.ingest;f36556d2-59f5-49d0-87ca-383ef8d7053b",
+          "DirectIngest",
+          "nightly-2026-11-26",
+          "2026-11-26T16:07:18.6108557Z",
+          "db1",
+          "",
+          "t1",
+          "3ea110f5-c5c8-4130-b472-6eb50c2a6a74",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01.2036930",
+          null
+        ],
+        [
+          "de8fb17f-f891-4889-8f59-d6ab12ef2724",
+          "EBCS.ingest;0cc9fed2-a28f-4b76-af6b-a5f60dd274b1",
+          "DirectIngest",
+          "nightly-2026-11-26",
+          "2026-11-26T16:07:16.7673069Z",
+          "db1",
+          "",
+          "t1",
+          "89373f72-a5b8-42bb-899b-f771660ef336",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01.2161796",
+          null
+        ],
+        [
+          "9334bb6a-ac98-4d25-85c9-7e8d388eedd3",
+          "EBCS.ingest;f7c3a41d-e68b-4aee-a615-680018d9ed3e",
+          "DirectIngestQueuedForSize",
+          "nightly-2026-11-26",
+          "2026-11-26T16:07:05.2233078Z",
+          "db1",
+          "",
+          "t1",
+          "00000000-0000-0000-0000-000000000000",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip",
+            "transform": null
+          },
+          "InProgress",
+          "00:00:16.0335841",
+          null
+        ]
+      ]
+    }
+  ]
+}

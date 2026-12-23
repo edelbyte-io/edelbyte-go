@@ -1,0 +1,159 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TabletId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ContainerId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "RowsIngested",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "HasErrors",
+          "DataType": "Boolean",
+          "ColumnType": "bool"
+        },
+        {
+          "ColumnName": "RecordsSkipped",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "RecordsRecovered",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        }
+      ],
+      "Rows": [
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000",
+          0,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_1",
+      "Columns": [
+        {
+          "ColumnName": "IngestionSourcePath",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ErrorCode",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Details",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "FailureKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "https://storage.example/batch/2026-08-23/part-0002.json.gz",
+          "BadRequest",
+          "Bad request: Parse error in chunk #0: invalid UTF-8 sequence at record 17",
+          "Permanent"
+        ],
+        [
+          "https://storage.example/batch/2026-08-23/part-0003.json.gz",
+          "Unavailable",
+          "Source fetch failed: connect timeout after 30s",
+          "Transient"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_2",
+      "Columns": [
+        {
+          "ColumnName": "Value",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ],
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_3",
+      "Columns": [
+        {
+          "ColumnName": "Ordinal",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "Kind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Id",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "PrettyName",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          0,
+          "QueryResult",
+          "PrimaryResult",
+          "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "PrimaryResult"
+        ],
+        [
+          1,
+          "QueryResult",
+          "PrimaryResult",
+          "2b1a0f9e-8d7c-4b6a-8f5e-4d3c2b1a0f9e",
+          "Failures"
+        ],
+        [
+          2,
+          "QueryProperties",
+          "@ExtendedProperties",
+          "4b3a2f1e-0d9c-4b8a-8798-6f5e4d3c2b1a",
+          ""
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "Id",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Tag",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StartedOn",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Database",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Table",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "Principal",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "IngestionProperties",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Duration",
+          "DataType": "TimeSpan",
+          "ColumnType": "timespan"
+        },
+        {
+          "ColumnName": "FailureDetails",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        }
+      ],
+      "Rows": [
+        [
+          "9b433700-7339-43c3-bb90-88533223153d",
+          "EBCS.ingest;ca32d005-c103-4379-9dc6-1fe6d73ec294",
+          "e2e-831c4e00",
+          "2026-11-03T16:36:10.199945Z",
+          "db1",
+          "nosuchtable_831c4e00",
+          "96ae37a1-ea53-4ea0-affe-7ecbd6469ea4",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.0014369",
+          {
+            "error_code": "NotFound",
+            "error_details": "table not found: 'nosuchtable_831c4e00'",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "bf1bbe41-4eea-4770-86ca-3eed308db9f1",
+          "EBCS.ingest;bf1bbe41-4eea-4770-86ca-3eed308db9f1",
+          "e2e-831c4e00",
+          "2026-11-03T16:35:35.5202432Z",
+          "db1",
+          "tracking_831c4e00",
+          "c45ba096-d971-4de1-be9a-7a7a8f557e38",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:25.3904787",
+          null
+        ],
+        [
+          "87b29ae5-c6ad-4b67-ae18-6350cc7e2fdf",
+          "EBCS.ingest;87b29ae5-c6ad-4b67-ae18-6350cc7e2fdf",
+          "e2e-831c4e00",
+          "2026-11-03T16:35:30.2172402Z",
+          "db1",
+          "tracking_831c4e00",
+          "641241b5-169d-431b-9ce4-28440aaf2d69",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Succeeded",
+          "00:00:01.2621304",
+          null
+        ]
+      ]
+    }
+  ]
+}

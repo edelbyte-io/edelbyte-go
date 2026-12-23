@@ -1,0 +1,6 @@
+# Conformance fixtures are a byte-stable single source of truth.
+# Force LF so byte lengths / hashes are identical on every platform and CI runner.
+* text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf

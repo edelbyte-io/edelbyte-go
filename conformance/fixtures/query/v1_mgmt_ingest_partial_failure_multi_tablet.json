@@ -1,0 +1,167 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TabletId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ContainerId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "RowsIngested",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "HasErrors",
+          "DataType": "Boolean",
+          "ColumnType": "bool"
+        },
+        {
+          "ColumnName": "RecordsSkipped",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "RecordsRecovered",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        }
+      ],
+      "Rows": [
+        [
+          "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+          "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+          51203,
+          true,
+          4,
+          2
+        ],
+        [
+          "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+          "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+          27747,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_1",
+      "Columns": [
+        {
+          "ColumnName": "IngestionSourcePath",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ErrorCode",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Details",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "FailureKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "https://storage.example/batch/2026-08-23/part-0011.json.gz",
+          "NotFound",
+          "Source not found: https://storage.example/batch/2026-08-23/part-0011.json.gz",
+          "Permanent"
+        ],
+        [
+          "https://storage.example/batch/2026-08-23/part-0012.json.gz",
+          "Throttled",
+          "Source fetch throttled by storage after 3 attempts",
+          "Transient"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_2",
+      "Columns": [
+        {
+          "ColumnName": "Value",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ],
+        [
+          "{\"Visualization\":null,\"Title\":null,\"XColumn\":null,\"Series\":null,\"YColumns\":null,\"AnomalyColumns\":null,\"XTitle\":null,\"YTitle\":null,\"XAxis\":null,\"YAxis\":null,\"Legend\":null,\"YSplit\":null,\"Accumulate\":false,\"IsQuerySorted\":false,\"Kind\":null,\"Ymin\":\"NaN\",\"Ymax\":\"NaN\",\"Xmin\":null,\"Xmax\":null}"
+        ]
+      ]
+    },
+    {
+      "TableName": "Table_3",
+      "Columns": [
+        {
+          "ColumnName": "Ordinal",
+          "DataType": "Int64",
+          "ColumnType": "long"
+        },
+        {
+          "ColumnName": "Kind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Name",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Id",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "PrettyName",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          0,
+          "QueryResult",
+          "PrimaryResult",
+          "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b",
+          "PrimaryResult"
+        ],
+        [
+          1,
+          "QueryResult",
+          "PrimaryResult",
+          "5b4a3f2e-1d0c-4b9a-8f8e-7d6c5b4a3f2e",
+          "Failures"
+        ],
+        [
+          2,
+          "QueryProperties",
+          "@ExtendedProperties",
+          "a5b4c3d2-e1f0-4a9b-8c8d-7e6f5a4b3c2d",
+          ""
+        ]
+      ]
+    }
+  ]
+}

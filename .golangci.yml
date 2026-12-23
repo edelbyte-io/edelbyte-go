@@ -1,0 +1,123 @@
+# golangci-lint configuration for the Edelbyte Go SDK: one module (go.edelbyte.io/sdk) plus the
+# nested modules auth/e2e, query/e2e, ingest/e2e and samples/*. `make lint` runs it on all of them.
+#
+# Schema v2, which the v2 binary requires and the v1 binary cannot read. Keep the
+# version pinned in the CI workflow in step with it, or CI and a local run disagree
+# about whether the config is even valid.
+#
+# Philosophy: a sensible, low-noise default set. Enable the linters that catch real
+# correctness/hygiene issues plus the two formatters we standardize on (gofmt +
+# goimports). Opinionated/noisy linters (gochecknoglobals, wsl, funlen, lll) stay off
+# so the gate stays signal-rich. gosimple is absent because v2 folded it into
+# staticcheck.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+  settings:
+    # The layers of the SDK module, tests included: auth stands alone; api uses only internal;
+    # query and ingest use api, auth and internal but not each other; internal uses only api.
+    # deny matches by prefix; each client package is listed by name as well, so that no rule
+    # depends on how a path prefix is read. The rules also cover the e2e modules below auth, query
+    # and ingest. ingest/e2e checks ingested rows with a query, so the ingest rule leaves it out.
+    depguard:
+      rules:
+        api:
+          files: ["**/api/**"]
+          deny:
+            - pkg: go.edelbyte.io/sdk/auth
+              desc: "layer rule api: api imports no SDK package outside api and internal"
+            - pkg: go.edelbyte.io/sdk/query
+              desc: "layer rule api: api imports no SDK package outside api and internal"
+            - pkg: go.edelbyte.io/sdk/queryclient
+              desc: "layer rule api: api imports no SDK package outside api and internal"
+            - pkg: go.edelbyte.io/sdk/ingest
+              desc: "layer rule api: api imports no SDK package outside api and internal"
+            - pkg: go.edelbyte.io/sdk/ingestclient
+              desc: "layer rule api: api imports no SDK package outside api and internal"
+        auth:
+          files: ["**/auth/**"]
+          deny:
+            - pkg: go.edelbyte.io/sdk/api
+              desc: "layer rule auth: auth imports no other SDK package"
+            - pkg: go.edelbyte.io/sdk/internal
+              desc: "layer rule auth: auth imports no other SDK package"
+            - pkg: go.edelbyte.io/sdk/query
+              desc: "layer rule auth: auth imports no other SDK package"
+            - pkg: go.edelbyte.io/sdk/queryclient
+              desc: "layer rule auth: auth imports no other SDK package"
+            - pkg: go.edelbyte.io/sdk/ingest
+              desc: "layer rule auth: auth imports no other SDK package"
+            - pkg: go.edelbyte.io/sdk/ingestclient
+              desc: "layer rule auth: auth imports no other SDK package"
+        query:
+          files: ["**/queryclient/**", "**/query/**"]
+          deny:
+            - pkg: go.edelbyte.io/sdk/ingest
+              desc: "layer rule query: query does not import ingest"
+            - pkg: go.edelbyte.io/sdk/ingestclient
+              desc: "layer rule query: query does not import ingest"
+        ingest:
+          files: ["**/ingestclient/**", "**/ingest/**", "!**/ingest/e2e/**"]
+          deny:
+            - pkg: go.edelbyte.io/sdk/query
+              desc: "layer rule ingest: ingest does not import query"
+            - pkg: go.edelbyte.io/sdk/queryclient
+              desc: "layer rule ingest: ingest does not import query"
+        internal:
+          files: ["**/internal/**"]
+          deny:
+            - pkg: go.edelbyte.io/sdk/auth
+              desc: "layer rule internal: internal imports only api and other internal packages"
+            - pkg: go.edelbyte.io/sdk/query
+              desc: "layer rule internal: internal imports only api and other internal packages"
+            - pkg: go.edelbyte.io/sdk/queryclient
+              desc: "layer rule internal: internal imports only api and other internal packages"
+            - pkg: go.edelbyte.io/sdk/ingest
+              desc: "layer rule internal: internal imports only api and other internal packages"
+            - pkg: go.edelbyte.io/sdk/ingestclient
+              desc: "layer rule internal: internal imports only api and other internal packages"
+    errcheck:
+      # Don't flag the common, intentionally-ignored Close()/Write() patterns.
+      check-type-assertions: false
+      check-blank: false
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      # Test files: allow unchecked errors in obviously-safe test scaffolding.
+      - linters:
+          - errcheck
+        path: _test\.go
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      # Group our own module path imports in their own block.
+      local-prefixes:
+        - go.edelbyte.io/sdk
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

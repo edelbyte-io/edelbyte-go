@@ -1,0 +1,161 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "Id",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "SourceKind",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Tag",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StartedOn",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Database",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Namespace",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Table",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "ServiceCorrelationId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "Principal",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "IngestionProperties",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        },
+        {
+          "ColumnName": "Status",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Duration",
+          "DataType": "TimeSpan",
+          "ColumnType": "timespan"
+        },
+        {
+          "ColumnName": "FailureDetails",
+          "DataType": "Object",
+          "ColumnType": "dynamic"
+        }
+      ],
+      "Rows": [
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000011",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:07:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000011",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.1000000",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 2",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000010",
+          "DirectIngest",
+          "nightly-2026-11-03",
+          "2026-11-03T10:06:00.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "11111111-2222-4333-8444-000000000010",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "Failed",
+          "00:00:00.1000000",
+          {
+            "error_code": "BadRequest_ParseError",
+            "error_details": "line 1",
+            "failure_kind": "Permanent"
+          }
+        ],
+        [
+          "00000000-0000-0000-0000-000000000000",
+          "{prefix}.ingest;00000000-0000-4000-8000-000000000010",
+          "DirectIngestQueuedForSize",
+          "nightly-2026-11-03",
+          "2026-11-03T10:05:30.0000000Z",
+          "sales",
+          "sales::api",
+          "events",
+          "00000000-0000-0000-0000-000000000000",
+          {
+            "provider": "entra",
+            "kind": "user",
+            "moniker": "user@example.com"
+          },
+          {
+            "format": "csv",
+            "ignore_first_record": true,
+            "compression": "gzip"
+          },
+          "InProgress",
+          "00:00:30",
+          null
+        ]
+      ]
+    }
+  ]
+}

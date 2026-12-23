@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "name": "429 delta 1",
+      "status": 429,
+      "retryAfter": "1",
+      "expect": {
+        "seconds": 1
+      }
+    },
+    {
+      "name": "429 delta 0",
+      "status": 429,
+      "retryAfter": "0",
+      "expect": {
+        "seconds": 0
+      }
+    },
+    {
+      "name": "429 large delta kept as given",
+      "status": 429,
+      "retryAfter": "86400",
+      "expect": {
+        "seconds": 86400
+      }
+    },
+    {
+      "name": "429 HTTP date 30 s ahead",
+      "status": 429,
+      "retryAfter": {
+        "dateOffsetSeconds": 30
+      },
+      "expect": {
+        "seconds": 30,
+        "toleranceSeconds": 5
+      }
+    },
+    {
+      "name": "429 HTTP date in the past",
+      "status": 429,
+      "retryAfter": {
+        "dateOffsetSeconds": -30
+      },
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "429 negative",
+      "status": 429,
+      "retryAfter": "-5",
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "429 unparseable",
+      "status": 429,
+      "retryAfter": "abc",
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "429 no header",
+      "status": 429,
+      "retryAfter": null,
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "503 delta 2",
+      "status": 503,
+      "retryAfter": "2",
+      "expect": {
+        "seconds": 2
+      }
+    },
+    {
+      "name": "503 HTTP date 30 s ahead",
+      "status": 503,
+      "retryAfter": {
+        "dateOffsetSeconds": 30
+      },
+      "expect": {
+        "seconds": 30,
+        "toleranceSeconds": 5
+      }
+    },
+    {
+      "name": "503 HTTP date in the past",
+      "status": 503,
+      "retryAfter": {
+        "dateOffsetSeconds": -30
+      },
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "503 no header",
+      "status": 503,
+      "retryAfter": null,
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "500 is not a backpressure answer",
+      "status": 500,
+      "retryAfter": "1",
+      "expect": {
+        "absent": true
+      }
+    },
+    {
+      "name": "400 is not a backpressure answer",
+      "status": 400,
+      "retryAfter": "1",
+      "expect": {
+        "absent": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "resource": "https://cluster.example.edelbyte.cloud",
+  "authorization_servers": [
+    "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+  ],
+  "scopes_supported": [
+    "https://edelbyte.example.com/.default",
+    "https://edelbyte.example.com/access_as_user"
+  ],
+  "bearer_methods_supported": ["header"]
+}

@@ -1,0 +1,78 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "QueryProperties",
+    "TableName": "@ExtendedProperties",
+    "Columns": [
+      { "ColumnName": "TableId", "ColumnType": "int" },
+      { "ColumnName": "Key",     "ColumnType": "string" },
+      { "ColumnName": "Value",   "ColumnType": "dynamic" }
+    ],
+    "Rows": [
+      [1, "Visualization", {"Visualization": null}]
+    ]
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 1,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "Name", "ColumnType": "string" },
+      { "ColumnName": "Age",  "ColumnType": "long" }
+    ],
+    "Rows": [
+      ["alpha", 30],
+      ["bravo", 25]
+    ]
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 2,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "City",  "ColumnType": "string" },
+      { "ColumnName": "Count", "ColumnType": "long" }
+    ],
+    "Rows": [
+      ["atlantic", 42]
+    ]
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 3,
+    "TableKind": "QueryCompletionInformation",
+    "TableName": "QueryCompletionInformation",
+    "Columns": [
+      { "ColumnName": "Timestamp",        "ColumnType": "datetime" },
+      { "ColumnName": "ClientActivityId", "ColumnType": "string" },
+      { "ColumnName": "Level",            "ColumnType": "int" }
+    ],
+    "Rows": [
+      ["2026-01-01T00:00:00Z", "EBG.conformance;00000000-0000-0000-0000-000000000002", 4]
+    ]
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 4,
+    "TableKind": "TableOfContents",
+    "TableName": "TableOfContents",
+    "Columns": [
+      { "ColumnName": "Ordinal",    "ColumnType": "long" },
+      { "ColumnName": "Kind",       "ColumnType": "string" },
+      { "ColumnName": "Name",       "ColumnType": "string" },
+      { "ColumnName": "Id",         "ColumnType": "string" },
+      { "ColumnName": "PrettyName", "ColumnType": "string" }
+    ],
+    "Rows": [
+      [0, "QueryProperties",             "@ExtendedProperties",        "", ""],
+      [1, "QueryResult",                 "PrimaryResult",              "", ""],
+      [2, "QueryResult",                 "PrimaryResult",              "", ""],
+      [3, "QueryCompletionInformation",  "QueryCompletionInformation", "", ""]
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

@@ -1,0 +1,17 @@
+{
+  "realm": "keycloaktcdemo",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 300,
+  "clients": [
+    {
+      "clientId": "product-service",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "clienT-sEcR@7",
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect"
+    }
+  ]
+}

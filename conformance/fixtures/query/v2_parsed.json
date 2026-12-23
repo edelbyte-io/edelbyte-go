@@ -1,0 +1,17 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "Meta",  "ColumnType": "dynamic" },
+      { "ColumnName": "Empty", "ColumnType": "dynamic" }
+    ],
+    "Rows": [
+      [{"n": 9223372036854775807, "s": "x"}, null]
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

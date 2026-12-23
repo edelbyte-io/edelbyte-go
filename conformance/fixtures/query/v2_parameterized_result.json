@@ -1,0 +1,17 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "City",       "ColumnType": "string" },
+      { "ColumnName": "EventCount", "ColumnType": "long" }
+    ],
+    "Rows": [
+      ["ATLANTIC SOUTH", 42]
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

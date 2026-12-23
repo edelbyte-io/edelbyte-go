@@ -1,0 +1,30 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "Count", "ColumnType": "long" }
+    ],
+    "Rows": [
+      [42]
+    ]
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 1,
+    "TableKind": "QueryCompletionInformation",
+    "TableName": "QueryCompletionInformation",
+    "Columns": [
+      { "ColumnName": "Timestamp",        "ColumnType": "datetime" },
+      { "ColumnName": "ClientActivityId", "ColumnType": "string" },
+      { "ColumnName": "Level",            "ColumnType": "int" }
+    ],
+    "Rows": [
+      ["2026-01-01T00:00:00Z", "EBG.conformance;00000000-0000-0000-0000-000000000003", 4]
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

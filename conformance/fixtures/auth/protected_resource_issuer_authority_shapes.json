@@ -1,0 +1,14 @@
+{
+  "resource": "https://cluster.example.edelbyte.cloud",
+  "authorization_servers": [
+    "https://login.microsoftonline.com:notaport/99999999-9999-9999-9999-999999999999/v2.0",
+    "https://login.microsoftonline.com:[/88888888-8888-8888-8888-888888888888/v2.0",
+    "https://login.microsoftonline.com:99999/77777777-7777-7777-7777-777777777777/v2.0",
+    "https://login.microsoftonline.com:443/11111111-2222-3333-4444-555555555555/v2.0"
+  ],
+  "scopes_supported": [
+    "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+    "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"
+  ],
+  "bearer_methods_supported": ["header"]
+}

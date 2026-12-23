@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Every module with Go code in the repo: the SDK module first, then the nested modules. The release workflow tags
+  # the first. conformance/ is a module of test data only; `make modules` accepts it.
+  MODULES: . auth/e2e query/e2e ingest/e2e samples/quickstart samples/ingest-many-sources samples/streaming
+  GOTOOLCHAIN: local
+  # .golangci.yml is schema v2, which a v1 binary cannot read. Keep in step with .github/release-checks.sh.
+  GOLANGCI_LINT_VERSION: v2.12.2
+  GOVULNCHECK_VERSION: v1.9.0
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: "**/go.sum"
+      # go vet compiles the tests too, so the e2e tests and the sample build here as well.
+      - name: go build and go vet
+        run: |
+          for d in $MODULES; do
+            echo "== $d"
+            (cd "$d" && go build -o /dev/null ./... && go vet ./...)
+          done
+      # Unit and conformance tests of the SDK module. The e2e tests need a cluster and stay out.
+      - name: Unit and conformance tests
+        run: make modules test
+
+  lint:
+    name: gofmt, go mod tidy and golangci-lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: "**/go.sum"
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt found unformatted files:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: go mod tidy
+        run: |
+          for d in $MODULES; do
+            echo "== $d"
+            (cd "$d" && go mod tidy -diff)
+          done
+      - name: golangci-lint
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$GOLANGCI_LINT_VERSION"
+          for d in $MODULES; do
+            echo "== $d"
+            (cd "$d" && "$RUNNER_TEMP/bin/golangci-lint" run --config "$GITHUB_WORKSPACE/.golangci.yml" ./...)
+          done
+
+  # Fails on a known vulnerability our code reaches, the standard library included. It runs on the latest
+  # Go 1.26 patch: govulncheck v1.9.0 needs Go 1.26 to build, and an older patch reports fixes already released.
+  vuln:
+    name: govulncheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: 1.26.x
+          check-latest: true
+          cache-dependency-path: "**/go.sum"
+      - name: govulncheck
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install "golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK_VERSION"
+          for d in $MODULES; do
+            echo "== $d"
+            (cd "$d" && "$RUNNER_TEMP/bin/govulncheck" ./...)
+          done

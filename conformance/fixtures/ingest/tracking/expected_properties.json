@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "name": "no options",
+      "options": {},
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4"
+      },
+      "expectedAbsent": [
+        "tag",
+        "tracking",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "no options, upper-case source id",
+      "options": {},
+      "sourceId": "5B2F0C1D-3E4A-4B5C-8D6E-7F8091A2B3C4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4"
+      },
+      "expectedAbsent": [
+        "tag",
+        "tracking",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "tag",
+      "options": {
+        "tag": "nightly-2026-11-03"
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+        "tag": "nightly-2026-11-03"
+      },
+      "expectedAbsent": [
+        "tracking",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "empty tag",
+      "options": {
+        "tag": ""
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4"
+      },
+      "expectedAbsent": [
+        "tag",
+        "tracking",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "failuresOnly",
+      "options": {
+        "tracking": "failuresOnly"
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4"
+      },
+      "expectedAbsent": [
+        "tag",
+        "tracking",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "failuresAndQueued",
+      "options": {
+        "tracking": "failuresAndQueued"
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+        "tracking": "failuresAndQueued"
+      },
+      "expectedAbsent": [
+        "tag",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "full",
+      "options": {
+        "tracking": "full"
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+        "tracking": "full"
+      },
+      "expectedAbsent": [
+        "tag",
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    },
+    {
+      "name": "tag and full",
+      "options": {
+        "tag": "nightly-2026-11-03",
+        "tracking": "full"
+      },
+      "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+      "expectedAdded": {
+        "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4",
+        "tag": "nightly-2026-11-03",
+        "tracking": "full"
+      },
+      "expectedAbsent": [
+        "fullTracking",
+        "ackBeforePublication"
+      ]
+    }
+  ]
+}

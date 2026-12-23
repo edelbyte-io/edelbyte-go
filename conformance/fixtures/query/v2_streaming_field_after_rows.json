@@ -1,0 +1,14 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Rows": [[1]],
+    "Columns": [
+      { "ColumnName": "Id", "ColumnType": "long" }
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

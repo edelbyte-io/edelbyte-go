@@ -1,0 +1,38 @@
+[
+  {
+    "FrameType": "DataSetHeader",
+    "IsProgressive": false,
+    "Version": "v2.0"
+  },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      {
+        "ColumnName": "Id",
+        "ColumnType": "long"
+      }
+    ],
+    "Rows": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "FrameType": "DataSetCompletion",
+    "HasErrors": true,
+    "Cancelled": false,
+    "OneApiErrors": [
+      {
+        "error": {
+          "code": "Throttled",
+          "message": "the request was throttled",
+          "@permanent": false
+        }
+      }
+    ]
+  }
+]

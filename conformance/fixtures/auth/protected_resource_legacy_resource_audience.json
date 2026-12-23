@@ -1,0 +1,13 @@
+{
+  "resource": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "authorization_servers": [
+    "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+    "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_ExamplePool",
+    "https://accounts.google.com"
+  ],
+  "scopes_supported": [
+    "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+    "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"
+  ],
+  "bearer_methods_supported": ["header"]
+}

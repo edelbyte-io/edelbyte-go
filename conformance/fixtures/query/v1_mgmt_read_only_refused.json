@@ -1,0 +1,33 @@
+{
+  "Tables": [
+    {
+      "TableName": "@QueryStatus",
+      "Columns": [
+        { "ColumnName": "Timestamp",         "DataType": "DateTime", "ColumnType": "datetime" },
+        { "ColumnName": "Severity",          "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "SeverityName",      "DataType": "String",   "ColumnType": "string" },
+        { "ColumnName": "StatusCode",        "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "StatusDescription", "DataType": "String",   "ColumnType": "string" },
+        { "ColumnName": "Count",             "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "RequestId",         "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "ActivityId",        "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "SubActivityId",     "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "ClientActivityId",  "DataType": "String",   "ColumnType": "string" }
+      ],
+      "Rows": [
+        [
+          "2026-11-08T02:33:33.7967963Z",
+          1,
+          "Error",
+          1,
+          "Unauthorized: request is read-only (request_read_only=true); the mutating command '.drop table' is not permitted \u2014 only reads and read-only commands may run on a read-only request",
+          1,
+          "49ee9441-1c09-401f-aaf2-1616b281d98c",
+          "00000000-0000-0000-0000-000000000000",
+          "13fba74f-8045-4196-8b5b-90ce01bdb3e8",
+          "management;a0580862-6451-405e-814d-ea0ad747d80a"
+        ]
+      ]
+    }
+  ]
+}

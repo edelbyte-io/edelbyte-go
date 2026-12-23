@@ -1,0 +1,28 @@
+{
+  "_comment": "Test-only key, generated for this file. It is registered nowhere and secures nothing.",
+  "inputs": {
+    "serviceAccountId": "prin_0197b3fd-e3b7-75da-896c-2ff7b31a5d60",
+    "kid": "key_7e1b2c3d4f5a6b7c8d9e0f1a2b3c4d5e",
+    "audience": "https://sts.svc.example.cloud/auth/aws/eu-central-1/v1/auth/token",
+    "issuedAtEpochSeconds": 1767225600,
+    "expiryEpochSeconds": 1767225900,
+    "uniqueId": "6f1a9c2e-4b7d-4e91-8a3f-2c5d7e0b1a44",
+    "algorithm": "EdDSA"
+  },
+  "claimNames": {
+    "issuer": "iss",
+    "subject": "sub",
+    "audience": "aud",
+    "issuedAt": "iat",
+    "expiry": "exp",
+    "uniqueId": "jti"
+  },
+  "subjectTokenType": "urn:ietf:params:oauth:token-type:jwt",
+  "expectedHeaderJson": "{\"alg\":\"EdDSA\",\"kid\":\"key_7e1b2c3d4f5a6b7c8d9e0f1a2b3c4d5e\"}",
+  "expectedClaimsJson": "{\"iss\":\"prin_0197b3fd-e3b7-75da-896c-2ff7b31a5d60\",\"sub\":\"prin_0197b3fd-e3b7-75da-896c-2ff7b31a5d60\",\"aud\":\"https://sts.svc.example.cloud/auth/aws/eu-central-1/v1/auth/token\",\"iat\":1767225600,\"exp\":1767225900,\"jti\":\"6f1a9c2e-4b7d-4e91-8a3f-2c5d7e0b1a44\"}",
+  "expectedSigningInput": "eyJhbGciOiJFZERTQSIsImtpZCI6ImtleV83ZTFiMmMzZDRmNWE2YjdjOGQ5ZTBmMWEyYjNjNGQ1ZSJ9.eyJpc3MiOiJwcmluXzAxOTdiM2ZkLWUzYjctNzVkYS04OTZjLTJmZjdiMzFhNWQ2MCIsInN1YiI6InByaW5fMDE5N2IzZmQtZTNiNy03NWRhLTg5NmMtMmZmN2IzMWE1ZDYwIiwiYXVkIjoiaHR0cHM6Ly9zdHMuc3ZjLmV4YW1wbGUuY2xvdWQvYXV0aC9hd3MvZXUtY2VudHJhbC0xL3YxL2F1dGgvdG9rZW4iLCJpYXQiOjE3NjcyMjU2MDAsImV4cCI6MTc2NzIyNTkwMCwianRpIjoiNmYxYTljMmUtNGI3ZC00ZTkxLThhM2YtMmM1ZDdlMGIxYTQ0In0",
+  "expectedSignature": "9vN0iPDt_NYI6Wz7i_aq3soaO6FtoWisTB3oaTLMPSNEiv8zE7AQ_D1UKBJgzc1O0RW2blBuKNDWazlDkVdJCg",
+  "testPrivateKeyPkcs8Pem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEINHvMDbB2JvU79Dcp5QziMrSak5GpCWoBzICau08ef54\n-----END PRIVATE KEY-----\n",
+  "testPublicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEuOZ1MIQXL2vfXeRWGzHtjkU2EQLSRYEhcnKS7fyV64=\n-----END PUBLIC KEY-----\n",
+  "testPublicKeyRawBase64Url": "EuOZ1MIQXL2vfXeRWGzHtjkU2EQLSRYEhcnKS7fyV64"
+}

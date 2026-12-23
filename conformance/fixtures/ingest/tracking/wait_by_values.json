@@ -1,0 +1,1296 @@
+{
+  "cases": [
+    {
+      "name": "tag alone: ids found over several polls, ends when all found are terminal",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "InProgress",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+              "Status": "InProgress",
+              "StartedOn": "2026-11-26T10:00:05Z"
+            },
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+              "Status": "Failed",
+              "StartedOn": "2026-11-26T10:00:05Z"
+            },
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        30
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 30,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      },
+      "withDerivedStart": {
+        "answers": [
+          {
+            "minStartedOn": "2026-11-26T10:00:00Z"
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:03Z"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:05Z"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "Failed",
+                "StartedOn": "2026-11-26T10:00:05Z"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z"
+              }
+            ]
+          }
+        ],
+        "expectedPollTimes": [
+          10,
+          10,
+          20,
+          30
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "name": "tag alone: queued requests counted over several polls, ends on the first poll with none active",
+        "answers": [
+          {
+            "count": {
+              "total": 1,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:01Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:01Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "Failed",
+                "StartedOn": "2026-11-26T10:00:05Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          20,
+          30,
+          30
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 30,
+          "timedOut": false,
+          "found": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": [],
+          "statusIds": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tag alone: a row not terminal at the first poll, terminal at the second ends the wait",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "InProgress",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 20,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "withDerivedStart": {
+        "answers": [
+          {
+            "minStartedOn": "2026-11-26T10:00:03Z"
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:03Z"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z"
+              }
+            ]
+          }
+        ],
+        "expectedPollTimes": [
+          10,
+          10,
+          20
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "name": "tag alone: the read after a count with none active finds a running attempt, so the next poll counts again",
+        "answers": [
+          {
+            "count": {
+              "total": 1,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:08Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Failed",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:08Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Failed",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          10,
+          20,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": [],
+          "statusIds": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tag alone: a row that is not terminal keeps it pending to the timeout",
+      "timeoutSeconds": 25,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": [
+          {
+            "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "Status": "InProgress",
+            "StartedOn": "2026-11-26T10:00:03Z"
+          }
+        ]
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        25
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 25,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "withDerivedStart": {
+        "answers": [
+          {
+            "minStartedOn": "2026-11-26T10:00:00Z"
+          }
+        ],
+        "expectedPollTimes": [
+          10,
+          10,
+          20,
+          25
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "answers": [
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-25T10:00:00Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-25T10:00:00Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-25T10:00:00Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              },
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;0c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-25T10:00:00Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-25T09:55:00.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-25T09:55:00.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-25T09:55:00.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          20,
+          25,
+          25
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 25,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "statusIds": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        },
+        "name": "tag alone: the newest attempt decides: an older terminal row of the id does not end it"
+      }
+    },
+    {
+      "name": "tag alone: requests without an id stay apart, one still running keeps the wait pending",
+      "timeoutSeconds": 25,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": [
+          {
+            "Id": "00000000-0000-0000-0000-000000000000",
+            "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "Status": "Failed",
+            "StartedOn": "2026-11-26T10:00:03Z"
+          },
+          {
+            "Id": "00000000-0000-0000-0000-000000000000",
+            "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+            "Status": "InProgress",
+            "StartedOn": "2026-11-26T10:00:05Z"
+          }
+        ]
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        25
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 25,
+        "timedOut": true,
+        "found": [
+          "00000000-0000-0000-0000-000000000000"
+        ],
+        "pending": [
+          "00000000-0000-0000-0000-000000000000"
+        ],
+        "statusIds": [
+          "00000000-0000-0000-0000-000000000000",
+          "00000000-0000-0000-0000-000000000000"
+        ]
+      },
+      "withDerivedStart": {
+        "answers": [
+          {
+            "minStartedOn": "2026-11-26T10:00:00Z"
+          }
+        ],
+        "expectedPollTimes": [
+          10,
+          10,
+          20,
+          25
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "answers": [
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "count": {
+              "total": 2,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "00000000-0000-0000-0000-000000000000",
+                "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:05Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              },
+              {
+                "Id": "00000000-0000-0000-0000-000000000000",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Failed",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          20,
+          25,
+          25
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 25,
+          "timedOut": true,
+          "found": [
+            "00000000-0000-0000-0000-000000000000"
+          ],
+          "pending": [
+            "00000000-0000-0000-0000-000000000000"
+          ],
+          "statusIds": [
+            "00000000-0000-0000-0000-000000000000",
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tag alone: nothing found by the timeout is empty and timed out",
+      "timeoutSeconds": 25,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        25
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 25,
+        "timedOut": true,
+        "found": [],
+        "pending": [],
+        "statusIds": []
+      },
+      "withDerivedStart": {
+        "thenAnswer": {
+          "minStartedOn": null
+        },
+        "expectedPollTimes": [
+          10,
+          20,
+          25
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)"
+        ]
+      },
+      "withQueuedTagWait": {
+        "name": "tag alone: nothing queued at the first poll ends the wait, empty and not timed out",
+        "answers": [
+          {
+            "count": {
+              "total": 0,
+              "active": 0,
+              "startedOn": null
+            }
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)"
+        ],
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": false,
+          "found": [],
+          "pending": [],
+          "statusIds": []
+        }
+      }
+    },
+    {
+      "name": "tag alone: no row at the first poll, found later",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly"
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "5c4b3a29-1807-4f6e-9d5c-4b3a29180716",
+              "RequestId": "{prefix}.ingest;8e7d6c5b-4a39-4281-8f7e-6d5c4b3a2918",
+              "Status": "InProgress",
+              "StartedOn": "2026-11-26T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "5c4b3a29-1807-4f6e-9d5c-4b3a29180716",
+              "RequestId": "{prefix}.ingest;8e7d6c5b-4a39-4281-8f7e-6d5c4b3a2918",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        30
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 30,
+        "timedOut": false,
+        "found": [
+          "5c4b3a29-1807-4f6e-9d5c-4b3a29180716"
+        ],
+        "pending": [],
+        "statusIds": [
+          "5c4b3a29-1807-4f6e-9d5c-4b3a29180716"
+        ]
+      },
+      "withDerivedStart": {
+        "answers": [
+          {
+            "minStartedOn": null
+          },
+          {
+            "minStartedOn": "2026-11-26T10:00:00Z"
+          },
+          {
+            "rows": [
+              {
+                "Id": "5c4b3a29-1807-4f6e-9d5c-4b3a29180716",
+                "RequestId": "{prefix}.ingest;8e7d6c5b-4a39-4281-8f7e-6d5c4b3a2918",
+                "Status": "InProgress",
+                "StartedOn": "2026-11-26T10:00:00Z"
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "Id": "5c4b3a29-1807-4f6e-9d5c-4b3a29180716",
+                "RequestId": "{prefix}.ingest;8e7d6c5b-4a39-4281-8f7e-6d5c4b3a2918",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:00Z"
+              }
+            ]
+          }
+        ],
+        "expectedPollTimes": [
+          10,
+          20,
+          20,
+          30
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "name": "tag alone: everything settled before the first poll ends on it, with one row read",
+        "answers": [
+          {
+            "count": {
+              "total": 1,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:00Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "5c4b3a29-1807-4f6e-9d5c-4b3a29180716",
+                "RequestId": "{prefix}.ingest;8e7d6c5b-4a39-4281-8f7e-6d5c4b3a2918",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:00Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": false,
+          "found": [
+            "5c4b3a29-1807-4f6e-9d5c-4b3a29180716"
+          ],
+          "pending": [],
+          "statusIds": [
+            "5c4b3a29-1807-4f6e-9d5c-4b3a29180716"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tag alone given an empty id list: the same wait by tag alone",
+      "timeoutSeconds": 25,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "ids": [],
+        "tag": "nightly"
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        25
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 25,
+        "timedOut": true,
+        "found": [],
+        "pending": [],
+        "statusIds": []
+      },
+      "withDerivedStart": {
+        "thenAnswer": {
+          "minStartedOn": null
+        },
+        "expectedPollTimes": [
+          10,
+          20,
+          25
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" | summarize StartedOn = min(StartedOn)"
+        ]
+      },
+      "withQueuedTagWait": {
+        "answers": [
+          {
+            "count": {
+              "total": 1,
+              "active": 1,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "count": {
+              "total": 1,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:03.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          20,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": [],
+          "statusIds": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tag with ids: each id command is narrowed by the tag and asks only for the ids still pending",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "tag": "nightly"
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:05Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70), guid(9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a)) and Tag == \"nightly\" | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a) and Tag == \"nightly\" | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 20,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      }
+    },
+    {
+      "name": "tag with a start time given with an offset is sent in UTC",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "tag": "nightly",
+        "startedOn": "2026-11-26T12:00:00+02:00"
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T10:00:00.0000000Z) | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "withStartMargin": {
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ]
+      },
+      "withQueuedTagWait": {
+        "answers": [
+          {
+            "count": {
+              "total": 1,
+              "active": 0,
+              "startedOn": "2026-11-26T10:00:03Z"
+            }
+          },
+          {
+            "rows": [
+              {
+                "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+                "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+                "Status": "Succeeded",
+                "StartedOn": "2026-11-26T10:00:03Z",
+                "SourceKind": "DirectIngestQueuedForSize"
+              }
+            ]
+          }
+        ],
+        "expectedCommands": [
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | summarize Settled = countif(Status in ('Succeeded', 'Failed')) by Id, RequestId, StartedOn | summarize Total = count(), Active = countif(Settled == 0), StartedOn = min(StartedOn)",
+          ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Tag == \"nightly\" and SourceKind != \"DirectIngest\" and StartedOn >= datetime(2026-11-26T09:55:00.0000000Z) | order by StartedOn desc"
+        ],
+        "expectedPollTimes": [
+          10,
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": [],
+          "statusIds": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ids: a poll asks only for the ids still pending",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098"
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+              "Status": "Failed",
+              "StartedOn": "2026-11-26T10:00:05Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098",
+              "RequestId": "{prefix}.ingest;a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:07Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70), guid(9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a), guid(3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098)) | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id in (guid(9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a), guid(3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098)) | order by StartedOn desc",
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098) | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10,
+        20,
+        30
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 30,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "3b2a1f0e-9d8c-4b7a-a6f5-e4d3c2b1a098"
+        ]
+      }
+    },
+    {
+      "name": "ids: a terminal row of any request ends the id",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;8b1c2d30-4e6d-4a0f-9b3c-7d9e0f1a2b3c",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:06Z"
+            },
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Failed",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id == guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70) | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      }
+    },
+    {
+      "name": "ids: the same id twice is one status",
+      "timeoutSeconds": 60,
+      "values": {
+        "database": "db",
+        "table": "t",
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:03Z"
+            },
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e7a1b20-3d5c-4f9e-8a2b-6c8d9e0f1a2b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-26T10:00:05Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedCommands": [
+        ".show ingestion status | where Database=='db' and Namespace=='' and Table=='t' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70), guid(9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a)) | order by StartedOn desc"
+      ],
+      "expectedPollTimes": [
+        10
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": [],
+        "statusIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      }
+    }
+  ]
+}

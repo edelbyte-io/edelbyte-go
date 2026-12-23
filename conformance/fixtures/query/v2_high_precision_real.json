@@ -1,0 +1,19 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "AvgUrlSize", "ColumnType": "real" },
+      { "ColumnName": "CompressionRatio", "ColumnType": "real" },
+      { "ColumnName": "NegRatio", "ColumnType": "real" },
+      { "ColumnName": "EventCount", "ColumnType": "long" }
+    ],
+    "Rows": [
+      [469.14923754578723, 7.058122284544224, -469.14923754578723, 9223372036854775807]
+    ]
+  },
+  { "FrameType": "DataSetCompletion", "HasErrors": false, "Cancelled": false }
+]

@@ -1,0 +1,1472 @@
+{
+  "cases": [
+    {
+      "name": "appears on the third poll",
+      "timeoutSeconds": 60,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 4,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 30,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "never",
+      "timeoutSeconds": 100,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 100,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30,
+          50,
+          70,
+          90,
+          100
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 100,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "overridden intervals",
+      "timeoutSeconds": 50,
+      "fastIntervalSeconds": 3,
+      "fastPhaseSeconds": 9,
+      "slowIntervalSeconds": 15,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        3,
+        6,
+        9,
+        24,
+        39,
+        50
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 50,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          3,
+          6,
+          9,
+          24,
+          39,
+          50
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 50,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "several values, one late",
+      "timeoutSeconds": 60,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5e1a2b3c-4d5e-4f60-8172-839405a6b7c8",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4
+      ],
+      "expectedPollValues": [
+        [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 4,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 30,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          "pending": []
+        },
+        "expectedPollValues": [
+          [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "earlier attempt",
+      "timeoutSeconds": 30,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;c0ffee00-1111-4222-8333-444455556666",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;c0ffee00-1111-4222-8333-444455556666",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            },
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;c0ffee00-1111-4222-8333-444455556666",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 4,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 30,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "caller's request id",
+      "timeoutSeconds": 30,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "job-42;attempt-2",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "job-42;attempt-1",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "job-42;attempt-1",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "job-42;attempt-2",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            },
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "job-42;attempt-1",
+              "Status": "Failed",
+              "StartedOn": "2026-11-03T09:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 4,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 30,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "only an earlier attempt",
+      "timeoutSeconds": 4,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": [
+          {
+            "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "RequestId": "{prefix}.ingest;c0ffee00-1111-4222-8333-444455556666",
+            "Status": "Failed",
+            "StartedOn": "2026-11-03T09:00:00Z"
+          }
+        ]
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 4,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          4
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 4,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "failing poll",
+      "timeoutSeconds": 60,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "status": 500
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedReturn": {
+        "kind": "ingestError",
+        "at": 2,
+        "status": 500,
+        "requestIdOfPoll": 1
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "ingestError",
+          "at": 20,
+          "status": 500,
+          "requestIdOfPoll": 1
+        }
+      }
+    },
+    {
+      "name": "cancelled during sleep",
+      "timeoutSeconds": 60,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "cancelAtSeconds": 1,
+      "expectedPollTimes": [
+        0
+      ],
+      "expectedReturn": {
+        "kind": "cancelled",
+        "at": 1
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [],
+        "expectedReturn": {
+          "kind": "cancelled",
+          "at": 1
+        }
+      }
+    },
+    {
+      "name": "default timeout",
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 300,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          190,
+          210,
+          230,
+          250,
+          270,
+          290,
+          300
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 300,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    },
+    {
+      "name": "poll held past the wait's timeout",
+      "timeoutSeconds": 20,
+      "lookupTimeoutSeconds": 30,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "hold": true
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 20,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "heldRequestCancelled": true
+      },
+      "firstAfterInterval": {
+        "answers": [
+          {
+            "hold": true
+          }
+        ],
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "heldRequestCancelled": true
+        }
+      }
+    },
+    {
+      "name": "poll held past its own deadline",
+      "timeoutSeconds": 120,
+      "lookupTimeoutSeconds": 5,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "hold": true
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedReturn": {
+        "kind": "ingestError",
+        "at": 7,
+        "status": null,
+        "requestIdOfPoll": 1
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "ingestError",
+          "at": 25,
+          "status": null,
+          "requestIdOfPoll": 1
+        }
+      }
+    },
+    {
+      "name": "final poll held",
+      "timeoutSeconds": 10,
+      "lookupTimeoutSeconds": 5,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "rows": []
+        },
+        {
+          "hold": true
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "expectedReturn": {
+        "kind": "ingestError",
+        "at": 15,
+        "status": null,
+        "requestIdOfPoll": 5
+      },
+      "firstAfterInterval": {
+        "answers": [
+          {
+            "hold": true
+          }
+        ],
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "ingestError",
+          "at": 15,
+          "status": null,
+          "requestIdOfPoll": 0
+        }
+      }
+    },
+    {
+      "name": "full result queued is polled",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 2,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "failuresAndQueued result queued is polled",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "queued",
+            "tracking": "failuresAndQueued"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 2,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "failuresAndQueued result completed is settled",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "failuresAndQueued"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 0,
+        "timedOut": false,
+        "found": [],
+        "pending": [],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      }
+    },
+    {
+      "name": "failuresAndQueued completed result with a queued one",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "failuresAndQueued"
+          },
+          {
+            "sourceId": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "requestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "submissionStatus": "queued",
+            "tracking": "failuresAndQueued"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedPollValues": [
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 2,
+        "timedOut": false,
+        "found": [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": [],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          "pending": [],
+          "settled": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        },
+        "expectedPollValues": [
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "failuresAndQueued completed result with a queued one that never settles",
+      "timeoutSeconds": 10,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "failuresAndQueued"
+          },
+          {
+            "sourceId": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "requestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "submissionStatus": "queued",
+            "tracking": "failuresAndQueued"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "expectedPollValues": [
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          "settled": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        },
+        "expectedPollValues": [
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "full result completed is settled",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 0,
+        "timedOut": false,
+        "found": [],
+        "pending": [],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      }
+    },
+    {
+      "name": "full completed result with a queued one",
+      "timeoutSeconds": 60,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "full"
+          },
+          {
+            "sourceId": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "requestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "rows": []
+        },
+        {
+          "rows": [
+            {
+              "Id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "RequestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedPollValues": [
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 2,
+        "timedOut": false,
+        "found": [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "pending": [],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          "pending": [],
+          "settled": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        },
+        "expectedPollValues": [
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "full completed result with a queued one that never settles",
+      "timeoutSeconds": 10,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "completed",
+            "tracking": "full"
+          },
+          {
+            "sourceId": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+            "requestId": "{prefix}.ingest;5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "expectedPollValues": [
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ]
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+        ],
+        "settled": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ],
+          "settled": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        },
+        "expectedPollValues": [
+          [
+            "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "a row that is not terminal does not end the wait",
+      "timeoutSeconds": 60,
+      "values": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "answers": [
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "InProgress",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "Status": "Succeeded",
+              "StartedOn": "2026-11-03T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "thenAnswer": {
+        "rows": []
+      },
+      "expectedPollTimes": [
+        0,
+        2
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 2,
+        "timedOut": false,
+        "found": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "pending": []
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10,
+          20
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 20,
+          "timedOut": false,
+          "found": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ],
+          "pending": []
+        }
+      }
+    },
+    {
+      "name": "a result with only a row that is not terminal times out",
+      "timeoutSeconds": 10,
+      "values": {
+        "results": [
+          {
+            "sourceId": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "submissionStatus": "queued",
+            "tracking": "full"
+          }
+        ]
+      },
+      "answers": [],
+      "thenAnswer": {
+        "rows": [
+          {
+            "Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+            "Status": "InProgress",
+            "StartedOn": "2026-11-03T10:00:00Z"
+          }
+        ]
+      },
+      "expectedPollTimes": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "expectedReturn": {
+        "kind": "waitResult",
+        "at": 10,
+        "timedOut": true,
+        "found": [],
+        "pending": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ]
+      },
+      "firstAfterInterval": {
+        "expectedPollTimes": [
+          10
+        ],
+        "expectedReturn": {
+          "kind": "waitResult",
+          "at": 10,
+          "timedOut": true,
+          "found": [],
+          "pending": [
+            "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Bad request: error: entity resolution error: name 'NoSuchTable_probe' not found
+  --> query:1:1
+   |
+  1 | NoSuchTable_probe | take 1
+   | ^^^^^^^^^^^^^^^^^ entity resolution error

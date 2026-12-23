@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "ids, namespaced table: split at the last ::",
+      "input": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "database": "sales",
+        "table": "sales::api::events"
+      },
+      "expectedCommandsNamespaced": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70)) | order by StartedOn desc"
+      ],
+      "expectedCommandsNamespacedEq": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id == guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70) | order by StartedOn desc"
+      ],
+      "expectedDbs": [
+        "sales"
+      ]
+    },
+    {
+      "name": "tag, namespaced table",
+      "input": {
+        "tag": "nightly-load",
+        "database": "sales",
+        "table": "sales::api::events"
+      },
+      "expectedCommandsNamespaced": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Tag == \"nightly-load\" | order by StartedOn desc"
+      ],
+      "expectedDbs": [
+        "sales"
+      ]
+    },
+    {
+      "name": "results, namespaced table",
+      "input": {
+        "results": [
+          {
+            "id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+            "database": "sales",
+            "table": "sales::api::events"
+          }
+        ]
+      },
+      "expectedCommandsNamespaced": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70)) | order by StartedOn desc"
+      ],
+      "expectedCommandsNamespacedEq": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id == guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70) | order by StartedOn desc"
+      ],
+      "expectedDbs": [
+        "sales"
+      ]
+    },
+    {
+      "name": "wait by ids, namespaced table",
+      "input": {
+        "waitIds": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "database": "sales",
+        "table": "sales::api::events"
+      },
+      "expectedCommandsNamespaced": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id in (guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70)) | order by StartedOn desc"
+      ],
+      "expectedCommandsNamespacedEq": [
+        ".show ingestion status | where Database=='sales' and Namespace=='sales::api' and Table=='events' | where Id == guid(7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70) | order by StartedOn desc"
+      ],
+      "expectedDbs": [
+        "sales"
+      ]
+    },
+    {
+      "name": "ids, empty namespace before the table: refused",
+      "input": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "database": "sales",
+        "table": "::events"
+      },
+      "refused": true
+    },
+    {
+      "name": "ids, empty table after the namespace: refused",
+      "input": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "database": "sales",
+        "table": "sales::"
+      },
+      "refused": true
+    },
+    {
+      "name": "ids, empty namespace segment: refused",
+      "input": {
+        "ids": [
+          "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70"
+        ],
+        "database": "sales",
+        "table": "sales::::events"
+      },
+      "refused": true
+    }
+  ]
+}

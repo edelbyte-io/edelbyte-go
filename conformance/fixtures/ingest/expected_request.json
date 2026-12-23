@@ -1,0 +1,24 @@
+{
+  "endpoint": "/v1/rest/ingest",
+  "method": "POST",
+  "contentType": "multipart/form-data",
+  "multipartPartOrder": ["properties", "data"],
+  "properties": {
+    "database": "Samples",
+    "table": "Events",
+    "format": "csv",
+    "ignoreFirstRecord": true
+  },
+  "tracking": {
+    "idFromSourceId": true
+  },
+  "dataPart": {
+    "sourceFile": "sample.csv",
+    "uncompressedByteLength": 42,
+    "dataRowCountAfterHeaderSkip": 2
+  },
+  "compressionVariant": {
+    "compression": "gzip",
+    "appliesProperty": { "compression": "gzip" }
+  }
+}

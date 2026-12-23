@@ -1,0 +1,25 @@
+[
+  { "FrameType": "DataSetHeader", "IsProgressive": false, "Version": "v2.0" },
+  {
+    "FrameType": "DataTable",
+    "TableId": 0,
+    "TableKind": "PrimaryResult",
+    "TableName": "PrimaryResult",
+    "Columns": [
+      { "ColumnName": "Id",   "ColumnType": "long" },
+      { "ColumnName": "Name", "ColumnType": "string" }
+    ],
+    "Rows": [
+      [1, "alpha"],
+      [2, "bravo"]
+    ]
+  },
+  {
+    "FrameType": "DataSetCompletion",
+    "HasErrors": true,
+    "Cancelled": false,
+    "OneApiErrors": [
+      { "error": { "code": "General_InternalError", "message": "downstream shard unavailable" } }
+    ]
+  }
+]

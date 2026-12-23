@@ -1,0 +1,3951 @@
+{
+  "version": 1,
+  "query": {
+    "v2_primary_result": {
+      "fixture": "fixtures/query/v2_primary_result.json",
+      "request": { "db": "Samples", "csl": "Events | take 2" },
+      "primaryResult": {
+        "tableName": "PrimaryResult",
+        "tableKind": "PrimaryResult",
+        "rowCount": 2,
+        "columnNames": ["Name", "Age", "Score", "Active", "Created", "Latency", "Id", "Meta", "Notes"],
+        "columnTypes": ["string", "long", "real", "bool", "datetime", "timespan", "guid", "dynamic", "string"],
+        "rows": [
+          {
+            "Name":    { "type": "string",   "value": "alpha" },
+            "Age":     { "type": "long",     "value": 30 },
+            "Score":   { "type": "real",     "value": 1.5 },
+            "Active":  { "type": "bool",     "value": true },
+            "Created": { "type": "datetime", "iso": "2026-01-01T00:00:00Z", "epochMillis": 1767225600000 },
+            "Latency": { "type": "timespan", "raw": "00:00:01", "totalMillis": 1000 },
+            "Id":      { "type": "guid",     "value": "11111111-1111-1111-1111-111111111111" },
+            "Meta":    { "type": "dynamic",  "json": { "k": "v" } },
+            "Notes":   { "type": "string",   "value": "first" }
+          },
+          {
+            "Name":    { "type": "string",   "value": "bravo" },
+            "Age":     { "type": "long",     "value": 25 },
+            "Score":   { "type": "real",     "value": 2.75 },
+            "Active":  { "type": "bool",     "value": false },
+            "Created": { "type": "datetime", "iso": "2026-02-15T12:30:00.5Z", "epochMillis": 1771158600500 },
+            "Latency": { "type": "timespan", "raw": "1.02:03:04", "totalMillis": 93784000 },
+            "Id":      { "type": "guid",     "value": "22222222-2222-2222-2222-222222222222" },
+            "Meta":    { "type": "dynamic",  "json": [1, 2, 3] },
+            "Notes":   { "type": "null" }
+          }
+        ]
+      }
+    },
+    "v2_parameterized_result": {
+      "fixture": "fixtures/query/v2_parameterized_result.json",
+      "request": {
+        "db": "Samples",
+        "csl": "declare query_parameters(city:string);\nEvents | where City == city | summarize EventCount=count() by City",
+        "parameters": { "city": "ATLANTIC SOUTH" }
+      },
+      "primaryResult": {
+        "rowCount": 1,
+        "columnNames": ["City", "EventCount"],
+        "rows": [
+          { "City": { "type": "string", "value": "ATLANTIC SOUTH" }, "EventCount": { "type": "long", "value": 42 } }
+        ]
+      }
+    },
+    "v1_mgmt_show_tables": {
+      "fixture": "fixtures/query/v1_mgmt_show_tables.json",
+      "request": { "db": "Samples", "csl": ".show tables" },
+      "primaryTable": {
+        "tableName": "Table_0",
+        "rowCount": 2,
+        "columnNames": ["TableName", "DatabaseName", "Folder", "DocString"],
+        "rows": [
+          { "TableName": { "type": "string", "value": "Events" },  "DatabaseName": { "type": "string", "value": "Samples" }, "Folder": { "type": "string", "value": "Telemetry" }, "DocString": { "type": "string", "value": "Raw event stream" } },
+          { "TableName": { "type": "string", "value": "Devices" }, "DatabaseName": { "type": "string", "value": "Samples" }, "Folder": { "type": "string", "value": "Inventory" }, "DocString": { "type": "null" } }
+        ]
+      }
+    },
+    "v2_multi_result": {
+      "fixture": "fixtures/query/v2_multi_result.json",
+      "request": { "db": "Samples", "csl": "Events | take 2; Cities | count" },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        { "tableName": "PrimaryResult", "tableKind": "PrimaryResult", "tableId": 1, "rowCount": 2, "columnNames": ["Name", "Age"] },
+        { "tableName": "PrimaryResult", "tableKind": "PrimaryResult", "tableId": 2, "rowCount": 1, "columnNames": ["City", "Count"] }
+      ],
+      "excludedMetadataTables": ["@ExtendedProperties", "QueryCompletionInformation", "TableOfContents"],
+      "singleResultThrows": true
+    },
+    "v2_scalar": {
+      "fixture": "fixtures/query/v2_scalar.json",
+      "request": { "db": "Samples", "csl": "Events | count" },
+      "primaryResultCount": 1,
+      "scalar": { "type": "long", "value": 42 },
+      "singleRow": { "Count": { "type": "long", "value": 42 } }
+    },
+    "v2_two_rows": {
+      "fixture": "fixtures/query/v2_two_rows.json",
+      "request": { "db": "Samples", "csl": "Events | take 2" },
+      "primaryResultCount": 1,
+      "rowCount": 2,
+      "singleRowThrows": true,
+      "scalarThrows": true
+    },
+    "v2_int64": {
+      "fixture": "fixtures/query/v2_int64.json",
+      "request": { "db": "Samples", "csl": "print Value = 9223372036854775807" },
+      "primaryResultCount": 1,
+      "int64": { "type": "long", "string": "9223372036854775807" }
+    },
+    "v2_high_precision_real": {
+      "fixture": "fixtures/query/v2_high_precision_real.json",
+      "request": { "db": "Samples", "csl": "print AvgUrlSize = 469.14923754578723, CompressionRatio = 7.058122284544224, NegRatio = -469.14923754578723, EventCount = 9223372036854775807" },
+      "primaryResultCount": 1,
+      "rowCount": 1,
+      "reals": [
+        { "column": "AvgUrlSize", "value": 469.14923754578723 },
+        { "column": "CompressionRatio", "value": 7.058122284544224 },
+        { "column": "NegRatio", "value": -469.14923754578723 }
+      ],
+      "int64": { "column": "EventCount", "type": "long", "string": "9223372036854775807" }
+    },
+    "v2_windowed": {
+      "fixture": "fixtures/query/v2_windowed.json",
+      "request": { "db": "Samples", "csl": "range Idx from 0 to 4 step 1" },
+      "primaryResultCount": 1,
+      "rowCount": 5,
+      "column": "Idx",
+      "rowsWindow": [
+        { "offset": 1, "limit": 2, "idx": [1, 2] },
+        { "offset": 0, "limit": 0, "idx": [] },
+        { "offset": -3, "limit": 2, "idx": [0, 1] },
+        { "offset": 3, "limit": 100, "idx": [3, 4] }
+      ]
+    },
+    "v2_parsed": {
+      "fixture": "fixtures/query/v2_parsed.json",
+      "request": { "db": "Samples", "csl": "print Meta = dynamic({'n': 9223372036854775807, 's': 'x'}), Empty = dynamic(null)" },
+      "primaryResultCount": 1,
+      "parsed": {
+        "column": "Meta",
+        "nestedInt64Key": "n",
+        "nestedInt64String": "9223372036854775807",
+        "stringKey": "s",
+        "stringValue": "x",
+        "nullColumn": "Empty"
+      }
+    },
+    "v2_streaming_large": {
+      "generatedInProcess": true,
+      "request": { "db": "Samples", "csl": "BigTable | take 1000000" },
+      "primaryResult": {
+        "tableName": "PrimaryResult",
+        "rowCount": 1000000,
+        "columnNames": ["Id", "Name", "Value", "Active"],
+        "columnTypes": ["long", "string", "real", "bool"],
+        "firstRow": {
+          "Id": { "type": "long", "value": 0 },
+          "Name": { "type": "string", "value": "row-0" },
+          "Value": { "type": "real", "value": 0.5 },
+          "Active": { "type": "bool", "value": true }
+        },
+        "lastRow": {
+          "Id": { "type": "long", "value": 999999 },
+          "Name": { "type": "string", "value": "row-999999" },
+          "Value": { "type": "real", "value": 999999.5 },
+          "Active": { "type": "bool", "value": false }
+        }
+      },
+      "uncompressedByteLength": 36167096
+    },
+    "v2_streaming_mid_error": {
+      "fixture": "fixtures/query/v2_streaming_mid_error.json",
+      "request": { "db": "Samples", "csl": "FlakyTable" },
+      "primaryResult": {
+        "rowCount": 2,
+        "columnNames": ["Id", "Name"],
+        "rows": [
+          { "Id": { "type": "long", "value": 1 }, "Name": { "type": "string", "value": "alpha" } },
+          { "Id": { "type": "long", "value": 2 }, "Name": { "type": "string", "value": "bravo" } }
+        ]
+      },
+      "completion": {
+        "hasErrors": true,
+        "cancelled": false,
+        "errorCode": "General_InternalError",
+        "errorMessage": "downstream shard unavailable"
+      }
+    },
+    "v2_streaming_empty": {
+      "fixture": "fixtures/query/v2_streaming_empty.json",
+      "request": { "db": "Samples", "csl": "EmptyTable | where 1 == 0" },
+      "primaryResult": { "rowCount": 0, "columnNames": ["Id"] }
+    },
+    "v1_mgmt_error_status": {
+      "fixture": "fixtures/query/v1_mgmt_error_status.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".drop table DoesNotExist"
+      },
+      "mgmtError": {
+        "raises": true,
+        "messageIncludes": "table 'DoesNotExist' not found"
+      }
+    },
+    "v1_mgmt_ingest_clean": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_clean.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0005.json.gz\", \"https://storage.example/batch/2026-08-23/part-0006.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 1,
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "Succeeded",
+        "hasErrors": false,
+        "tablets": [
+          {
+            "tabletId": "8f7a1c2e-3b4d-4e5f-9a6b-7c8d9e0f1a2b",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          },
+          {
+            "tabletId": "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a6b",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 21049
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 3
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 1
+        },
+        "failures": []
+      }
+    },
+    "v1_mgmt_ingest_partial_failure": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        {
+          "tableName": "PrimaryResult",
+          "rowCount": 1,
+          "columnNames": [
+            "TabletId",
+            "ContainerId",
+            "RowsIngested",
+            "HasErrors",
+            "RecordsSkipped",
+            "RecordsRecovered"
+          ]
+        },
+        {
+          "tableName": "Failures",
+          "rowCount": 1,
+          "columnNames": [
+            "IngestionSourcePath",
+            "ErrorCode",
+            "Details",
+            "FailureKind"
+          ]
+        }
+      ],
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure_multi_tablet": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure_multi_tablet.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0009.json.gz\", \"https://storage.example/batch/2026-08-23/part-0010.json.gz\", \"https://storage.example/batch/2026-08-23/part-0011.json.gz\", \"https://storage.example/batch/2026-08-23/part-0012.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        { "tableName": "PrimaryResult", "rowCount": 2, "columnNames": ["TabletId", "ContainerId", "RowsIngested", "HasErrors", "RecordsSkipped", "RecordsRecovered"] },
+        { "tableName": "Failures", "rowCount": 2, "columnNames": ["IngestionSourcePath", "ErrorCode", "Details", "FailureKind"] }
+      ],
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          { "tabletId": "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e", "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a", "rowsIngested": 51203 },
+          { "tabletId": "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a", "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a", "rowsIngested": 27747 }
+        ],
+        "recordsSkipped": { "type": "long", "value": 4 },
+        "recordsRecovered": { "type": "long", "value": 2 },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0011.json.gz",
+            "errorCode": "NotFound",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Source not found: https://storage.example/batch/2026-08-23/part-0011.json.gz"
+          },
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0012.json.gz",
+            "errorCode": "Throttled",
+            "failureKind": "Transient",
+            "wholeCommand": false,
+            "details": "Source fetch throttled by storage after 3 attempts"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        { "tableName": "PrimaryResult", "rowCount": 1, "columnNames": ["TabletId", "ContainerId", "RowsIngested", "HasErrors", "RecordsSkipped", "RecordsRecovered"] },
+        { "tableName": "Failures", "rowCount": 1, "columnNames": ["IngestionSourcePath", "ErrorCode", "Details", "FailureKind"] }
+      ],
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure_multi_source": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure_multi_source.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0002.json.gz\", \"https://storage.example/batch/2026-08-23/part-0003.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        { "tableName": "PrimaryResult", "rowCount": 1, "columnNames": ["TabletId", "ContainerId", "RowsIngested", "HasErrors", "RecordsSkipped", "RecordsRecovered"] },
+        { "tableName": "Failures", "rowCount": 2, "columnNames": ["IngestionSourcePath", "ErrorCode", "Details", "FailureKind"] }
+      ],
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0002.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid UTF-8 sequence at record 17"
+          },
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0003.json.gz",
+            "errorCode": "Unavailable",
+            "failureKind": "Transient",
+            "wholeCommand": false,
+            "details": "Source fetch failed: connect timeout after 30s"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_empty_load": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_empty_load.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0004.json.gz\") with (format='multijson')"
+      },
+      "primaryResultCount": 2,
+      "primaryResults": [
+        { "tableName": "PrimaryResult", "rowCount": 1, "columnNames": ["TabletId", "ContainerId", "RowsIngested", "HasErrors", "RecordsSkipped", "RecordsRecovered"] },
+        { "tableName": "Failures", "rowCount": 1, "columnNames": ["IngestionSourcePath", "ErrorCode", "Details", "FailureKind"] }
+      ],
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "All",
+            "errorCode": "Other",
+            "failureKind": "Transient",
+            "wholeCommand": true,
+            "details": "No tablets were created: every source ingested zero records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_info_status": {
+      "fixture": "fixtures/query/v1_mgmt_info_status.json",
+      "request": {
+        "db": "Samples",
+        "csl": ".show tables | project TableName, DatabaseName"
+      },
+      "mgmtStatus": {
+        "raises": false
+      },
+      "primaryResultCount": 1,
+      "primaryResults": [
+        {
+          "tableName": "Table_0",
+          "rowCount": 1,
+          "columnNames": [
+            "TableName",
+            "DatabaseName"
+          ]
+        }
+      ],
+      "excludedMetadataTables": [
+        "@QueryStatus"
+      ]
+    },
+    "v2_streaming_field_after_rows": {
+      "fixture": "fixtures/query/v2_streaming_field_after_rows.json",
+      "request": {
+        "db": "Samples",
+        "csl": "BigTable | take 1"
+      },
+      "streamingParseError": {
+        "raises": true,
+        "messageIncludes": "arrived after Rows"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__toc_names_collided": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__toc_names_collided.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__toc_names_blanked": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__toc_names_blanked.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__toc_names_swapped": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__toc_names_swapped.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__toc_kinds_foreign": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__toc_kinds_foreign.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__toc_absent": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__toc_absent.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__failures_set_missing": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__failures_set_missing.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse",
+        "messageIncludes": [
+          "HasErrors"
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure__toc_names_collided": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__toc_names_collided.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure__toc_names_blanked": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__toc_names_blanked.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure__toc_kinds_foreign": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__toc_kinds_foreign.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure__toc_absent": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__toc_absent.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": "00000000-0000-0000-0000-000000000000",
+          "containerId": "00000000-0000-0000-0000-000000000000",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_clean__details_only_neighbor": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_clean__details_only_neighbor.json",
+      "derivedFrom": "v1_mgmt_ingest_clean",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0005.json.gz\", \"https://storage.example/batch/2026-08-23/part-0006.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "Succeeded",
+        "hasErrors": false,
+        "tablets": [
+          {
+            "tabletId": "8f7a1c2e-3b4d-4e5f-9a6b-7c8d9e0f1a2b",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          },
+          {
+            "tabletId": "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a6b",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 21049
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 3
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 1
+        },
+        "failures": []
+      }
+    },
+    "v1_mgmt_ingest_total_failure__identity_cell_structured": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__identity_cell_structured.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__failures_row_truncated": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__failures_row_truncated.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__informational_cell_structured": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__informational_cell_structured.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_clean__totals_cell_unreadable": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_clean__totals_cell_unreadable.json",
+      "derivedFrom": "v1_mgmt_ingest_clean",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0005.json.gz\", \"https://storage.example/batch/2026-08-23/part-0006.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_total_failure__identity_cells_whitespace": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__identity_cells_whitespace.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "outcome": "Failed",
+        "hasErrors": true,
+        "tablets": [],
+        "placeholderRow": {
+          "tabletId": " ",
+          "containerId": " ",
+          "rowsIngested": 0
+        },
+        "recordsSkipped": {
+          "type": "null"
+        },
+        "recordsRecovered": {
+          "type": "null"
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0001.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: unexpected end of stream after 3 records"
+          }
+        ]
+      }
+    },
+    "v1_mgmt_ingest_total_failure__identity_cell_numeric": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_total_failure__identity_cell_numeric.json",
+      "derivedFrom": "v1_mgmt_ingest_total_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0001.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__rows_ingested_quoted": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__rows_ingested_quoted.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__has_errors_string": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__has_errors_string.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__informational_cell_numeric": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__informational_cell_numeric.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": true,
+        "raiseKind": "parse"
+      }
+    },
+    "v1_mgmt_ingest_partial_failure__failures_row_extra_cell": {
+      "fixture": "fixtures/query/v1_mgmt_ingest_partial_failure__failures_row_extra_cell.json",
+      "derivedFrom": "v1_mgmt_ingest_partial_failure",
+      "request": {
+        "db": "Samples",
+        "csl": ".ingest into table Events (\"https://storage.example/batch/2026-08-23/part-0007.json.gz\", \"https://storage.example/batch/2026-08-23/part-0008.json.gz\") with (format='multijson')"
+      },
+      "ingestCommand": {
+        "raises": false,
+        "outcome": "PartiallyFailed",
+        "hasErrors": true,
+        "tablets": [
+          {
+            "tabletId": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            "containerId": "0d9e8f7a-6b5c-4d3e-8f2a-1b0c9d8e7f6a",
+            "rowsIngested": 78950
+          }
+        ],
+        "recordsSkipped": {
+          "type": "long",
+          "value": 2
+        },
+        "recordsRecovered": {
+          "type": "long",
+          "value": 0
+        },
+        "failures": [
+          {
+            "ingestionSourcePath": "https://storage.example/batch/2026-08-23/part-0007.json.gz",
+            "errorCode": "BadRequest",
+            "failureKind": "Permanent",
+            "wholeCommand": false,
+            "details": "Bad request: Parse error in chunk #0: invalid JSON at byte 1048576"
+          }
+        ]
+      }
+    }
+  },
+  "ingest": {
+    "sample_csv": {
+      "dataFixture": "fixtures/ingest/sample.csv",
+      "expectation": "fixtures/ingest/expected_request.json",
+      "properties": { "database": "Samples", "table": "Events", "format": "csv", "ignoreFirstRecord": true },
+      "multipartPartOrder": ["properties", "data"],
+      "uncompressedByteLength": 42,
+      "dataRowCountAfterHeaderSkip": 2
+    }
+  },
+  "auth": {
+    "clientCredentialsDiscovery": {
+      "documents": [
+        {
+          "name": "success",
+          "statusCode": 200,
+          "body": { "token_endpoint": "https://idp.example.com/oauth2/token" },
+          "expectError": false,
+          "expected": { "tokenEndpoint": "https://idp.example.com/oauth2/token" }
+        },
+        {
+          "name": "unreachable_discovery_endpoint",
+          "expectError": true,
+          "errorPhase": "discovery"
+        },
+        {
+          "name": "non_2xx_discovery_response",
+          "statusCode": 500,
+          "body": "internal server error",
+          "expectError": true,
+          "errorPhase": "discovery"
+        },
+        {
+          "name": "malformed_discovery_document",
+          "statusCode": 200,
+          "body": "not json",
+          "expectError": true,
+          "errorPhase": "discovery"
+        },
+        {
+          "name": "missing_token_endpoint",
+          "statusCode": 200,
+          "body": { "issuer": "https://idp.example.com" },
+          "expectError": true,
+          "errorPhase": "discovery"
+        },
+        {
+          "name": "plaintext_token_endpoint",
+          "statusCode": 200,
+          "body": { "token_endpoint": "http://idp.example.com/oauth2/token" },
+          "expectError": true,
+          "errorPhase": "discovery"
+        }
+      ]
+    },
+    "documents": {
+      "entra_single_tenant": {
+        "fixture": "fixtures/auth/protected_resource_entra_single_tenant.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "authorizationServers": [
+          "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+          "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_ExamplePool",
+          "https://accounts.google.com"
+        ],
+        "scopesSupported": [
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"
+        ],
+        "bearerMethodsSupported": ["header"],
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraTenants": ["11111111-2222-3333-4444-555555555555"],
+        "entraAuthority": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555",
+        "authorityForTenant": {
+          "11111111-2222-3333-4444-555555555555": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555"
+        }
+      },
+      "issuer_authority_shapes": {
+        "fixture": "fixtures/auth/protected_resource_issuer_authority_shapes.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "authorizationServers": [
+          "https://login.microsoftonline.com:notaport/99999999-9999-9999-9999-999999999999/v2.0",
+          "https://login.microsoftonline.com:[/88888888-8888-8888-8888-888888888888/v2.0",
+          "https://login.microsoftonline.com:99999/77777777-7777-7777-7777-777777777777/v2.0",
+          "https://login.microsoftonline.com:443/11111111-2222-3333-4444-555555555555/v2.0"
+        ],
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraTenants": [
+          "11111111-2222-3333-4444-555555555555"
+        ],
+        "entraAuthority": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555"
+      },
+      "entra_multi_tenant": {
+        "fixture": "fixtures/auth/protected_resource_entra_multi_tenant.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "scopesSupported": [
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"
+        ],
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraTenants": [
+          "11111111-2222-3333-4444-555555555555",
+          "66666666-7777-8888-9999-aaaaaaaaaaaa"
+        ],
+        "entraAuthorityError": {
+          "errorKind": "ambiguous_entra_tenant",
+          "mustMention": [
+            "11111111-2222-3333-4444-555555555555",
+            "66666666-7777-8888-9999-aaaaaaaaaaaa"
+          ]
+        },
+        "authorityForTenant": {
+          "11111111-2222-3333-4444-555555555555": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555",
+          "66666666-7777-8888-9999-aaaaaaaaaaaa": "https://login.microsoftonline.com/66666666-7777-8888-9999-aaaaaaaaaaaa"
+        },
+        "authorityForTenantError": {
+          "99999999-9999-9999-9999-999999999999": {
+            "errorKind": "tenant_not_advertised",
+            "mustMention": [
+              "99999999-9999-9999-9999-999999999999",
+              "11111111-2222-3333-4444-555555555555",
+              "66666666-7777-8888-9999-aaaaaaaaaaaa"
+            ]
+          }
+        }
+      },
+      "entra_common_tenant": {
+        "fixture": "fixtures/auth/protected_resource_entra_common_tenant.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "authorizationServers": [
+          "https://login.microsoftonline.com/common/v2.0",
+          "https://accounts.google.com"
+        ],
+        "scopesSupported": [
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"
+        ],
+        "bearerMethodsSupported": ["header"],
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraTenants": ["common"],
+        "entraAuthorityError": {
+          "errorKind": "ambiguous_entra_tenant",
+          "mustMention": ["common"]
+        },
+        "authorityForTenant": {
+          "11111111-2222-3333-4444-555555555555": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555",
+          "66666666-7777-8888-9999-aaaaaaaaaaaa": "https://login.microsoftonline.com/66666666-7777-8888-9999-aaaaaaaaaaaa"
+        }
+      },
+      "entra_exact_over_wildcard": {
+        "fixture": "fixtures/auth/protected_resource_entra_exact_over_wildcard.json",
+        "entraTenants": ["ORGANIZATIONS", "11111111-2222-3333-4444-555555555555"],
+        "entraAuthorityError": {
+          "errorKind": "ambiguous_entra_tenant",
+          "mustMention": ["ORGANIZATIONS", "11111111-2222-3333-4444-555555555555"]
+        },
+        "authorityForTenant": {
+          "11111111-2222-3333-4444-555555555555": "https://login.microsoftonline.us/11111111-2222-3333-4444-555555555555",
+          "66666666-7777-8888-9999-aaaaaaaaaaaa": "https://login.microsoftonline.com/66666666-7777-8888-9999-aaaaaaaaaaaa"
+        }
+      },
+      "entra_consumers_only": {
+        "fixture": "fixtures/auth/protected_resource_entra_consumers_only.json",
+        "entraTenants": ["consumers"],
+        "authorityForTenantError": {
+          "11111111-2222-3333-4444-555555555555": {
+            "errorKind": "tenant_not_advertised",
+            "mustMention": ["11111111-2222-3333-4444-555555555555", "consumers"]
+          }
+        }
+      },
+      "legacy_resource_audience": {
+        "fixture": "fixtures/auth/protected_resource_legacy_resource_audience.json",
+        "resource": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraTenants": ["11111111-2222-3333-4444-555555555555"],
+        "entraAuthority": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555"
+      },
+      "no_default_scope": {
+        "fixture": "fixtures/auth/protected_resource_no_default_scope.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "scopesSupported": ["api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"],
+        "entraScopeError": {
+          "errorKind": "no_default_scope",
+          "mustMention": ["api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user"]
+        },
+        "mustNotResolveTo": [
+          "https://cluster.example.edelbyte.cloud/.default",
+          "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/access_as_user/.default"
+        ]
+      },
+      "non_entra_only": {
+        "fixture": "fixtures/auth/protected_resource_non_entra_only.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "authorizationServers": [
+          "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_ExamplePool",
+          "https://accounts.google.com"
+        ],
+        "scopesSupportedAbsent": true,
+        "entraScopeError": { "errorKind": "no_default_scope", "mustMention": [] },
+        "entraAuthorityError": {
+          "errorKind": "no_entra_authorization_server",
+          "mustMention": ["cognito-idp.eu-north-1.amazonaws.com", "accounts.google.com"]
+        },
+        "entraTenants": []
+      },
+      "malformed_issuer": {
+        "fixture": "fixtures/auth/protected_resource_malformed_issuer.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "authorizationServers": [
+          "//login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0",
+          "login.microsoftonline.com/11111111-2222-3333-4444-555555555555",
+          "ftp://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+        ],
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraAuthorityError": {
+          "errorKind": "no_entra_authorization_server",
+          "mustMention": ["login.microsoftonline.com"]
+        },
+        "entraTenants": []
+      },
+      "entra_http_issuer_skipped": {
+        "fixture": "fixtures/auth/protected_resource_entra_http_issuer.json",
+        "entraTenants": ["66666666-7777-8888-9999-aaaaaaaaaaaa"],
+        "entraAuthority": "https://login.microsoftonline.com/66666666-7777-8888-9999-aaaaaaaaaaaa",
+        "authorityForTenantError": {
+          "11111111-2222-3333-4444-555555555555": {
+            "errorKind": "tenant_not_advertised",
+            "mustMention": ["11111111-2222-3333-4444-555555555555", "66666666-7777-8888-9999-aaaaaaaaaaaa"]
+          }
+        }
+      },
+      "path_scoped": {
+        "fixture": "fixtures/auth/protected_resource_path_scoped.json",
+        "resource": "https://cluster.example.edelbyte.cloud/v2/rest/query",
+        "entraScope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default",
+        "entraAudience": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "entraAuthority": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555"
+      },
+      "https_audience": {
+        "fixture": "fixtures/auth/protected_resource_https_audience.json",
+        "resource": "https://cluster.example.edelbyte.cloud",
+        "scopesSupported": [
+          "https://edelbyte.example.com/.default",
+          "https://edelbyte.example.com/access_as_user"
+        ],
+        "entraScope": "https://edelbyte.example.com/.default",
+        "entraAudience": "https://edelbyte.example.com",
+        "entraAuthority": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555"
+      },
+      "minimal": {
+        "fixture": "fixtures/auth/protected_resource_minimal.json",
+        "resourceAbsent": true,
+        "authorizationServersAbsent": true,
+        "scopesSupportedAbsent": true,
+        "bearerMethodsSupported": ["header"],
+        "entraScopeError": { "errorKind": "no_default_scope", "mustMention": [] },
+        "entraAuthorityError": { "errorKind": "no_entra_authorization_server", "mustMention": [] },
+        "entraTenants": []
+      }
+    },
+    "metadataUrl": [
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud/",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud:8443",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud:8443/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://proxy.example.com/edelbyte",
+        "metadataUrl": "https://proxy.example.com/.well-known/oauth-protected-resource/edelbyte"
+      },
+      {
+        "clusterUrl": "https://proxy.example.com/edelbyte/",
+        "metadataUrl": "https://proxy.example.com/.well-known/oauth-protected-resource/edelbyte"
+      },
+      {
+        "clusterUrl": "http://127.0.0.1:8080",
+        "metadataUrl": "http://127.0.0.1:8080/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud//",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://svc:s3cret@cluster.example.edelbyte.cloud",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud:443",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "https://cluster.example.edelbyte.cloud:/edelbyte",
+        "metadataUrl": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource/edelbyte"
+      },
+      {
+        "clusterUrl": "https://host_with_underscore:",
+        "metadataUrl": "https://host_with_underscore/.well-known/oauth-protected-resource"
+      },
+      {
+        "clusterUrl": "http://127.0.0.1:80/edelbyte",
+        "metadataUrl": "http://127.0.0.1/.well-known/oauth-protected-resource/edelbyte"
+      },
+      {
+        "clusterUrl": "http://localhost:8080",
+        "metadataUrl": "http://localhost:8080/.well-known/oauth-protected-resource"
+      }
+    ],
+    "metadataUrlRejects": [
+      "",
+      "not-a-url",
+      "/relative/only",
+      "cluster.example.com",
+      "//cluster.example.edelbyte.cloud",
+      "ftp://cluster.example.edelbyte.cloud",
+      "https://[::1",
+      "https://",
+      "https:///edelbyte",
+      "https://svc:s3cret@/edelbyte",
+      "https://:443/edelbyte",
+      "https://svc:s3cret@:443/edelbyte",
+      "https://cluster.example.edelbyte.cloud:99999/edelbyte",
+      "http://cluster.example.edelbyte.cloud",
+      "http://10.0.0.5:8080",
+      "http://localhost.example.edelbyte.cloud"
+    ],
+    "challenges": [
+      {
+        "name": "full",
+        "header": "Bearer realm=\"edelbyte\", error=\"invalid_request\", error_description=\"Missing Authorization header\", resource_metadata=\"https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource\", scope=\"api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default\"",
+        "expected": {
+          "realm": "edelbyte",
+          "error": "invalid_request",
+          "errorDescription": "Missing Authorization header",
+          "resourceMetadata": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource",
+          "scope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default"
+        }
+      },
+      {
+        "name": "metadata_only",
+        "header": "Bearer realm=\"edelbyte\", error=\"invalid_token\", resource_metadata=\"https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource\"",
+        "expected": {
+          "realm": "edelbyte",
+          "error": "invalid_token",
+          "errorDescription": null,
+          "resourceMetadata": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource",
+          "scope": null
+        }
+      },
+      {
+        "name": "mixed_case_params",
+        "header": "bearer REALM=\"edelbyte\", Resource_Metadata=\"https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource\", SCOPE=\"api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default\"",
+        "expected": {
+          "realm": "edelbyte",
+          "error": null,
+          "errorDescription": null,
+          "resourceMetadata": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource",
+          "scope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default"
+        }
+      },
+      {
+        "name": "unknown_params_and_unquoted",
+        "header": "Bearer error=invalid_token, max_age=60, foo=\"bar\", scope=\"api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default\"",
+        "expected": {
+          "realm": null,
+          "error": "invalid_token",
+          "errorDescription": null,
+          "resourceMetadata": null,
+          "scope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default"
+        }
+      },
+      {
+        "name": "bearer_not_first",
+        "header": "Basic realm=\"proxy\", Bearer resource_metadata=\"https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource\", scope=\"api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default\"",
+        "expected": {
+          "realm": null,
+          "error": null,
+          "errorDescription": null,
+          "resourceMetadata": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource",
+          "scope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default"
+        }
+      },
+      {
+        "name": "multiple_header_values",
+        "headers": [
+          "Basic realm=\"proxy\"",
+          "Bearer resource_metadata=\"https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource\", scope=\"api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default\""
+        ],
+        "expected": {
+          "realm": null,
+          "error": null,
+          "errorDescription": null,
+          "resourceMetadata": "https://cluster.example.edelbyte.cloud/.well-known/oauth-protected-resource",
+          "scope": "api://a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d/.default"
+        }
+      },
+      {
+        "name": "no_bearer_challenge",
+        "header": "Basic realm=\"proxy\"",
+        "expected": null
+      }
+    ],
+    "clientCredentials": {
+      "responses": [
+        {
+          "name": "success_with_expires_in",
+          "statusCode": 200,
+          "body": { "access_token": "eyJ.success-token", "expires_in": 3600 },
+          "expected": { "accessToken": "eyJ.success-token", "expiresInSeconds": 3600 }
+        },
+        {
+          "name": "success_expires_in_zero",
+          "statusCode": 200,
+          "body": { "access_token": "eyJ.zero-token", "expires_in": 0 },
+          "expected": { "accessToken": "eyJ.zero-token", "expiresInSeconds": null }
+        },
+        {
+          "name": "success_no_expires_in",
+          "statusCode": 200,
+          "body": { "access_token": "eyJ.no-expiry-token" },
+          "expected": { "accessToken": "eyJ.no-expiry-token", "expiresInSeconds": null }
+        },
+        {
+          "name": "error_invalid_client",
+          "statusCode": 401,
+          "body": { "error": "invalid_client", "error_description": "bad client secret" },
+          "expectError": true,
+          "expectedErrorStatusCode": 401
+        }
+      ]
+    },
+    "azureMsi": {
+      "responses": [
+        {
+          "name": "success_with_expires_on",
+          "statusCode": 200,
+          "body": { "access_token": "eyJ.msi-token", "expires_on": "1893456000" },
+          "expected": { "accessToken": "eyJ.msi-token", "expiresOnEpochSeconds": 1893456000 }
+        },
+        {
+          "name": "success_no_expires_on",
+          "statusCode": 200,
+          "body": { "access_token": "eyJ.msi-no-expiry-token" },
+          "expected": { "accessToken": "eyJ.msi-no-expiry-token", "expiresOnEpochSeconds": null }
+        },
+        {
+          "name": "error_identity_not_found",
+          "statusCode": 400,
+          "body": { "error": "invalid_request", "error_description": "Identity not found" },
+          "expectError": true,
+          "expectedErrorStatusCode": 400
+        }
+      ]
+    }
+},
+  "ingestRobustness": {
+    "scenarios": [
+      "v1_mgmt_ingest_partial_failure__toc_names_collided",
+      "v1_mgmt_ingest_partial_failure__toc_names_blanked",
+      "v1_mgmt_ingest_partial_failure__toc_names_swapped",
+      "v1_mgmt_ingest_partial_failure__toc_kinds_foreign",
+      "v1_mgmt_ingest_partial_failure__toc_absent",
+      "v1_mgmt_ingest_partial_failure__failures_set_missing",
+      "v1_mgmt_ingest_total_failure__toc_names_collided",
+      "v1_mgmt_ingest_total_failure__toc_names_blanked",
+      "v1_mgmt_ingest_total_failure__toc_kinds_foreign",
+      "v1_mgmt_ingest_total_failure__toc_absent",
+      "v1_mgmt_ingest_clean__details_only_neighbor",
+      "v1_mgmt_ingest_total_failure__identity_cell_structured",
+      "v1_mgmt_ingest_partial_failure__failures_row_truncated",
+      "v1_mgmt_ingest_partial_failure__informational_cell_structured",
+      "v1_mgmt_ingest_clean__totals_cell_unreadable",
+      "v1_mgmt_ingest_total_failure__identity_cells_whitespace",
+      "v1_mgmt_ingest_total_failure__identity_cell_numeric",
+      "v1_mgmt_ingest_partial_failure__rows_ingested_quoted",
+      "v1_mgmt_ingest_partial_failure__has_errors_string",
+      "v1_mgmt_ingest_partial_failure__informational_cell_numeric",
+      "v1_mgmt_ingest_partial_failure__failures_row_extra_cell"
+    ]
+  },
+  "streaming": {
+    "scenarios": [
+      { "id": "STREAM-1", "fixture": "v2_streaming_large", "requiresTransportHook": false, "engineBlocked": false, "note": null },
+      { "id": "STREAM-2", "fixture": "v2_streaming_mid_error", "requiresTransportHook": false, "engineBlocked": false, "note": null },
+      { "id": "STREAM-3", "fixture": "v2_streaming_large", "requiresTransportHook": false, "engineBlocked": false, "note": null },
+      { "id": "STREAM-4", "fixture": "v2_streaming_large", "requiresTransportHook": true, "engineBlocked": false, "note": null },
+      { "id": "STREAM-5", "fixture": "v2_primary_result", "requiresTransportHook": false, "engineBlocked": false, "note": null },
+      { "id": "STREAM-6", "fixture": "v2_streaming_empty", "requiresTransportHook": false, "engineBlocked": false, "note": null },
+      { "id": "STREAM-8", "fixture": "v2_streaming_field_after_rows", "requiresTransportHook": false, "engineBlocked": false, "note": null }
+    ]
+  },
+  "readOnly": {
+    "marker": { "location": "properties.Options", "option": "request_read_only", "value": true },
+    "aliases": ["request_readonly", "request_readonly_hardline"],
+    "refusal": {
+      "fixture": "fixtures/query/v1_mgmt_read_only_refused.json",
+      "csl": ".drop table T",
+      "path": "/v1/rest/mgmt",
+      "status": 200,
+      "messageIncludes": "request is read-only"
+    },
+    "routing": [
+      {"name": "plain query", "csl": "Logs | take 10", "route": "query"},
+      {"name": "empty statement", "csl": "", "route": "query", "emptyStatement": true},
+      {"name": "leading whitespace query", "csl": "   \n  Logs | count", "route": "query"},
+      {"name": "whitespace-only statement", "csl": "   \t\r\n  ", "route": "query", "emptyStatement": true},
+      {"name": "a comment line before a query", "csl": "// c\nLogs | count", "route": "query"},
+      {"name": "block comment before a command is not stripped", "csl": "/* c */ .show tables", "route": "query"},
+      {"name": "comment without a line break leaves an empty statement", "csl": "// only a comment", "route": "query"},
+      {"name": "a command on a later line does not make a query a command", "csl": "Logs\n.drop table T", "route": "query"},
+      {"name": "U+FEFF is not whitespace", "csl": "\ufeff.drop table T", "route": "query"},
+      {"name": "U+200B is not whitespace", "csl": "\u200b.drop table T", "route": "query"},
+      {"name": "U+180E is not whitespace", "csl": "\u180e.drop table T", "route": "query"},
+      {"name": "show", "csl": ".show databases", "route": "management"},
+      {"name": "a command is sent as written, not case-folded", "csl": ".SHOW tables", "route": "management"},
+      {"name": "bare dot", "csl": ".", "route": "management"},
+      {"name": "drop", "csl": ".drop table T", "route": "management"},
+      {"name": "set-or-append", "csl": ".set-or-append T <| Src", "route": "management"},
+      {"name": "create", "csl": ".create table T (a:string)", "route": "management"},
+      {"name": "space-led drop", "csl": " .drop table T", "route": "management"},
+      {"name": "tab-led show", "csl": "  \t.show database schema", "route": "management"},
+      {"name": "a blank line before a command", "csl": "\n\n.show tables", "route": "management"},
+      {"name": "NBSP is whitespace", "csl": "\u00a0.drop table T", "route": "management"},
+      {"name": "ideographic space is whitespace", "csl": "\u3000.show tables", "route": "management"},
+      {"name": "U+1680 is whitespace", "csl": "\u1680.show tables", "route": "management"},
+      {"name": "U+2000 to U+200A are whitespace", "csl": "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a.show tables", "route": "management"},
+      {"name": "U+202F and U+205F are whitespace", "csl": "\u202f\u205f.show tables", "route": "management"},
+      {"name": "NEL is whitespace", "csl": "\u0085.show tables", "route": "management"},
+      {"name": "a comment line before a command", "csl": "// harmless?\n.drop table T", "route": "management"},
+      {"name": "a comment after leading whitespace", "csl": "  // c\n.drop table T", "route": "management"},
+      {"name": "two leading comment lines", "csl": "// a\n  // b\r\n.drop table T", "route": "management"},
+      {"name": "CR ends a comment line", "csl": "// c\r.drop table T", "route": "management"},
+      {"name": "VT ends a comment line", "csl": "// c\u000b.drop table T", "route": "management"},
+      {"name": "FF ends a comment line", "csl": "// c\f.drop table T", "route": "management"},
+      {"name": "NEL ends a comment line", "csl": "// c\u0085.drop table T", "route": "management"},
+      {"name": "U+2028 ends a comment line", "csl": "// c\u2028.drop table T", "route": "management"},
+      {"name": "U+2029 ends a comment line", "csl": "// c\u2029.drop table T", "route": "management"},
+      {"name": "semicolon compound", "csl": ".show tables; .drop table T", "route": "management"},
+      {"name": "LF compound", "csl": ".show tables\n.drop table T", "route": "management"}
+    ],
+    "readOnlyExecution": [
+      { "name": "the query route carries the marker", "csl": "Logs | take 10", "options": null, "path": "/v2/rest/query", "sentOptions": { "request_read_only": true }, "absentOptions": [] },
+      { "name": "the show route carries the marker", "csl": ".show tables", "options": null, "path": "/v1/rest/mgmt", "sentOptions": { "request_read_only": true }, "absentOptions": [] },
+      { "name": "a caller false is overridden on the query route, other options survive", "csl": "Logs | take 10", "options": { "request_read_only": false, "notruncation": true }, "path": "/v2/rest/query", "sentOptions": { "request_read_only": true, "notruncation": true }, "absentOptions": [] },
+      { "name": "a caller false is overridden on the show route, other options survive", "csl": ".show tables", "options": { "request_read_only": false, "notruncation": true }, "path": "/v1/rest/mgmt", "sentOptions": { "request_read_only": true, "notruncation": true }, "absentOptions": [] }
+    ],
+    "aliasNormalization": [
+      { "name": "request_readonly true adds the marker", "options": { "request_readonly": true }, "sentOptions": { "request_readonly": true, "request_read_only": true }, "absentOptions": [] },
+      { "name": "request_readonly_hardline true adds the marker", "options": { "request_readonly_hardline": true }, "sentOptions": { "request_readonly_hardline": true, "request_read_only": true }, "absentOptions": [] },
+      { "name": "the string true counts, ASCII case-insensitive", "options": { "request_readonly": "True" }, "sentOptions": { "request_readonly": "True", "request_read_only": true }, "absentOptions": [] },
+      { "name": "an alias overrides an explicit false", "options": { "request_read_only": false, "request_readonly": true }, "sentOptions": { "request_read_only": true, "request_readonly": true }, "absentOptions": [] },
+      { "name": "request_readonly false adds nothing", "options": { "request_readonly": false }, "sentOptions": { "request_readonly": false }, "absentOptions": ["request_read_only"] },
+      { "name": "other values add nothing", "options": { "request_readonly": 1, "request_readonly_hardline": "yes" }, "sentOptions": { "request_readonly": 1, "request_readonly_hardline": "yes" }, "absentOptions": ["request_read_only"] },
+      { "name": "an explicit request_read_only false passes through", "options": { "request_read_only": false }, "sentOptions": { "request_read_only": false }, "absentOptions": [] },
+      { "name": "the engine marker passes through", "options": { "request_read_only": true }, "sentOptions": { "request_read_only": true }, "absentOptions": [] },
+      { "name": "a plain call is not read-only by default", "options": { "notruncation": true }, "sentOptions": { "notruncation": true }, "absentOptions": ["request_read_only"] }
+    ]
+  },
+  "keepAlive": {
+    "policy": {
+      "query": { "pingIntervalSeconds": 10, "http2": "preferred, HTTP/1.1 fallback by ALPN" },
+      "ingest": { "http": "1.1", "ping": "none" },
+      "redirects": "never followed (query and ingest)",
+      "poolIdleSeconds": 300,
+      "idleCloseSeconds": 330
+    },
+    "support": {
+      "java": { "ping": "required", "pingTimeoutIsInterval": true },
+      "go": { "ping": "required", "pingTimeoutIsInterval": false },
+      "rust": { "ping": "required", "pingTimeoutIsInterval": false, "scenarioNa": { "KEEPALIVE-6": "not applicable" } },
+      "csharp": { "ping": "required", "pingTimeoutIsInterval": false },
+      "python": { "ping": "required", "pingTimeoutIsInterval": true },
+      "ruby": { "ping": { "na": "not applicable" }, "scenarioNa": { "KEEPALIVE-6": "not applicable", "KEEPALIVE-13": "not applicable", "KEEPALIVE-4": "not applicable" } },
+      "typescript": { "ping": "required", "browser": { "ping": { "na": "not applicable" } } }
+    },
+    "scenarios": [
+      { "id": "KEEPALIVE-1", "name": "ping is sent on an idle HTTP/2 connection (query)", "serverHoldsResponseSeconds": 8, "clientPingIntervalSeconds": 1, "expect": { "minPingsReceived": 3, "requestCompletes": true } },
+      { "id": "KEEPALIVE-2", "name": "no ping acknowledgement closes the connection (query)", "serverWithholdsPingAck": true, "clientPingIntervalSeconds": 1, "clientPingTimeoutSeconds": 1, "expect": { "connectionClosedWithinSeconds": 8, "callFailsWithinSeconds": 8, "callFailsWithTransportError": true } },
+      { "id": "KEEPALIVE-4", "name": "query prefers HTTP/2 with HTTP/1.1 fallback; ingest is HTTP/1.1 only", "ingestClientPointedAtPingProbe": true, "expect": { "queryProtocols": ["h2", "http/1.1"], "ingestProtocols": ["http/1.1"], "ingestH2PrefaceSeenByProbe": false, "ingestPingsReceivedByProbe": 0 } },
+      { "id": "KEEPALIVE-6", "name": "a user-supplied client or transport is left untouched", "suppliedClientWiredToPingProbe": true, "serverHoldsResponseSeconds": 5, "expect": { "pingsReceivedByProbe": 0, "suppliedClientConfigurationUnchanged": true } },
+      { "id": "KEEPALIVE-11", "name": "a request whose response was lost is not replayed", "serverClosesAfterReceive": true, "expect": { "requestsReceived": 1, "callFailsWithTransportError": true } },
+      { "id": "KEEPALIVE-12", "name": "a redirect is surfaced, not followed (query and ingest)", "serverRespondsWith": { "status": 307, "location": "second listener" }, "expect": { "callReturnsRedirectResponseOrError": true, "secondListenerRequestsReceived": 0, "authorizationHeaderSentToSecondListener": false } },
+      { "id": "KEEPALIVE-13", "name": "idle pooled connections are evicted in time", "configAssertion": true, "expect": { "poolIdleSecondsAtMost": 300, "poolIdleSecondsBelow": 330 } }
+    ]
+  },
+  "close": {
+    "policy": {
+      "closeDeadlineSeconds": 1,
+      "heldRequestSeconds": 8,
+      "clientPingIntervalSeconds": 1,
+      "concurrentCloseCalls": 16,
+      "afterCloseObservationSeconds": 3
+    },
+    "support": {
+      "java": { "close": "required", "droppedClient": "required" },
+      "go": { "close": "required", "droppedClient": { "na": "not applicable" } },
+      "rust": { "close": "required", "droppedClient": "required", "scenarioNa": { "CLOSE-2": "not applicable" } },
+      "csharp": { "close": "required", "droppedClient": { "na": "not applicable" } },
+      "python": { "close": "required", "droppedClient": "bestEffort" },
+      "ruby": { "close": "required", "droppedClient": { "na": "not applicable" }, "scenarioNa": { "CLOSE-1": "not applicable", "CLOSE-2": "not applicable" } },
+      "typescript": { "close": "required", "droppedClient": { "na": "not applicable" }, "browser": { "close": { "na": "not applicable" } } }
+    },
+    "scenarios": [
+      { "id": "CLOSE-1", "name": "closing a client releases its idle connection", "afterOneRequest": true, "expect": { "peerClosedWithinSeconds": 1, "pingsReceivedAfterClose": 0 } },
+      { "id": "CLOSE-2", "name": "a supplied client or transport is left open and usable", "suppliedClientWiredToProbe": true, "expect": { "suppliedConnectionStillOpenAtProbe": true, "suppliedClientServesARequestAfterClose": true, "suppliedClientConfigurationUnchanged": true } },
+      { "id": "CLOSE-3", "name": "closing during a request fails the request without a hang", "serverHoldsResponseSeconds": 8, "expect": { "callFailsWithinSeconds": 1, "callFailsWithTransportError": true, "peerClosedWithinSeconds": 1 } },
+      { "id": "CLOSE-4", "name": "a repeated or concurrent close is harmless", "expect": { "secondCloseRaises": false, "concurrentCloseCallsRaise": false, "connectionEndsOnce": true } },
+      { "id": "CLOSE-5", "name": "a request on a closed client fails and opens no connection", "expect": { "callFailsWithClosedError": true, "newConnectionsAtProbe": 0 } },
+      { "id": "CLOSE-6", "name": "a supplied token provider is not closed by the client", "suppliedTokenProviderRecordsClose": true, "expect": { "providerCloseCalls": 0 } },
+      { "id": "CLOSE-7", "name": "a dropped client releases its owned transport", "droppedClientAction": true, "expect": { "peerClosedWithinSeconds": 1, "actionIdempotentWithClose": true } }
+    ]
+  },
+  "trace": {
+    "policy": {
+      "header": "x-client-request-id",
+      "absentHeader": "x-ms-client-request-id",
+      "messageSuffix": " (request_id=<id>)",
+      "maxIdChars": 1024,
+      "idPattern": "^EB[A-Z]{2}\\.(query|mgmt|ingest);"
+    },
+    "fields": {
+      "java": { "queryPrefix": "EBJV", "requestId": "requestId", "status": "statusCode", "sourceId": "sourceId" },
+      "go": { "queryPrefix": "EBGO", "requestId": "RequestID", "status": "StatusCode", "sourceId": "SourceID" },
+      "python": { "queryPrefix": "EBPY", "requestId": "request_id", "status": "status_code", "sourceId": "source_id" },
+      "typescript": { "queryPrefix": "EBTS", "requestId": "requestId", "status": "status", "sourceId": "sourceId" },
+      "csharp": { "queryPrefix": "EBCS", "requestId": "RequestId", "status": "StatusCode", "sourceId": "SourceId" },
+      "ruby": { "queryPrefix": "EBRB", "requestId": "request_id", "status": "http_status", "sourceId": "source_id" },
+      "rust": { "queryPrefix": "EBRS", "requestId": "request_id()", "status": "status()", "sourceId": "source_id()" }
+    },
+    "support": {
+      "java": { "scenarioNa": {} },
+      "go": { "scenarioNa": {} },
+      "python": { "scenarioNa": {} },
+      "typescript": { "scenarioNa": {} },
+      "csharp": { "scenarioNa": {} },
+      "ruby": { "scenarioNa": {} },
+      "rust": { "scenarioNa": { "TRACE-9": "not applicable" } }
+    },
+    "invalidIds": [
+      { "id": "a\nb", "note": "C0 control character" },
+      { "id": "a\u007fb", "note": "DEL" },
+      { "id": "a\u0085b", "note": "C1 control character" },
+      { "id": "a b", "note": "line separator" },
+      { "id": "snowman☃", "note": "outside Latin-1" },
+      { "id": "café", "note": "Latin-1 but not ASCII" },
+      { "repeat": "a", "times": 1025, "note": "longer than 1024 characters" }
+    ],
+    "validIds": [
+      { "given": "  caller;1  ", "sent": "caller;1", "note": "trimmed" },
+      { "repeat": "a", "times": 1024, "sent": "same", "note": "at the limit" }
+    ],
+    "answers": {
+      "badGateway": { "status": 502, "body": "bad gateway" },
+      "forbidden": { "status": 403, "body": "forbidden" },
+      "reset": { "reset": true },
+      "hold": { "hold": true },
+      "undecodable": { "status": 200, "body": "not json" },
+      "v2InBand": { "status": 200, "fixture": "v2_streaming_mid_error" },
+      "v1MgmtInBand": { "status": 200, "fixture": "v1_mgmt_error_status" },
+      "streamReset": { "stream": ["header", "reset"] },
+      "streamErrorCompletion": { "stream": ["header", "table", "errorCompletion"] }
+    },
+    "scenarios": [
+      { "id": "TRACE-1", "ops": ["query", "mgmt", "stream", "ingest"], "expect": { "headerPresent": "x-client-request-id", "headerAbsent": "x-ms-client-request-id" } },
+      { "id": "TRACE-2", "ops": ["query", "mgmt", "stream", "ingest"], "noCallerId": true, "calls": 2, "expect": { "idMatches": "policy.idPattern, with the SDK's token (fields.<sdk>.queryPrefix, or ingestWire.policy.requestIdPrefixes.<sdk> for ingest)", "idsDiffer": true, "ingestTailIsSourceId": false, "ingestTail": "a fresh UUID per request, not the source id" } },
+      { "id": "TRACE-3", "ops": ["query", "mgmt", "stream"], "cases": [ { "given": "  caller;1  ", "sent": "caller;1" }, { "given": "job-42\n", "sent": "job-42", "note": "a trailing newline from a file or a command" }, { "given": "\r\n job-42 \t", "sent": "job-42" }, { "given": " job-42 ", "sent": "job-42", "note": "Unicode White_Space is trimmed" }, { "given": "", "sent": "generated" }, { "given": "   ", "sent": "generated" }, { "given": "\t\n", "sent": "generated", "note": "only whitespace: blank, not an override" } ], "expect": { "requestsSent": 1 } },
+      { "id": "TRACE-4", "ops": ["query", "mgmt", "stream", "ingest"], "cases": "invalidIds", "validCases": "validIds", "expect": { "result": "badRequest", "requestsSent": 0, "tokenAcquired": false, "requestIdOnError": false } },
+      { "id": "TRACE-5", "ops": ["query", "mgmt", "stream", "ingest"], "answer": "badGateway", "expect": { "requestIdOnError": true, "sameIdAsSentHeader": true, "status": 502, "messageEndsWith": " (request_id=<id>)", "nothingAfterSuffix": true } },
+      { "id": "TRACE-6", "ops": ["query", "mgmt", "stream", "ingest"], "answers": ["reset", "hold"], "sdkTimeoutMs": 200, "expect": { "requestIdOnError": true, "status": { "unported": "none", "ported": { "reset": "none", "hold": "none", "streamReset": 200 } }, "messageEndsWith": " (request_id=<id>)" } },
+      { "id": "TRACE-7", "answers": [ { "op": "query", "answer": "v2InBand" }, { "op": "mgmt", "answer": "v1MgmtInBand" }, { "op": "query", "answer": "undecodable" }, { "op": "mgmt", "answer": "undecodable" }, { "op": "stream", "answer": "streamReset" }, { "op": "stream", "answer": "streamErrorCompletion" } ], "expect": { "requestIdOnError": true, "status": { "unported": "none", "ported": 200 }, "messageEndsWith": " (request_id=<id>)" } },
+      { "id": "TRACE-8", "ops": ["query", "mgmt"], "answers": [ { "status": 400 }, { "status": 403 }, { "status": 500 }, { "status": 503 } ], "expect": { "errorCarriesStatus": "the status of the answer", "errorCarriesRequestId": true } },
+      { "id": "TRACE-9", "cases": [ "closedClient", "tokenProviderFailure", "emptySource (ingest)", "invalidCallerId" ], "expect": { "requestIdOnError": false, "noSuffix": true, "requestsSent": 0 } },
+      { "id": "SRC-1", "op": "ingest", "cases": [ { "callerSourceId": null, "expect": "a generated UUID, different for two sources" }, { "callerSourceId": "my-id", "expect": "my-id (a typed SDK, java, go, csharp and python, passes a UUID or Guid instead)" } ], "expect": { "uniquePerSource": true } },
+      { "id": "SRC-2", "op": "ingest", "sources": [1, 2, 3], "failingOrdinal": 2, "answer": "badGateway", "expect": { "errors": 1, "errorSourceIdIs": "the second source's id", "errorRequestIdIs": "its own request id, different from the other two", "generatedRequestIdEndsWithSourceId": true, "otherSourcesSucceed": true } },
+      { "id": "SRC-3", "op": "ingest", "cases": [ "http502", "reset", "timeout", "emptySource", "unreadableSource" ], "expect": { "errorSourceId": "the failed source's id", "requestIdOnError": "except emptySource and unreadableSource, which fail before a request" } }
+    ]
+  },
+  "ingestWire": {
+    "fixtures": {
+      "avro": {
+        "file": "fixtures/ingest/sample.avro",
+        "bytes": 251,
+        "sha256": "7d0dcd2729c66e1d2d057a966e6d819c4533f180ba40b3d2b89b7bb18aae27e5",
+        "rows": 2,
+        "columns": "Name string, Age long, Score real (the rows of sample.csv)"
+      }
+    },
+    "tables": {
+      "ok": "loop_ok",
+      "fail": "fail_me"
+    },
+    "policy": {
+      "failingOrdinal": 3,
+      "clientTimeoutMillis": 1000,
+      "delaySeconds": 3,
+      "heldRequestSeconds": 8,
+      "earlyAnswerSourceBytes": 16777216,
+      "badRequestStatus": 400,
+      "requestIdPrefixes": {
+        "java": "EBJV.ingest",
+        "go": "EBGO.ingest",
+        "csharp": "EBCS.ingest",
+        "rust": "EBRS.ingest",
+        "ruby": "EBRB.ingest",
+        "python": "EBPY.ingest",
+        "typescript": "EBTS.ingest"
+      }
+    },
+    "sources": [
+      {
+        "index": 1,
+        "file": "fixtures/ingest/loop/source_1.csv",
+        "bytes": 28,
+        "sha256": "10278b839979c46d537bd8cacc397ee5e32cf56173dc4ce1810c167072ee09cb"
+      },
+      {
+        "index": 2,
+        "file": "fixtures/ingest/loop/source_2.csv",
+        "bytes": 45,
+        "sha256": "523e6070a77aba9964011cb7ed59cf8f69ffc9814a986a9308eeccdb233c8659"
+      },
+      {
+        "index": 3,
+        "file": "fixtures/ingest/loop/source_3.csv",
+        "bytes": 56,
+        "sha256": "91addd100c824aa2dcaed31c3812353682ccdba4bc3dd922a1cf5d8a0e0ae0ee"
+      },
+      {
+        "index": 4,
+        "file": "fixtures/ingest/loop/source_4.csv",
+        "bytes": 28,
+        "sha256": "877817264df778412ef9f4a76866936998a6f33a7456538ee13d56a5e463a853"
+      },
+      {
+        "index": 5,
+        "file": "fixtures/ingest/loop/source_5.csv",
+        "bytes": 42,
+        "sha256": "16e36c4c34f3a48a79cbbd4d8c31c320b3ff135a46725dd0bc12075ba8367423"
+      }
+    ],
+    "support": {
+      "java": {
+        "cancelKinds": [
+          "coroutineCancel",
+          "threadInterrupt",
+          "callerTimeout"
+        ],
+        "sourceKinds": [
+          "file"
+        ],
+        "scenarioNa": {
+          "INGEST-23": "not applicable",
+          "INGEST-24": "not applicable",
+          "INGEST-17a": "not applicable"
+        }
+      },
+      "go": {
+        "cancelKinds": [
+          "contextCancel",
+          "contextDeadline"
+        ],
+        "scenarioNa": {
+          "INGEST-24": "not applicable"
+        }
+      },
+      "rust": {
+        "cancelKinds": [
+          "futureDrop",
+          "callerTimeout"
+        ],
+        "scenarioNa": {
+          "INGEST-24": "not applicable"
+        }
+      },
+      "csharp": {
+        "cancelKinds": [
+          "cancellationToken"
+        ],
+        "scenarioNa": {
+          "INGEST-23": "not applicable",
+          "INGEST-24": "not applicable"
+        }
+      },
+      "python": {
+        "cancelKinds": [
+          "keyboardInterrupt",
+          "asyncioCancel"
+        ], "scenarioNa": { "INGEST-16a": "not applicable" }
+      },
+      "ruby": {
+        "cancelKinds": [
+          "interrupt",
+          "timeout"
+        ]
+      },
+      "typescript": {
+        "cancelKinds": [
+          "abortSignal"
+        ]
+      }
+    },
+    "scenarios": [
+      {
+        "id": "INGEST-15",
+        "name": "any 2xx is success",
+        "answers": [
+          {
+            "status": 200
+          },
+          {
+            "status": 202,
+            "body": ""
+          },
+          {
+            "status": 202,
+            "body": "queued"
+          },
+          {
+            "status": 202,
+            "headers": {
+              "Location": "/status/1"
+            }
+          }
+        ],
+        "failures": [
+          {
+            "status": 301
+          },
+          {
+            "status": 400
+          }
+        ],
+        "expect": {
+          "successOutcomes": 4,
+          "failureOutcomes": 2,
+          "requestsPerCall": 1
+        }
+      },
+      {
+        "id": "INGEST-16",
+        "name": "Content-Length equals the body, never chunked",
+        "sourceKinds": [
+          "bytes",
+          "file",
+          "stream"
+        ],
+        "compression": [
+          "gzip",
+          "none"
+        ],
+        "expect": {
+          "contentLengthEqualsBody": true,
+          "transferEncodingChunked": false
+        }
+      },
+      {
+        "id": "INGEST-16a",
+        "name": "a 413 answered before the body is read reaches the caller",
+        "source": {
+          "bytes": "earlyAnswerSourceBytes",
+          "compression": "gzip"
+        },
+        "answer": { "status": 413, "beforeBody": true },
+        "expect": {
+          "requestsSeen": 1,
+          "statusCode": 413,
+          "origin": "SERVICE",
+          "permanent": true
+        }
+      },
+      {
+        "id": "INGEST-17",
+        "name": "a looped call: one failure leaves the rest",
+        "sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "failingOrdinal": "policy.failingOrdinal",
+        "failures": [
+          {
+            "status": 400
+          },
+          {
+            "status": 503
+          },
+          {
+            "reset": true
+          },
+          {
+            "delaySeconds": "policy.delaySeconds"
+          }
+        ],
+        "expect": {
+          "sourcesOnServer": 4,
+          "requestsSeen": 5,
+          "failedCallCarries": "status and cause"
+        }
+      },
+      {
+        "id": "INGEST-17a",
+        "name": "a failed in-memory or file source resends byte for byte",
+        "expect": {
+          "resendBytesEqualFixture": true
+        }
+      },
+      {
+        "id": "INGEST-17b",
+        "name": "cancel while the 2nd is in flight propagates unchanged; with NoRetry, no retry",
+        "holdOrdinal": 2,
+        "expect": {
+          "cancellationUnwrapped": true,
+          "requestsSeen": 2,
+          "retries": 0
+        }
+      },
+      {
+        "id": "INGEST-18",
+        "name": "an unreadable source fails before token and request",
+        "cases": [ "missingFile", "closedStream" ],
+        "expect": {
+          "requestsSeen": 0,
+          "tokenAcquired": false,
+          "errorCarriesCause": true,
+          "statusCode": { "unported": "policy.badRequestStatus", "ported": null },
+          "origin": { "ported": "CLIENT" }
+        }
+      },
+      {
+        "id": "INGEST-19",
+        "name": "an empty payload is a bad request",
+        "expect": {
+          "requestsSeen": 0,
+          "tokenAcquired": false,
+          "badRequest": true,
+          "statusCode": { "unported": "policy.badRequestStatus", "ported": null },
+          "origin": { "ported": "CLIENT" },
+          "messageIncludes": "Ingest rejected: data payload is empty"
+        }
+      },
+      {
+        "id": "INGEST-20",
+        "name": "gzip iff declared none and the format is not avro",
+        "cases": [
+          { "name": "none+csv", "declared": "none", "format": "csv", "gzippedByClient": true, "propertiesCompression": "gzip", "contentEncodingGzip": true },
+          { "name": "none+bson", "declared": "none", "format": "bson", "gzippedByClient": true, "propertiesCompression": "gzip", "contentEncodingGzip": true, "propertiesFormat": "bson" },
+          { "name": "none+avro", "declared": "none", "format": "avro", "fixture": "avro", "sourceKinds": ["bytes", "file", "stream"], "gzippedByClient": false, "propertiesCompression": null, "contentEncodingGzip": false, "bodyEqualsInput": true },
+          { "name": "declared gzip passthrough", "declared": "gzip", "format": "csv", "gzippedByClient": false, "propertiesCompression": "gzip", "contentEncodingGzip": false, "bodyEqualsInput": true },
+          { "name": "file x.csv.gz", "fileName": "x.csv.gz", "declared": "inferred gzip", "format": "csv", "gzippedByClient": false, "propertiesCompression": "gzip", "contentEncodingGzip": false, "bodyEqualsInput": true },
+          { "name": "file x.csv.gz, none declared explicitly", "fileName": "x.csv.gz", "declared": "none", "format": "csv", "gzippedByClient": true, "propertiesCompression": "gzip", "contentEncodingGzip": true }
+        ],
+        "expect": {
+          "wireFlagAndPropertiesCompressionMatchCase": true
+        }
+      },
+      {
+        "id": "INGEST-21",
+        "name": "a token provider failure reaches the caller unchanged",
+        "expect": {
+          "requestsSeen": 0,
+          "callerGetsProviderError": true,
+          "providerErrorReachableAsCause": "where the SDK wraps; classified as an auth failure"
+        }
+      },
+      {
+        "id": "INGEST-22",
+        "name": "a failed call's ERROR line leaks no secret",
+        "failedCases": [ "http400", "http503", "reset", "timeout", "redirect", "unreadableSource" ],
+        "redirectLocation": "https://user:pw@host.example/next?token=abc#frag",
+        "expect": {
+          "absent": [ "payload", "token", "Authorization" ],
+          "redirectLogsOnly": "Location without userinfo, query and fragment"
+        }
+      },
+      {
+        "id": "INGEST-23",
+        "name": "source id check, trim, UUID only, generated UUID, request id prefix",
+        "cases": [
+          { "sourceId": "ab\u0001c", "result": "badRequest" },
+          { "sourceId": "ab\u007fc", "result": "badRequest" },
+          { "sourceId": "ab\u0085c", "result": "badRequest" },
+          { "sourceId": "ab\u2028c", "result": "badRequest" },
+          { "sourceId": "ab\u2029c", "result": "badRequest" },
+          { "sourceId": "ab\u20acc", "result": "badRequest", "note": "outside printable ASCII" },
+          { "sourceId": "\tab", "result": "badRequest", "note": "checked untrimmed" },
+          { "sourceId": "  0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f  ", "result": "sent", "wireSourceId": "0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f", "note": "trimmed, then sent as id" },
+          { "sourceId": "   ", "result": "sent", "wireSourceId": "generated UUID" },
+          { "sourceId": "my-id", "result": "badRequest", "text": "tracking.policy.texts.badSourceId", "note": "printable ASCII but not a UUID" },
+          { "sourceId": "  my-id  ", "result": "badRequest", "text": "tracking.policy.texts.badSourceId", "note": "not a UUID once trimmed" }
+        ],
+        "expect": {
+          "badRequestRequests": 0,
+          "badRequestTokenAcquired": false,
+          "badRequestStatusCode": { "unported": "policy.badRequestStatus", "ported": null },
+          "origin": { "ported": "CLIENT" },
+          "requestIdOnWire": "<prefix>;<fresh uuid>, for example EBCS.ingest;<uuid>: the prefix names the SDK, the tail is not the source id",
+          "prefix": "policy.requestIdPrefixes.<sdk>"
+        }
+      },
+      {
+        "id": "INGEST-24",
+        "name": "an unsupported source type is a bad request",
+        "expect": {
+          "requestsSeen": 0,
+          "tokenAcquired": false,
+          "badRequest": true,
+          "statusCode": { "unported": "policy.badRequestStatus", "ported": null },
+          "origin": { "ported": "CLIENT" }
+        }
+      }
+    ]
+  },
+  "engineBounded": {
+    "ingestionFormatsAllowed": ["csv", "tsv", "tsve", "psv", "scsv", "sohsv", "txt", "json", "jsonl", "multijson", "avro", "bson"],
+    "ingestionFormatsBlockedExamples": ["singlejson", "apacheavro", "sstream", "orc", "raw", "w3clogfile"],
+    "ingestionFormatsBlockedForIngest": ["parquet"],
+    "compressionAllowed": ["none", "gzip"],
+    "compressionForbidden": ["deflate", "zstd", "snappy"]
+  },
+  "tracking": {
+    "policy": {
+      "lookupChunk": 100,
+      "wait": {
+        "fastIntervalSeconds": 2,
+        "fastPhaseSeconds": 20,
+        "slowIntervalSeconds": 10,
+        "minIntervalSeconds": 1,
+        "defaultTimeoutSeconds": 300,
+        "lookupTimeoutSeconds": 30,
+        "startMarginSeconds": 300,
+        "clientClockMarginSeconds": 60,
+        "schedule": {
+          "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"],
+          "fastIntervalSeconds": 10,
+          "fastPhaseSeconds": 30,
+          "slowIntervalSeconds": 20
+        }
+      },
+      "texts": {
+        "badSourceId": "Ingest rejected: source id must be a UUID",
+        "unsendableTag": "tag must be text that is valid Unicode",
+        "waitNeedsTracking": "Ingest status wait needs tracking failuresAndQueued or full: a success of a request tracked with failuresOnly is never recorded"
+      },
+      "command": {
+        "prefix": ".show ingestion status | where ",
+        "suffix": " | sort by StartedOn desc"
+      },
+      "readOnlyOption": "request_read_only",
+      "requestIdSuffix": " (request_id=<id>)"
+    },
+    "levels": {
+      "wire": ["failuresOnly", "failuresAndQueued", "full"],
+      "omittedOnWire": "failuresOnly",
+      "invalid": ["", "Full", "none", "fullTracking"],
+      "texts": {
+        "badLevel": "Ingest rejected: tracking must be failuresOnly, failuresAndQueued or full",
+        "removedFullTracking": "Ingest rejected: fullTracking was replaced by tracking: failuresOnly, failuresAndQueued or full"
+      }
+    },
+    "fixtures": {
+      "properties": "fixtures/ingest/tracking/expected_properties.json",
+      "commands": "fixtures/ingest/tracking/lookup_commands.json",
+      "response": "fixtures/ingest/tracking/show_ingestion_status_v1.json",
+      "responseVariants": {
+        "extra_column": "fixtures/ingest/tracking/show_ingestion_status_v1__extra_column.json",
+        "missing_optional": "fixtures/ingest/tracking/show_ingestion_status_v1__missing_optional.json",
+        "unknown_status": "fixtures/ingest/tracking/show_ingestion_status_v1__unknown_status.json",
+        "unknown_failure_kind": "fixtures/ingest/tracking/show_ingestion_status_v1__unknown_failure_kind.json",
+        "missing_required": "fixtures/ingest/tracking/show_ingestion_status_v1__missing_required.json"
+      },
+      "wait": "fixtures/ingest/tracking/wait_script.json",
+      "inBandError": "fixtures/query/v1_mgmt_error_status.json",
+      "captured": "fixtures/ingest/tracking/show_ingestion_status_v1.captured.json"
+    },
+    "statusQuery": {
+      "ported": ["csharp", "java", "go", "python", "ruby", "rust", "typescript"],
+      "fixtures": {
+        "commands": "fixtures/ingest/status/query_commands.json",
+        "answers": "fixtures/ingest/status/query_answers.json",
+        "response": "fixtures/ingest/status/query_response.json",
+        "responseVariants": { "no_source_kind": "fixtures/ingest/status/query_response__no_source_kind.json" },
+        "lookupCommands": "fixtures/ingest/status/lookup_commands_namespaced.json",
+        "capturedTagOnly": "fixtures/ingest/status/query_response__captured_tag_only.json",
+        "capturedStartTime": "fixtures/ingest/status/query_response__captured_start_time.json"
+      },
+      "idlessByRequest": {
+        "ported": ["go", "rust"],
+        "fixtures": { "answers": "fixtures/ingest/status/query_answers_idless.json" }
+      },
+      "startTime": {
+        "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"],
+        "fixtures": { "commands": "fixtures/ingest/status/start_time_commands.json" }
+      },
+      "sourceKinds": {
+        "DirectIngest": "inline",
+        "DirectIngestQueuedForSize": "queuedForSize",
+        "DirectIngestQueuedForThrottling": "queuedForThrottling",
+        "DirectIngestQueued": "queued"
+      }
+    },
+    "singleIdEq": {
+      "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"]
+    },
+    "waitByValues": {
+      "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"],
+      "fixtures": { "wait": "fixtures/ingest/tracking/wait_by_values.json" }
+    },
+    "waitStartMargin": {
+      "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"]
+    },
+    "derivedStart": {
+      "ported": [
+        "csharp",
+        "go",
+        "java",
+        "python",
+        "ruby",
+        "rust",
+        "typescript"
+      ]
+    },
+    "queuedTagWait": {
+      "inlineKind": "DirectIngest",
+      "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"]
+    },
+    "statusFilter": {
+      "ported": [
+        "csharp",
+        "go",
+        "java",
+        "python",
+        "ruby",
+        "rust",
+        "typescript"
+      ],
+      "fixtures": {
+        "filter": "fixtures/ingest/tracking/status_filter.json"
+      }
+    },
+    "ids": {
+      "accepted": [
+        "0D6F7B3C-5E1A-4C2B-9F00-1A2B3C4D5E6F",
+        "{0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f}",
+        "0d6f7b3c5e1a4c2b9f001a2b3c4d5e6f",
+        "urn:uuid:0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f",
+        " 0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f\n"
+      ],
+      "acceptedCanonical": "0d6f7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f",
+      "rejected": [
+        "not-a-uuid",
+        "0d6f7b3c-0000-0000-0000-00000000000",
+        "0d6f 7b3c-5e1a-4c2b-9f00-1a2b3c4d5e6f"
+      ]
+    },
+    "tags": {
+      "max": { "build": { "repeat": [["a", 255], ["\ud83d\ude00", 1]] }, "length": 256 },
+      "overMax": { "build": { "repeat": [["\ud83d\ude00", 257]] }, "length": 257 },
+      "accepted": ["nightly-2026-11-03", "etl:orders/v2", "user@team", "a_b.c+d", "A", "0", "-./:@+_"],
+      "unusual": ["nightly 2026", "it's", "a\"b", "a\\b", "a\nb", "a\tb", "a\u0001b", "a\u007fb", "a,b", "a#b", "a;b", "a=b", "n\u00e4chtlich", "\ud83d\ude00", "a\u2028b", " x ", "   "],
+      "refusedByService": { "status": 400, "message": "tag must be at most 256 characters" }
+    },
+    "ackBeforePublication": {
+      "ported": ["csharp", "java", "go", "python"],
+      "properties": [
+        { "name": "option on", "options": { "ackBeforePublication": true }, "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "expectedAdded": { "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "ackBeforePublication": true }, "expectedAbsent": ["tag", "tracking", "fullTracking"] },
+        { "name": "option on, tag", "options": { "ackBeforePublication": true, "tag": "nightly-2026-11-03" }, "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "expectedAdded": { "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "ackBeforePublication": true, "tag": "nightly-2026-11-03" }, "expectedAbsent": ["tracking", "fullTracking"] },
+        { "name": "option on, failuresOnly given", "options": { "ackBeforePublication": true, "tracking": "failuresOnly" }, "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "expectedAdded": { "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "ackBeforePublication": true }, "expectedAbsent": ["tag", "tracking", "fullTracking"] },
+        { "name": "option off", "options": { "ackBeforePublication": false }, "sourceId": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4", "expectedAdded": { "id": "5b2f0c1d-3e4a-4b5c-8d6e-7f8091a2b3c4" }, "expectedAbsent": ["tag", "tracking", "fullTracking", "ackBeforePublication"] }
+      ],
+      "answers": [
+        { "status": 202, "body": "{\"requestId\":\"r\",\"ingested\":false,\"message\":\"The data is committed. The request did not wait for the publication of its records, so they may not be visible yet.\"}", "expected": "queued" },
+        { "status": 202, "body": "{\"requestId\":\"r\",\"ingested\":false,\"message\":\"stored for later ingestion\"}", "expected": "queued" },
+        { "status": 202, "body": "", "expected": "queued" },
+        { "status": 200, "body": "", "expected": "completed" }
+      ],
+      "levels": ["failuresAndQueued", "full"],
+      "refusedByService": { "status": 400, "message": "Bad request: an ingestion acknowledged before the publication of its records tracks failures only" }
+    },
+    "submissionStatus": [
+      {
+        "status": 200,
+        "body": "",
+        "expected": "completed"
+      },
+      {
+        "status": 202,
+        "body": "{\"requestId\":\"r\",\"ingested\":false,\"message\":\"stored for later ingestion\"}",
+        "expected": "queued"
+      },
+      {
+        "status": 202,
+        "body": "",
+        "expected": "queued"
+      },
+      {
+        "status": 202,
+        "body": "not json",
+        "expected": "queued"
+      },
+      {
+        "status": 204,
+        "body": "",
+        "expected": "completed"
+      }
+    ],
+    "lookup": {
+      "ids": {
+        "a": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+        "b": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+        "c": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+      },
+      "expected": [
+        {
+          "id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+          "hasRows": true,
+          "rows": [
+            {
+              "id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70",
+              "requestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b",
+              "status": "Succeeded",
+              "startedOn": {
+                "iso": "2026-11-03T10:00:20Z",
+                "epochMillis": 1793700020000
+              },
+              "tag": "nightly-2026-11-03",
+              "database": "Samples",
+              "table": "Events",
+              "serviceCorrelationId": "11111111-2222-4333-8444-555555555555",
+              "duration": {
+                "raw": "00:00:20.5000000",
+                "totalMillis": 20500
+              },
+              "failureDetails": null
+            }
+          ]
+        },
+        {
+          "id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+          "hasRows": true,
+          "latestIndex": 0,
+          "rows": [
+            {
+              "id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "requestId": "{prefix}.ingest;5e1a2b3c-4d5e-4f60-8172-839405a6b7c8",
+              "status": "Failed",
+              "startedOn": {
+                "iso": "2026-11-03T10:00:30Z",
+                "epochMillis": 1793700030000
+              },
+              "tag": "",
+              "duration": {
+                "raw": "00:00:01.2500000",
+                "totalMillis": 1250
+              },
+              "failureDetails": {
+                "errorCode": "BadRequest_ParseError",
+                "errorDetails": "line 3: expected 3 fields, found 2",
+                "failureKind": "Permanent"
+              }
+            },
+            {
+              "id": "9e8d7c6b-5a49-4382-9170-6f5e4d3c2b1a",
+              "requestId": "{prefix}.ingest;6a7b8c9d-0e1f-4a2b-8c3d-4e5f6a7b8c9d",
+              "status": "Failed",
+              "startedOn": {
+                "iso": "2026-11-03T09:00:00Z",
+                "epochMillis": 1793696400000
+              },
+              "tag": "",
+              "duration": {
+                "raw": "00:00:03.0000000",
+                "totalMillis": 3000
+              },
+              "failureDetails": {
+                "errorCode": "Unavailable",
+                "errorDetails": "storage unavailable after 10 attempts",
+                "failureKind": "Exhausted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "hasRows": false,
+          "rows": []
+        }
+      ],
+      "variants": {
+        "extra_column": "same mapping as the base fixture; the Future column is ignored",
+        "missing_optional": "same mapping, with tag and duration absent on every row",
+        "unknown_status": "same mapping, with the a row's status other(\"Cancelled\")",
+        "unknown_failure_kind": "same mapping, with each Permanent failure kind Transient and the Exhausted one other(\"Weird\"), keeping the engine's text",
+        "missing_required": "the lookup fails with a parse error that carries the lookup's request id; no partial result"
+      }
+    },
+    "support": {
+      "java": {
+        "sourceIdStringForm": false,
+        "scenarioNa": {
+          "TRACK-4": "not applicable",
+          "TRACK-22": "not applicable"
+        }
+      },
+      "go": {
+        "sourceIdStringForm": false,
+        "scenarioNa": {
+          "TRACK-4": "not applicable"
+        }
+      },
+      "python": {
+        "sourceIdStringForm": false,
+        "scenarioNa": {
+          "TRACK-4": "not applicable",
+          "TRACK-22": "not applicable",
+          "TRACK-30": "not applicable"
+        }
+      },
+      "typescript": {
+        "sourceIdStringForm": true,
+        "scenarioNa": {
+          "TRACK-30": "not applicable"
+        }
+      },
+      "csharp": {
+        "sourceIdStringForm": false,
+        "scenarioNa": {
+          "TRACK-4": "not applicable",
+          "TRACK-22": "not applicable"
+        }
+      },
+      "ruby": {
+        "sourceIdStringForm": true,
+        "scenarioNa": {
+          "TRACK-22": "not applicable"
+        }
+      },
+      "rust": {
+        "sourceIdStringForm": true,
+        "scenarioNa": {
+          "TRACK-22": "not applicable"
+        }
+      }
+    },
+    "scenarios": [
+      {
+        "id": "TRACK-1",
+        "summary": "No tracking options: no tag, tracking or fullTracking key; id equals the source id in lowercase; no other key added. The request id is <prefix>;<fresh uuid>, not the source id, and two calls with the same source id send two request ids"
+      },
+      {
+        "id": "TRACK-2",
+        "summary": "Tag and the full level are sent as tag (as given) and tracking: full, never fullTracking; id is still the source id"
+      },
+      {
+        "id": "TRACK-3",
+        "summary": "failuresOnly, an unset level and an empty tag send no tracking key and no tag key"
+      },
+      {
+        "id": "TRACK-4",
+        "summary": "Accepted source id spellings are sent canonical as id; malformed ones are refused with the refusal status and texts.badSourceId before any token or request",
+        "expect": { "statusCode": { "unported": "policy.badRequestStatus", "ported": null }, "origin": { "ported": "CLIENT" }, "requests": 0 }
+      },
+      {
+        "id": "TRACK-5",
+        "summary": "Every tag in tags.accepted, tags.unusual, tags.max and tags.overMax is sent unchanged, whatever its length or characters: no SDK checks a tag. When the service refuses a tag (tags.refusedByService, a scripted 400), the call fails with a service error carrying that status and the service's message, after one request",
+        "expect": { "statusCode": 400, "origin": "SERVICE", "requests": 1 }
+      },
+      {
+        "id": "TRACK-6",
+        "summary": "The success result exposes the source id, which is the id sent; there is no separate id field"
+      },
+      {
+        "id": "TRACK-7",
+        "summary": "Non-2xx, transport failure and deadline errors carry the source id; no log line carries the tag"
+      },
+      {
+        "id": "TRACK-8",
+        "summary": "A refused source id string, and a tag the service refused (tags.refusedByService), appear in no message, field or log line"
+      },
+      {
+        "id": "TRACK-9",
+        "summary": "Lookup by source or result, by its source id: command equals the fixture; read-only set; bearer token, <prefix>.mgmt;<uuid> request id and client details headers"
+      },
+      {
+        "id": "TRACK-10",
+        "summary": "Lookup by tag sends Tag == \"<tag>\" as in the fixture and returns the rows, newest first; no tag is refused for its length or characters (text the SDK cannot send unchanged is the one exception: TRACK-5)"
+      },
+      {
+        "id": "TRACK-11",
+        "summary": "The response fixture maps to one status per id asked for, rows newest first; an absent id has no rows"
+      },
+      {
+        "id": "TRACK-12",
+        "summary": "250 ids give three commands of 100, 100 and 50, results merged; zero ids send nothing"
+      },
+      {
+        "id": "TRACK-13",
+        "summary": "Extra column, missing optional column and unknown Status parse; a missing required column is a parse error with the lookup's request id",
+        "expect": { "statusCode": { "ported": 200 }, "origin": { "ported": "SERVICE" } }
+      },
+      {
+        "id": "TRACK-14",
+        "summary": "With NoRetry, one request per chunk, no retry; a 500 and an in-band error raise the ingest error type with the lookup's request id",
+        "expect": { "statusCode": { "ported": { "status500": 500, "inBand": 200 } }, "origin": { "ported": "SERVICE" } }
+      },
+      {
+        "id": "TRACK-15",
+        "summary": "200 and 204 give completed; 202 with the engine body, an empty body or an unexpected body gives queued; none is re-sent"
+      },
+      {
+        "id": "TRACK-16",
+        "summary": "Duplicate delivery collapses to one row per attempt, latest first"
+      },
+      {
+        "id": "TRACK-17",
+        "summary": "Wait: rows on the third poll end it at 4 s; each poll asks only for values still pending"
+      },
+      {
+        "id": "TRACK-18",
+        "summary": "Wait: no row returns normally at the timeout; polls every fastInterval for fastPhase, then every slowInterval, with the three overridable; held polls are cut by the wait's timeout or their own deadline; the final poll at the timeout has its whole deadline"
+      },
+      {
+        "id": "TRACK-19",
+        "summary": "Wait on a result: a row of an earlier attempt with the same source id (a re-send, so another RequestId) does not end it; the row with the result's RequestId does"
+      },
+      {
+        "id": "TRACK-20",
+        "summary": "Wait refusals and endings: a result sent with failuresOnly (refused with the refusal status and texts.waitNeedsTracking), bad timeouts, default timeout, zero values, failed poll (with NoRetry, no retry), cancellation",
+        "expect": { "statusCode": { "unported": "policy.badRequestStatus", "ported": null }, "origin": { "ported": "CLIENT" }, "requests": 0 }
+      },
+      {
+        "id": "TRACK-21",
+        "summary": "Each level is sent as tracking with its wire word (failuresOnly sends no key) and the result reads back the level it was sent with; an unset level reads back as failuresOnly"
+      },
+      {
+        "id": "TRACK-22",
+        "summary": "A level outside the three (levels.invalid) and the removed boolean option are refused with the refusal status and levels.texts, before any token or request"
+      },
+      {
+        "id": "TRACK-23",
+        "summary": "Wait per level: full and failuresAndQueued are polled for a queued (202) result; a completed (200) result at either level is settled: not polled, not pending and never the cause of timedOut, alone and in a list with queued ones"
+      },
+      {
+        "id": "TRACK-24",
+        "summary": "Wait ends only on a terminal row: a row of its own request whose status is not Succeeded or Failed does not end it (the row stays in the status), a later terminal row does, and a wait that only ever sees non-terminal rows times out with the value pending"
+      },
+      {
+        "id": "TRACK-25",
+        "summary": "Status query command: ids, tag, and ids with tag, in a root and a namespaced table, send the fixture's command with the split scope; 250 ids send three commands"
+      },
+      {
+        "id": "TRACK-26",
+        "summary": "Status query refusals: neither ids nor tag, the empty id, a blank database or table, a table name with an empty segment; refused before any token or request (no tag is refused for its length or characters)"
+      },
+      {
+        "id": "TRACK-27",
+        "summary": "Status query answer: one entry per id (ids in input order with NotFound, a tag query newest first), the newest attempt, a terminal row winning a tie, error code and details only when failed, unknown values as other"
+      },
+      {
+        "id": "TRACK-28",
+        "summary": "A response without SourceKind (Namespace is present: every lookup pins it) parses; every source kind is not reported"
+      },
+      {
+        "id": "TRACK-29",
+        "summary": "The query and wait send the split scope; an InProgress row reads as the in-progress state with its source kind and namespace; TRACK-24 unchanged; the lookups are removed"
+      },
+      {
+        "id": "ACK-1",
+        "summary": "The option on sends ackBeforePublication true in properties; off or unset sends no key; with the option on and no level, no tracking key is sent either"
+      },
+      {
+        "id": "ACK-2",
+        "summary": "The option with failuresAndQueued and with full is sent as given (the option and the level's tracking word); the service's 400 (ackBeforePublication.refusedByService) fails the call with a service error carrying that status and the service's message, after one request, not retried",
+        "expect": { "statusCode": 400, "origin": "SERVICE", "requests": 1 }
+      },
+      {
+        "id": "ACK-3",
+        "summary": "With the option on, a 202 gives queued whatever its body (the engine's committed body, the queued body, an empty body) and a 200 completed, after one request each"
+      }
+    ]
+  },
+  "ingestRequestId": {
+    "ported": [
+      "csharp",
+      "go",
+      "java",
+      "python",
+      "ruby",
+      "rust",
+      "typescript"
+    ],
+    "policy": {
+      "header": "x-client-request-id",
+      "maxChars": 1024,
+      "generatedPattern": "^EB[A-Z]{2}\\.ingest;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "texts": {
+        "badRequestId": "Ingest rejected: the client request id must be printable ASCII and at most 1024 characters"
+      }
+    },
+    "support": {
+      "java": { "scenarioNa": {} },
+      "go": { "scenarioNa": {} },
+      "python": { "scenarioNa": {} },
+      "typescript": { "scenarioNa": {} },
+      "csharp": { "scenarioNa": {} },
+      "ruby": { "scenarioNa": {} },
+      "rust": { "scenarioNa": {} }
+    },
+    "cases": {
+      "sent": {
+        "ids": ["job-42;attempt 1.a/b", "EBXX.ingest;1"],
+        "validFrom": "trace.validIds",
+        "expect": { "headerEqualsId": true, "xRequestIdHeader": false, "idInPropertiesPart": false, "everythingElseAsUnset": true }
+      },
+      "unset": {
+        "ids": [null, "", "\t\n"],
+        "expect": { "headerMatches": "policy.generatedPattern", "twoCallsDiffer": true }
+      },
+      "invalid": {
+        "idsFrom": "trace.invalidIds",
+        "validFrom": "trace.validIds",
+        "expect": {
+          "result": "badRequest",
+          "requestsSent": 0,
+          "tokenAcquired": false,
+          "requestIdOnError": false,
+          "sourceIdOnError": true,
+          "text": "policy.texts.badRequestId"
+        }
+      },
+      "failures": {
+        "id": "trace-fail-1",
+        "answers": ["badGateway", "reset"],
+        "expect": { "requestIdOnError": "the id", "messageEndsWith": " (request_id=trace-fail-1)" }
+      },
+      "success": {
+        "id": "trace-ok-1",
+        "answers": [{ "status": 200 }, { "status": 202 }],
+        "expect": { "requestIdOnResult": "the id" }
+      },
+      "reused": {
+        "id": "trace-reuse-1",
+        "calls": 2,
+        "expect": { "bothRequestsCarryTheId": true, "requestsSent": 2, "refused": false }
+      }
+    }
+  },
+  "errors": {
+    "ported": ["csharp", "go", "java", "python", "ruby", "rust", "typescript"],
+    "fields": {
+      "java": {
+        "permanent": "isPermanent",
+        "statusCode": "statusCode",
+        "errorCode": "errorCode",
+        "origin": "origin",
+        "requestId": "requestId"
+      },
+      "go": {
+        "permanent": "Permanent()",
+        "statusCode": "HTTPStatus()",
+        "errorCode": "ErrorCode()",
+        "origin": "Origin()",
+        "requestId": "ClientRequestID()"
+      },
+      "python": {
+        "permanent": "permanent",
+        "statusCode": "status_code",
+        "errorCode": "error_code",
+        "origin": "origin",
+        "requestId": "request_id"
+      },
+      "typescript": {
+        "permanent": "permanent",
+        "statusCode": "status",
+        "errorCode": "errorCode",
+        "origin": "origin",
+        "requestId": "requestId"
+      },
+      "csharp": {
+        "permanent": "IsPermanent",
+        "statusCode": "StatusCode",
+        "errorCode": "ErrorCode",
+        "origin": "Origin",
+        "requestId": "RequestId"
+      },
+      "ruby": {
+        "permanent": "permanent?",
+        "statusCode": "http_status",
+        "errorCode": "error_code",
+        "origin": "origin",
+        "requestId": "request_id"
+      },
+      "rust": {
+        "permanent": "permanent()",
+        "statusCode": "status_code()",
+        "errorCode": "error_code()",
+        "origin": "origin()",
+        "requestId": "request_id()"
+      }
+    },
+    "policy": {
+      "notPermanentStatuses": [
+        408,
+        429
+      ],
+      "notPermanentStatusRange": [
+        500,
+        599
+      ],
+      "permanentInRange": [
+        501,
+        505
+      ],
+      "inBandFlag": "honour true only",
+      "notPermanentEngineCodes": [
+        "Throttled"
+      ],
+      "transport": false,
+      "tlsCertificateRejected": true,
+      "closedDuringCall": true,
+      "refusedBeforeSending": true,
+      "otherwise": true
+    },
+    "support": {
+      "go": {
+        "scenarioNa": {
+          "ERR-8": "not applicable"
+        }
+      },
+      "python": {
+        "scenarioNa": {
+          "ERR-2": "not applicable",
+          "ERR-8": "not applicable"
+        }
+      },
+      "typescript": {
+        "scenarioNa": {
+          "ERR-1": "not applicable",
+          "ERR-2": "not applicable",
+          "ERR-8": "not applicable"
+        }
+      },
+      "csharp": {
+        "scenarioNa": {
+          "ERR-8": "not applicable"
+        }
+      },
+      "ruby": {
+        "scenarioNa": {
+          "ERR-2": "not applicable",
+          "ERR-8": "not applicable"
+        }
+      },
+      "rust": {
+        "scenarioNa": {
+          "ERR-1": "not applicable",
+          "ERR-2": "not applicable",
+          "ERR-8": "not applicable"
+        }
+      },
+      "java": {
+        "scenarioNa": {
+          "ERR-8": "not applicable"
+        }
+      }
+    },
+    "answers": {
+      "status301": {
+        "status": 301,
+        "body": "moved",
+        "headers": {
+          "Location": "https://elsewhere.invalid/"
+        }
+      },
+      "status400": {
+        "status": 400,
+        "body": "Bad request: error: invalid query"
+      },
+      "status401": {
+        "status": 401,
+        "body": "unauthorized"
+      },
+      "status403": {
+        "status": 403,
+        "body": "forbidden"
+      },
+      "status404": {
+        "status": 404,
+        "body": "not found"
+      },
+      "status408": {
+        "status": 408,
+        "body": "request timeout"
+      },
+      "status429": {
+        "status": 429,
+        "body": "too many requests"
+      },
+      "status500": {
+        "status": 500,
+        "body": "internal error"
+      },
+      "status501": {
+        "status": 501,
+        "body": "not implemented"
+      },
+      "status502": {
+        "status": 502,
+        "body": "bad gateway"
+      },
+      "status503": {
+        "status": 503,
+        "body": "service unavailable"
+      },
+      "status504": {
+        "status": 504,
+        "body": "gateway timeout"
+      },
+      "status505": {
+        "status": 505,
+        "body": "http version not supported"
+      },
+      "probeP1": {
+        "status": 400,
+        "contentType": "text/plain",
+        "fixture": "errors/p1_query_missing_table.txt"
+      },
+      "probeP2": {
+        "status": 200,
+        "fixture": "errors/p2_mgmt_missing_table.json"
+      },
+      "probeP3": {
+        "status": 404,
+        "contentType": "text/plain",
+        "fixture": "errors/p3_ingest_missing_table.txt"
+      },
+      "probeP4": {
+        "status": 200,
+        "fixture": "errors/p4_ingest_into_missing_table.json"
+      },
+      "ingestIntoMixedKinds": {
+        "status": 200,
+        "fixture": "errors/ingest_into_mixed_kinds.json"
+      },
+      "ingestIntoUnknownKind": {
+        "status": 200,
+        "fixture": "errors/ingest_into_unknown_kind.json"
+      },
+      "ingestIntoTwoCodes": {
+        "status": 200,
+        "fixture": "errors/ingest_into_two_codes.json"
+      },
+      "v2PermanentTrue": {
+        "status": 200,
+        "fixture": "errors/v2_inband_permanent_true.json"
+      },
+      "v2PermanentFalse": {
+        "status": 200,
+        "fixture": "errors/v2_inband_permanent_false.json"
+      },
+      "v2PermanentAbsent": {
+        "status": 200,
+        "fixture": "errors/v2_inband_permanent_absent.json"
+      },
+      "v2Throttled": {
+        "status": 200,
+        "fixture": "errors/v2_inband_throttled.json"
+      },
+      "streamMalformed": {
+        "stream": [
+          "header",
+          "garbage"
+        ]
+      },
+      "lookupUndecodable": {
+        "status": 200,
+        "body": "not json"
+      },
+      "tlsSelfSigned": {
+        "tls": "selfSigned"
+      },
+      "tlsOtherHost": {
+        "tls": "otherHost"
+      },
+      "tlsHandshakeReset": {
+        "tls": "handshakeReset"
+      },
+      "dnsFailure": {
+        "host": "edelbyte-conformance.invalid"
+      },
+      "closedDuringCall": {
+        "hold": true,
+        "closeClient": true
+      }
+    },
+    "scenarios": [
+      {
+        "id": "ERR-1",
+        "ops": [
+          "query",
+          "mgmt",
+          "stream",
+          "ingest",
+          "lookup",
+          "wait"
+        ],
+        "summary": "Every failing call kind raises the one base and its existing subtype still matches; a caller's cancellation on each call kind (before the token, while sending, while a stream is read, during a wait) stays a cancellation and is not the base",
+        "answers": [
+          "status400",
+          "reset"
+        ],
+        "expect": {
+          "isBase": true,
+          "existingSubtype": true,
+          "cancellationIsBase": false
+        }
+      },
+      {
+        "id": "ERR-2",
+        "summary": "Transport failures: transport origin; a body cut after its status line keeps that status; a rejected certificate and a client closed during the call are permanent; a complete in-band answer raised after the client closed keeps its own classification",
+        "cases": [
+          {
+            "ops": [
+              "query",
+              "mgmt",
+              "ingest",
+              "lookup"
+            ],
+            "answer": "reset",
+            "expect": {
+              "permanent": false,
+              "statusCode": null,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "mgmt",
+              "ingest",
+              "lookup"
+            ],
+            "answer": "dnsFailure",
+            "expect": {
+              "permanent": false,
+              "statusCode": null,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "mgmt",
+              "ingest"
+            ],
+            "answer": "hold",
+            "sdkTimeoutMs": 200,
+            "expect": {
+              "permanent": false,
+              "statusCode": null,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "stream"
+            ],
+            "answer": "streamReset",
+            "expect": {
+              "permanent": false,
+              "statusCode": 200,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "stream"
+            ],
+            "answer": "streamMalformed",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "ingest"
+            ],
+            "answer": "tlsSelfSigned",
+            "expect": {
+              "permanent": true,
+              "statusCode": null,
+              "origin": "TRANSPORT",
+              "authorizationReceived": false
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "ingest"
+            ],
+            "answer": "tlsOtherHost",
+            "expect": {
+              "permanent": true,
+              "statusCode": null,
+              "origin": "TRANSPORT",
+              "authorizationReceived": false
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "ingest"
+            ],
+            "answer": "tlsHandshakeReset",
+            "expect": {
+              "permanent": false,
+              "statusCode": null,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "query",
+              "ingest"
+            ],
+            "answer": "closedDuringCall",
+            "expect": {
+              "permanent": true,
+              "origin": "TRANSPORT"
+            }
+          },
+          {
+            "ops": [
+              "mgmt"
+            ],
+            "answer": "probeP4",
+            "closeClientAfterAnswer": true,
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": "NotFound",
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-3",
+        "ops": [
+          "query",
+          "mgmt",
+          "ingest"
+        ],
+        "summary": "Each status the rule names: its verdict, the status, service origin, no error code; a 1xx is not tested (HTTP clients consume interim answers)",
+        "cases": [
+          {
+            "answer": "status301",
+            "expect": {
+              "permanent": true,
+              "statusCode": 301,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status400",
+            "expect": {
+              "permanent": true,
+              "statusCode": 400,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status401",
+            "expect": {
+              "permanent": true,
+              "statusCode": 401,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status403",
+            "expect": {
+              "permanent": true,
+              "statusCode": 403,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status404",
+            "expect": {
+              "permanent": true,
+              "statusCode": 404,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status408",
+            "expect": {
+              "permanent": false,
+              "statusCode": 408,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status429",
+            "expect": {
+              "permanent": false,
+              "statusCode": 429,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status500",
+            "expect": {
+              "permanent": false,
+              "statusCode": 500,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status501",
+            "expect": {
+              "permanent": true,
+              "statusCode": 501,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status502",
+            "expect": {
+              "permanent": false,
+              "statusCode": 502,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status503",
+            "expect": {
+              "permanent": false,
+              "statusCode": 503,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status504",
+            "expect": {
+              "permanent": false,
+              "statusCode": 504,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "status505",
+            "expect": {
+              "permanent": true,
+              "statusCode": 505,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-4",
+        "summary": "The missing-table probes on query and direct ingest",
+        "cases": [
+          {
+            "ops": [
+              "query"
+            ],
+            "answer": "probeP1",
+            "expect": {
+              "permanent": true,
+              "statusCode": 400,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "ops": [
+              "ingest"
+            ],
+            "answer": "probeP3",
+            "expect": {
+              "permanent": true,
+              "statusCode": 404,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-5",
+        "summary": "In-band management error and unreadable status-lookup answers: service origin, permanent, status 200, no error code",
+        "cases": [
+          {
+            "ops": [
+              "mgmt"
+            ],
+            "answer": "probeP2",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": null,
+              "origin": "SERVICE",
+              "messageContains": "Table not found"
+            }
+          },
+          {
+            "ops": [
+              "lookup"
+            ],
+            "answer": "lookupUndecodable",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-6",
+        "ops": [
+          "mgmt"
+        ],
+        "summary": ".ingest into table that committed nothing: permanent only when every failure kind is Permanent; the error code only when every failure shares it",
+        "cases": [
+          {
+            "answer": "probeP4",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": "NotFound",
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "ingestIntoMixedKinds",
+            "expect": {
+              "permanent": false,
+              "statusCode": 200,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "ingestIntoUnknownKind",
+            "expect": {
+              "permanent": false,
+              "statusCode": 200,
+              "errorCode": "NotFound",
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "ingestIntoTwoCodes",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": null,
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-7",
+        "ops": [
+          "query",
+          "stream"
+        ],
+        "summary": "v2 in-band errors: only a true flag is a verdict; false and absent fall to the in-band rule (permanent); the engine code Throttled is not permanent",
+        "falseIsVerdict": {
+          "ported": ["csharp", "java", "go", "python"],
+          "answer": "v2PermanentFalse",
+          "expect": {
+            "permanent": false,
+            "statusCode": 200,
+            "errorCode": "General_BadRequest",
+            "origin": "SERVICE"
+          }
+        },
+        "cases": [
+          {
+            "answer": "v2PermanentTrue",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": "General_BadRequest",
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "v2PermanentFalse",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": "General_BadRequest",
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "v2PermanentAbsent",
+            "expect": {
+              "permanent": true,
+              "statusCode": 200,
+              "errorCode": "General_BadRequest",
+              "origin": "SERVICE"
+            }
+          },
+          {
+            "answer": "v2Throttled",
+            "expect": {
+              "permanent": false,
+              "statusCode": 200,
+              "errorCode": "Throttled",
+              "origin": "SERVICE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ERR-8",
+        "summary": "Refusals before sending: client origin, permanent, no status, no request id, no request",
+        "refusals": [
+          "emptySource",
+          "unreadableSource",
+          "unsupportedSourceType",
+          "invalidSourceIdString",
+          "invalidRequestId",
+          "closedClientQuery",
+          "closedClientIngest",
+          "waitWithoutTracking",
+          "untrustedHost",
+          "plaintextHttp"
+        ],
+        "expect": {
+          "permanent": true,
+          "statusCode": null,
+          "requestId": null,
+          "origin": "CLIENT",
+          "requests": 0
+        }
+      },
+      {
+        "id": "ERR-9",
+        "ops": [
+          "query",
+          "mgmt",
+          "stream",
+          "ingest",
+          "lookup"
+        ],
+        "summary": "The messages pinned by TRACE-5 to TRACE-9 are unchanged",
+        "expect": {
+          "messagesUnchanged": true
+        }
+      },
+      {
+        "id": "ERR-10",
+        "ops": [
+          "query",
+          "ingest",
+          "lookup"
+        ],
+        "summary": "A token provider that fails (transient, credential rejected): no request is sent; the provider's own error where the SDK does not wrap it, else the call error with client origin and the provider's verdict",
+        "answers": [
+          "providerTransient",
+          "providerRejected"
+        ],
+        "expect": {
+          "requests": 0,
+          "unwrapped": {
+            "java": true,
+            "go": true,
+            "python": true,
+            "ruby": true,
+            "typescript": true,
+            "csharp": ["ingest", "lookup"]
+          },
+          "wrapped": {
+            "csharp": {
+              "ops": ["query"],
+              "origin": "CLIENT",
+              "permanent": {
+                "providerTransient": false,
+                "providerRejected": true
+              }
+            },
+            "rust": {
+              "origin": "CLIENT",
+              "permanent": {
+                "providerTransient": false,
+                "providerRejected": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "database": {
+    "ported": [
+      "csharp",
+      "go",
+      "java",
+      "python",
+      "ruby",
+      "rust",
+      "typescript"
+    ],
+    "fixtures": {
+      "calls": "fixtures/database/calls.json",
+      "lookupCommands": "fixtures/database/lookup_commands.json"
+    },
+    "scenarios": [
+      {
+        "id": "DB-1",
+        "summary": "A per-call database is sent on a query, a management command, a read-only call routed to either endpoint and a streaming query"
+      },
+      {
+        "id": "DB-3",
+        "summary": "A query-family call that names no database (null where the language allows it, empty or blank) is refused: no request, no token request, a client-side error"
+      },
+      {
+        "id": "DB-4",
+        "summary": "A per-call database is trimmed (`\"  B\\n\"` is sent as `B`); empty or whitespace is refused as in DB-3"
+      },
+      {
+        "id": "DB-5",
+        "summary": "An ingest sends its database as `properties.database` (trimmed)"
+      },
+      {
+        "id": "DB-6",
+        "summary": "An ingest with no, an empty or a blank database or table is refused where the SDK builds the ingest options, before the payload is read; there is no default for ingest"
+      },
+      {
+        "id": "DB-7",
+        "summary": "The error of a failed ingest, query or management call names the database of that call"
+      },
+      {
+        "id": "DB-8",
+        "summary": "Each status lookup command's request database is the database it is scoped to"
+      },
+      {
+        "id": "DB-9",
+        "summary": "300 concurrent calls over 100 databases on one client: no request carries another call's database, and a caching token provider is called once"
+      },
+      {
+        "id": "DB-11",
+        "summary": "A lookup or wait by ingestion results sends one command per (database, table) pair, in the order the pairs first appear, each `.show ingestion status | where Database=='<db>' and Table=='<table>' | where Id in (…) | order by StartedOn desc`; a pair's rows match only that pair's results"
+      },
+      {
+        "id": "DB-12",
+        "summary": "A lookup by ids, by tag, and a wait by ids take a required database and table and send them as the same scope stage; a missing or blank one is refused before anything is sent"
+      },
+      {
+        "id": "DB-13",
+        "summary": "Database and table names are sent between single quotes with the backslash, the quote and the line and tab characters escaped"
+      },
+      {
+        "id": "DB-14",
+        "summary": "An ingestion result carries the database and table its ingest sent"
+      },
+      {
+        "id": "DB-15",
+        "summary": "`.create database X`, `.create table T (…)` and `.show databases`, each with `X` as the database before `X` exists, are sent as given and nothing else is sent first"
+      },
+      {
+        "id": "DB-16",
+        "summary": "Every query and management request body carries a non-empty `db`"
+      }
+    ]
+  },
+  "concurrency": {
+    "ported": [
+      "csharp",
+      "go",
+      "java",
+      "python",
+      "ruby",
+      "typescript"
+    ],
+    "fixtures": {
+      "retryAfter": "fixtures/concurrency/retry_after.json"
+    },
+    "errorBody": {
+      "sizeBytes": 67108864,
+      "maxReadBytes": 1048576
+    },
+    "gzip": {
+      "xfl": 4
+    },
+    "scenarios": [
+      {
+        "id": "AUTH-7",
+        "summary": "300 concurrent calls with a cold cache call the token provider once"
+      },
+      {
+        "id": "AUTH-8",
+        "summary": "300 concurrent calls in the refresh window: at most one refresh, and no call waits for it"
+      },
+      {
+        "id": "AUTH-9",
+        "summary": "After a 401 the next call requests a new token; the 401 call is not sent again"
+      },
+      {
+        "id": "AUTH-10",
+        "summary": "The built-in OIDC provider through the builder sends one identity-provider request for 300 calls"
+      },
+      {
+        "id": "ERR-11",
+        "summary": "A 429 or 503 with Retry-After exposes the delay; without it, or on any other status, there is none; with NoRetry, no call is sent twice"
+      },
+      {
+        "id": "ERR-12",
+        "summary": "Of a very large error body at most 1 MiB is read; the message is as for a small body"
+      },
+      {
+        "id": "INGEST-25",
+        "summary": "A body the SDK compresses decompresses to the source and is gzip at level 1 (XFL = 4)"
+      }
+    ]
+  },
+  "requestOptions": {
+    "passthrough": [
+      {
+        "name": "a boolean, a number and a string keep their JSON types",
+        "options": {
+          "notruncation": true,
+          "truncationmaxrecords": 10,
+          "query_datetimescope_column": "t"
+        },
+        "sentOptions": {
+          "notruncation": true,
+          "truncationmaxrecords": 10,
+          "query_datetimescope_column": "t"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a name keeps its case",
+        "options": {
+          "ServerTimeout": "00:01:00",
+          "TruncationMaxRecords": 5
+        },
+        "sentOptions": {
+          "ServerTimeout": "00:01:00",
+          "TruncationMaxRecords": 5
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "an unknown name is sent",
+        "options": {
+          "no_such_option": "x"
+        },
+        "sentOptions": {
+          "no_such_option": "x"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a servertimeout of zero is sent",
+        "options": {
+          "servertimeout": "00:00:00"
+        },
+        "sentOptions": {
+          "servertimeout": "00:00:00"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a negative limit is sent",
+        "options": {
+          "truncationmaxrecords": -1,
+          "truncationmaxsize": -1
+        },
+        "sentOptions": {
+          "truncationmaxrecords": -1,
+          "truncationmaxsize": -1
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a datetime with hour 24 is sent",
+        "options": {
+          "query_datetimescope_from": "2024-01-02T24:00:00"
+        },
+        "sentOptions": {
+          "query_datetimescope_from": "2024-01-02T24:00:00"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a datetime with an offset outside the timezone range is sent",
+        "options": {
+          "query_datetimescope_to": "2024-01-02T00:00:00+24:00"
+        },
+        "sentOptions": {
+          "query_datetimescope_to": "2024-01-02T00:00:00+24:00"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a value of the wrong type is sent",
+        "options": {
+          "notruncation": "yes",
+          "truncationmaxrecords": "ten"
+        },
+        "sentOptions": {
+          "notruncation": "yes",
+          "truncationmaxrecords": "ten"
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a null value is sent as JSON null",
+        "options": {
+          "query_bypass_cache": null
+        },
+        "sentOptions": {
+          "query_bypass_cache": null
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "an empty name is sent",
+        "options": {
+          "": true
+        },
+        "sentOptions": {
+          "": true
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "request_readonly true is sent and adds nothing",
+        "options": {
+          "request_readonly": true
+        },
+        "sentOptions": {
+          "request_readonly": true
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "request_readonly_hardline true is sent and adds nothing",
+        "options": {
+          "request_readonly_hardline": true
+        },
+        "sentOptions": {
+          "request_readonly_hardline": true
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "the string True is sent as it is and adds nothing",
+        "options": {
+          "request_readonly": "True"
+        },
+        "sentOptions": {
+          "request_readonly": "True"
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "an alias beside an explicit request_read_only false changes nothing",
+        "options": {
+          "request_read_only": false,
+          "request_readonly": true
+        },
+        "sentOptions": {
+          "request_read_only": false,
+          "request_readonly": true
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "request_readonly false is sent and adds nothing",
+        "options": {
+          "request_readonly": false
+        },
+        "sentOptions": {
+          "request_readonly": false
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "other alias values are sent and add nothing",
+        "options": {
+          "request_readonly": 1,
+          "request_readonly_hardline": "yes"
+        },
+        "sentOptions": {
+          "request_readonly": 1,
+          "request_readonly_hardline": "yes"
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "an explicit request_read_only false is sent",
+        "options": {
+          "request_read_only": false
+        },
+        "sentOptions": {
+          "request_read_only": false
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "request_read_only true is sent",
+        "options": {
+          "request_read_only": true
+        },
+        "sentOptions": {
+          "request_read_only": true
+        },
+        "absentOptions": []
+      },
+      {
+        "name": "a plain call is not read-only by default",
+        "options": {
+          "notruncation": true
+        },
+        "sentOptions": {
+          "notruncation": true
+        },
+        "absentOptions": [
+          "request_read_only"
+        ]
+      },
+      {
+        "name": "an empty map sends no options",
+        "options": {},
+        "sentOptions": {},
+        "absentOptions": [],
+        "optionsAbsent": true
+      },
+      {
+        "name": "no map sends no options",
+        "options": null,
+        "sentOptions": {},
+        "absentOptions": [],
+        "optionsAbsent": true
+      }
+    ],
+    "noDefault": [
+      {
+        "name": "a call with no servertimeout sends none",
+        "options": {
+          "notruncation": true
+        },
+        "sentOptions": {
+          "notruncation": true
+        },
+        "absentOptions": [
+          "servertimeout"
+        ]
+      },
+      {
+        "name": "no map and no deadline send no servertimeout",
+        "options": null,
+        "sentOptions": {},
+        "absentOptions": [
+          "servertimeout"
+        ],
+        "optionsAbsent": true
+      },
+      {
+        "name": "a caller servertimeout wins over one derived from a client deadline",
+        "options": {
+          "servertimeout": "00:01:00"
+        },
+        "sentOptions": {
+          "servertimeout": "00:01:00"
+        },
+        "absentOptions": [],
+        "clientDeadlineMs": 30000
+      }
+    ],
+    "nullParameter": [
+      {
+        "name": "a parameter set to null is left out, the others are sent",
+        "parameters": { "city": "Berlin", "skipped": null },
+        "presentParameters": ["city"],
+        "absentParameters": ["skipped"]
+      },
+      {
+        "name": "only null parameters send no Parameters",
+        "parameters": { "skipped": null },
+        "presentParameters": [],
+        "absentParameters": ["skipped"]
+      }
+    ],
+    "parameterEncoding": [
+      { "name": "text is sent as given", "type": "string", "value": "Berlin", "literal": "Berlin" },
+      { "name": "text that reads as a typed literal is sent as given", "type": "string", "value": "datetime(2020-12-12T20:20:20)", "literal": "datetime(2020-12-12T20:20:20)" },
+      { "name": "text that starts as a quoted literal is quoted and escaped", "type": "string", "value": "\"x\"", "literal": "\"\\\"x\\\"\"" },
+      { "name": "text that starts with an at sign is quoted", "type": "string", "value": "@\"x\"", "literal": "\"@\\\"x\\\"\"" },
+      { "name": "text that starts as an obfuscated verbatim literal is quoted", "type": "string", "value": "h@\"x\"", "literal": "\"h@\\\"x\\\"\"" },
+      { "name": "text that starts as an obfuscated single-quoted verbatim literal is quoted", "type": "string", "value": "H@'x'", "literal": "\"H@'x'\"" },
+      { "name": "text that starts as an obfuscated backtick block is quoted and escaped", "type": "string", "value": "h```x\ny```", "literal": "\"h```x\\ny```\"" },
+      { "name": "text that starts as an obfuscated tilde block is quoted", "type": "string", "value": "H~~~x~~~", "literal": "\"H~~~x~~~\"" },
+      { "name": "text that starts as an obfuscated verbatim backtick block is quoted", "type": "string", "value": "H@```x```", "literal": "\"H@```x```\"" },
+      { "name": "text that starts as an obfuscated verbatim tilde block is quoted", "type": "string", "value": "h@~~~x~~~", "literal": "\"h@~~~x~~~\"" },
+      { "name": "an integer is bare digits", "type": "long", "value": 42, "literal": "42" },
+      { "name": "a boolean is a bare keyword", "type": "bool", "value": true, "literal": "true" },
+      { "name": "a real is a bare decimal", "type": "real", "value": 3.5, "literal": "3.5" },
+      { "name": "a whole real keeps a fractional part", "type": "real", "value": 3.0, "literal": "3.0" },
+      { "name": "a real below ten million is a plain decimal", "type": "real", "value": 1234567.0, "literal": "1234567.0" },
+      { "name": "NaN is real(nan)", "type": "real", "value": "NaN", "literal": "real(nan)" },
+      { "name": "positive infinity is real(+inf)", "type": "real", "value": "+Inf", "literal": "real(+inf)" },
+      { "name": "negative infinity is real(-inf)", "type": "real", "value": "-Inf", "literal": "real(-inf)" },
+      { "name": "a time is a datetime in UTC with seven fraction digits", "type": "datetime", "value": "2020-12-12T20:20:20.123Z", "literal": "datetime(2020-12-12T20:20:20.1230000Z)" },
+      { "name": "a short duration is a timespan", "type": "timespan", "valueMillis": 300000, "literal": "timespan(00:05:00)" },
+      { "name": "a duration over a day carries the days", "type": "timespan", "valueMillis": 93784000, "literal": "timespan(1.02:03:04)" },
+      { "name": "an id is a guid", "type": "guid", "value": "74be27de-1e4e-49d9-b579-fe0b331d3642", "literal": "guid(74be27de-1e4e-49d9-b579-fe0b331d3642)" },
+      { "name": "literal text is sent as given, even when it starts with a quote", "type": "literal", "value": "\"already a literal\"", "literal": "\"already a literal\"" },
+      { "name": "a value of a type with no literal is refused naming the parameter, before any request", "type": "unsupported", "refused": true, "note": "each SDK picks its own: a map or slice in Go, an arbitrary object in Java" }
+    ]
+  },
+  "clientDetails": {
+    "policy": {
+      "headers": [
+        "x-ms-app",
+        "x-ms-user",
+        "x-ms-client-version",
+        "user-agent"
+      ],
+      "absent": [
+        "x-app",
+        "x-user",
+        "x-client-version",
+        "x-ms-client-request-id",
+        "x-request-id"
+      ],
+      "requestKinds": [
+        "query",
+        "mgmt",
+        "stream",
+        "ingest"
+      ],
+      "unsafeCharacter": "_",
+      "noneSentinel": "[none]",
+      "clientVersionPattern": "^Edelbyte\\.(Java|Go|Python|TypeScript|CSharp|Ruby|Rust)\\.Client:[0-9A-Za-z.+-]+(\\|.+)?$",
+      "userAgentPattern": "^edelbyte-(java|go|python|typescript|csharp|ruby|rust)/[0-9A-Za-z.+-]+$"
+    },
+    "languages": {
+      "java": {
+        "product": "Edelbyte.Java.Client",
+        "ua": "edelbyte-java",
+        "versionInTree": null
+      },
+      "go": {
+        "product": "Edelbyte.Go.Client",
+        "ua": "edelbyte-go",
+        "versionInTree": "0+unknown"
+      },
+      "python": {
+        "product": "Edelbyte.Python.Client",
+        "ua": "edelbyte-python",
+        "versionInTree": null
+      },
+      "typescript": {
+        "product": "Edelbyte.TypeScript.Client",
+        "ua": "edelbyte-typescript",
+        "versionInTree": null
+      },
+      "csharp": {
+        "product": "Edelbyte.CSharp.Client",
+        "ua": "edelbyte-csharp",
+        "versionInTree": null
+      },
+      "ruby": {
+        "product": "Edelbyte.Ruby.Client",
+        "ua": "edelbyte-ruby",
+        "versionInTree": null
+      },
+      "rust": {
+        "product": "Edelbyte.Rust.Client",
+        "ua": "edelbyte-rust",
+        "versionInTree": null
+      }
+    },
+    "cases": {
+      "set": {
+        "name": "app and user set",
+        "appName": "Orders",
+        "userName": "alice",
+        "expectApp": "Orders",
+        "expectUser": "alice"
+      },
+      "unset": {
+        "name": "nothing set: no app, no user",
+        "appName": null,
+        "userName": null,
+        "expectApp": null,
+        "expectUser": null
+      },
+      "emptyApp": {
+        "name": "an empty app is unset",
+        "appName": "",
+        "userName": "alice",
+        "expectApp": null,
+        "expectUser": "alice"
+      },
+      "emptyUser": {
+        "name": "an empty user is unset",
+        "appName": "Orders",
+        "userName": "",
+        "expectApp": "Orders",
+        "expectUser": null
+      },
+      "noneUser": {
+        "name": "the [none] user is unset",
+        "appName": "Orders",
+        "userName": "[none]",
+        "expectApp": "Orders",
+        "expectUser": null
+      },
+      "unsafe": {
+        "name": "characters outside printable ASCII become _",
+        "appName": "Ørders",
+        "userName": "ålice",
+        "expectApp": "_rders",
+        "expectUser": "_lice"
+      },
+      "connectorNoHost": {
+        "name": "connector details with no host app have no App field",
+        "connectorName": "MyConnector",
+        "connectorVersion": "1.2.3",
+        "hostApp": null,
+        "expectApp": "Edelbyte.MyConnector:{1.2.3}",
+        "expectUser": null
+      }
+    },
+    "support": {
+      "java": {
+        "scenarioNa": {}
+      },
+      "go": {
+        "scenarioNa": { "HDR-8": "not applicable" }
+      },
+      "python": {
+        "scenarioNa": {}
+      },
+      "typescript": {
+        "scenarioNa": {}
+      },
+      "csharp": {
+        "scenarioNa": {}
+      },
+      "ruby": {
+        "scenarioNa": { "HDR-7": "not applicable" }
+      },
+      "rust": {
+        "scenarioNa": { "HDR-7": "not applicable" }
+      }
+    }
+  },
+  "retry": {
+    "policy": {"attempts": 4, "firstDelayMs": 1000, "maxDelayMs": 30000, "jitterLow": 0.5},
+    "scenarios": [
+      {"id": "RETRY-1", "op": "query", "kind": "readOnly", "script": [{"status": 429}, {"fixture": "v2_primary_result"}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}},
+      {"id": "RETRY-2", "op": "lookup", "kind": "readOnly", "script": [{"status": 429}, {"rows": [{"Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70", "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b", "Status": "Succeeded", "StartedOn": "2026-11-03T10:00:00Z"}]}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}},
+      {"id": "RETRY-3", "op": "wait", "kind": "readOnly", "script": [{"rows": []}, {"rows": []}, {"status": 503}, {"rows": [{"Id": "7f3c1a2e-0b4d-4c6e-8a1f-2b3c4d5e6f70", "RequestId": "{prefix}.ingest;3d6f9a10-2c4b-4e8d-9f1a-5b7c8d9e0a1b", "Status": "Succeeded", "StartedOn": "2026-11-03T10:00:00Z"}]}], "expect": {"requests": 4, "sleepsMs": null, "outcome": "result"}},
+      {"id": "RETRY-4", "op": "query", "kind": "readOnly", "cases": [{"script": [{"status": 400}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 400, "origin": "SERVICE", "permanent": true}}}}, {"script": [{"status": 501}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 501, "origin": "SERVICE", "permanent": true}}}}]},
+      {"id": "RETRY-5", "op": "query", "kind": "readOnly", "script": [{"status": 503}, {"status": 503}, {"status": 503}, {"status": 503}], "expect": {"requests": 4, "sleepsMs": [1000, 2000, 4000], "outcome": {"failure": {"status": 503, "origin": "SERVICE", "permanent": false}}}},
+      {"id": "RETRY-6", "op": "query", "kind": "readOnly", "script": [{"status": 429}, {"status": 429}, {"status": 429}, {"fixture": "v2_primary_result"}], "cases": [{"jitter": 1.0, "expect": {"requests": 4, "sleepsMs": [1000, 2000, 4000], "outcome": "result"}}, {"jitter": 0.5, "expect": {"requests": 4, "sleepsMs": {"within": [0.5, 1.0], "of": [1000, 2000, 4000]}, "outcome": "result"}}]},
+      {"id": "RETRY-7", "op": "query", "kind": "readOnly", "timeoutMs": 30000, "script": [{"status": 429, "headers": {"Retry-After": "120"}}, {"fixture": "v2_primary_result"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 429, "origin": "SERVICE", "permanent": false}}}},
+      {"id": "RETRY-8", "op": "query", "kind": "readOnly", "script": [{"status": 429, "headers": {"Retry-After": "60"}}, {"fixture": "v2_primary_result"}], "cases": [{"timeoutMs": 300000, "expect": {"requests": 2, "sleepsMs": [60000], "outcome": "result"}}, {"timeoutMs": null, "skipIfTimeoutCannotBeOff": true, "expect": {"requests": 2, "sleepsMs": [60000], "outcome": "result"}}]},
+      {"id": "RETRY-9", "op": "query", "kind": "readOnly", "cases": [{"name": "during a delay", "script": [{"status": 429}, {"fixture": "v2_primary_result"}], "cancelDuringSleep": 1, "expect": {"requests": 1, "sleepsMs": [1000], "outcome": "cancelled"}}, {"name": "during an attempt", "script": [{"hold": true}, {"fixture": "v2_primary_result"}], "cancelDuringAttempt": 1, "expect": {"requests": 1, "sleepsMs": [], "outcome": "cancelled"}}]},
+      {"id": "RETRY-10", "op": "ingest", "kind": "stateChanging", "script": [{"status": 429}, {"status": 202}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result", "sameBytes": true}},
+      {"id": "RETRY-11", "op": "ingest", "kind": "stateChanging", "script": [{"status": 429, "headers": {"Retry-After": "5"}}, {"status": 202}], "expect": {"requests": 2, "sleepsMs": [5000], "outcome": "result", "sameBytes": true}},
+      {"id": "RETRY-12", "op": "ingest", "kind": "stateChanging", "cases": [{"name": "408", "script": [{"status": 408}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 408, "origin": "SERVICE", "permanent": false}}}}, {"name": "502", "script": [{"status": 502}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 502, "origin": "SERVICE", "permanent": false}}}}, {"name": "504", "script": [{"status": 504}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 504, "origin": "SERVICE", "permanent": false}}}}, {"name": "503 without Retry-After", "script": [{"status": 503}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 503, "origin": "SERVICE", "permanent": false}}}}, {"name": "503 with Retry-After", "script": [{"status": 503, "headers": {"Retry-After": "1"}}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 503, "origin": "SERVICE", "permanent": false}}}}, {"name": "reset", "script": [{"reset": true}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"origin": "TRANSPORT", "permanent": false}}}}, {"name": "no answer before the timeout", "timeoutMs": 200, "script": [{"hold": true}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"origin": "TRANSPORT", "permanent": false}}}}, {"name": "202", "script": [{"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": "result"}}]},
+      {"id": "RETRY-13", "op": "mgmt", "kind": "stateChanging", "cases": [{"name": "ingest into table", "csl": ".ingest into table Events (\"https://storage.example/part-0001.json.gz\")", "script": [{"status": 429}, {"fixture": "v1_mgmt_ingest_clean"}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}}, {"name": "ordinary command", "csl": ".create table T (A: long)", "script": [{"status": 429}, {"fixture": "v1_mgmt_show_tables"}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}}, {"name": "500, ingest into table", "csl": ".ingest into table Events (\"https://storage.example/part-0001.json.gz\")", "script": [{"status": 500}, {"fixture": "v1_mgmt_ingest_clean"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 500, "origin": "SERVICE", "permanent": false}}}}, {"name": "500, ordinary command", "csl": ".create table T (A: long)", "script": [{"status": 500}, {"fixture": "v1_mgmt_show_tables"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 500, "origin": "SERVICE", "permanent": false}}}}]},
+      {"id": "RETRY-14", "op": "mgmt", "cases": [{"kind": "readOnly", "script": [{"status": 200, "fixture": "query/v1_mgmt_throttled_status.json"}, {"fixture": "v1_mgmt_show_tables"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 200, "origin": "SERVICE", "permanent": true}}}}, {"kind": "stateChanging", "script": [{"status": 200, "fixture": "query/v1_mgmt_throttled_status.json"}, {"fixture": "v1_mgmt_show_tables"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 200, "origin": "SERVICE", "permanent": true}}}}]},
+      {"id": "RETRY-15", "op": "stream", "kind": "readOnly", "cases": [{"name": "refused before the first frame", "script": [{"status": 429}, {"fixture": "v2_streaming_empty"}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}}, {"name": "fails while read", "script": [{"stream": ["header", "table", "errorCompletion"]}, {"fixture": "v2_streaming_empty"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 200, "origin": "SERVICE", "permanent": true}}}}]},
+      {"id": "RETRY-16", "op": "query", "kind": "readOnly", "policy": "noRetry", "script": [{"status": 429}, {"fixture": "v2_primary_result"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 429, "origin": "SERVICE", "permanent": false}}}},
+      {"id": "RETRY-17", "policy": {"attempts": 6, "firstDelayMs": 1000, "maxDelayMs": 30000}, "cases": [{"op": "query", "kind": "readOnly", "script": [], "thenAnswer": {"status": 429}, "expect": {"requests": 6, "sleepsMs": [1000, 2000, 4000, 8000, 16000], "outcome": {"failure": {"status": 429, "origin": "SERVICE", "permanent": false}}}}, {"op": "ingest", "kind": "stateChanging", "script": [{"status": 502}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 502, "origin": "SERVICE", "permanent": false}}}}]},
+      {"id": "RETRY-18", "cases": [{"op": "query", "kind": "readOnly", "script": [{"status": 200, "fixture": "errors/v2_inband_throttled_permanent.json"}, {"fixture": "v2_primary_result"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 200, "origin": "SERVICE", "permanent": true}}}}, {"op": "mgmt", "kind": "stateChanging", "csl": ".ingest into table Events (\"https://storage.example/part-0001.json.gz\")", "script": [{"fixture": "v1_mgmt_ingest_total_failure"}, {"fixture": "v1_mgmt_ingest_clean"}], "expect": {"requests": 1, "sleepsMs": [], "outcome": {"failure": {"status": 200, "origin": "SERVICE", "permanent": true}}}}]},
+      {"id": "RETRY-19", "op": "query", "kind": "readOnly", "timeoutMs": 5000, "script": [{"status": 429}, {"hold": true}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": {"failure": {"origin": "TRANSPORT", "permanent": false}}, "endsAtMs": 5000, "attemptTimeoutsMs": [5000, 4000]}},
+      {"id": "RETRY-20", "op": "query", "kind": "readOnly", "script": [{"status": 200, "fixture": "errors/v2_inband_permanent_false.json"}, {"fixture": "v2_primary_result"}], "expect": {"requests": 2, "sleepsMs": [1000], "outcome": "result"}},
+      {"id": "RETRY-21", "op": "query", "kind": "readOnly", "script": [{"status": 503}, {"status": 503}, {"status": 429, "headers": {"Retry-After": "1"}}, {"fixture": "v2_primary_result"}], "expect": {"requests": 4, "sleepsMs": [1000, 2000, 4000], "outcome": "result"}},
+      {"id": "RETRY-22", "script": [{"status": 429}, {"fixture": "v2_primary_result"}], "closeDuringSleep": 1, "cases": [{"op": "query", "kind": "readOnly", "expect": {"requests": 1, "sleepsMs": [1000], "outcome": {"failure": {"status": 429, "origin": "SERVICE", "permanent": false}}}}, {"op": "ingest", "kind": "stateChanging", "script": [{"status": 429}, {"status": 202}], "expect": {"requests": 1, "sleepsMs": [1000], "outcome": {"failure": {"status": 429, "origin": "SERVICE", "permanent": false}}}}]}
+    ],
+    "ported": ["csharp", "java", "go", "python"]
+  }
+}

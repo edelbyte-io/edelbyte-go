@@ -1,0 +1,3 @@
+# The SDK checks its Markdown code blocks with regular expressions that expect LF, and the
+# release checks run shell scripts: keep LF in a Windows checkout too.
+* text=auto eol=lf

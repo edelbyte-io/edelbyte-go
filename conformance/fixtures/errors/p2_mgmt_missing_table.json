@@ -1,0 +1,104 @@
+{
+  "Tables": [
+    {
+      "TableName": "Table_0",
+      "Columns": [
+        {
+          "ColumnName": "TableName",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Schema",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "DatabaseName",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Folder",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "DocString",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": []
+    },
+    {
+      "TableName": "@QueryStatus",
+      "Columns": [
+        {
+          "ColumnName": "Timestamp",
+          "DataType": "DateTime",
+          "ColumnType": "datetime"
+        },
+        {
+          "ColumnName": "Severity",
+          "DataType": "Int32",
+          "ColumnType": "int"
+        },
+        {
+          "ColumnName": "SeverityName",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "StatusCode",
+          "DataType": "Int32",
+          "ColumnType": "int"
+        },
+        {
+          "ColumnName": "StatusDescription",
+          "DataType": "String",
+          "ColumnType": "string"
+        },
+        {
+          "ColumnName": "Count",
+          "DataType": "Int32",
+          "ColumnType": "int"
+        },
+        {
+          "ColumnName": "RequestId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "ActivityId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "SubActivityId",
+          "DataType": "Guid",
+          "ColumnType": "guid"
+        },
+        {
+          "ColumnName": "ClientActivityId",
+          "DataType": "String",
+          "ColumnType": "string"
+        }
+      ],
+      "Rows": [
+        [
+          "2026-11-07T11:51:44.8049836Z",
+          1,
+          "Error",
+          1,
+          "Table not found: 'db.NoSuchTable_probe'",
+          1,
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "management;44444444-4444-4444-8444-444444444444"
+        ]
+      ]
+    }
+  ]
+}

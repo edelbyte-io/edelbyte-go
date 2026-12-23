@@ -1,0 +1,33 @@
+{
+  "Tables": [
+    {
+      "TableName": "@QueryStatus",
+      "Columns": [
+        { "ColumnName": "Timestamp",         "DataType": "DateTime", "ColumnType": "datetime" },
+        { "ColumnName": "Severity",          "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "SeverityName",      "DataType": "String",   "ColumnType": "string" },
+        { "ColumnName": "StatusCode",        "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "StatusDescription", "DataType": "String",   "ColumnType": "string" },
+        { "ColumnName": "Count",             "DataType": "Int32",    "ColumnType": "int" },
+        { "ColumnName": "RequestId",         "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "ActivityId",        "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "SubActivityId",     "DataType": "Guid",     "ColumnType": "guid" },
+        { "ColumnName": "ClientActivityId",  "DataType": "String",   "ColumnType": "string" }
+      ],
+      "Rows": [
+        [
+          "2026-07-08T09:15:00.0000000Z",
+          1,
+          "Error",
+          1,
+          "Throttled: the service is under heavy load and refused the query task; retry later",
+          1,
+          "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+          "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+          "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+          "EBTS.mgmt;11111111-2222-3333-4444-555555555555"
+        ]
+      ]
+    }
+  ]
+}
